@@ -23,8 +23,8 @@ const (
 
 type SubmitVerificationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	IdType        string                 `protobuf:"bytes,1,opt,name=id_type,json=idType,proto3" json:"id_type,omitempty"`                // nin | international_passport
-	DocumentKey   string                 `protobuf:"bytes,2,opt,name=document_key,json=documentKey,proto3" json:"document_key,omitempty"` // key from PresignUpload(purpose=verification_doc)
+	IdType        IdDocumentType         `protobuf:"varint,1,opt,name=id_type,json=idType,proto3,enum=cribspace.v1.IdDocumentType" json:"id_type,omitempty"`
+	DocumentKey   string                 `protobuf:"bytes,2,opt,name=document_key,json=documentKey,proto3" json:"document_key,omitempty"` // key from PresignUpload(purpose=UPLOAD_PURPOSE_VERIFICATION_DOC)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -59,11 +59,11 @@ func (*SubmitVerificationRequest) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_verification_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *SubmitVerificationRequest) GetIdType() string {
+func (x *SubmitVerificationRequest) GetIdType() IdDocumentType {
 	if x != nil {
 		return x.IdType
 	}
-	return ""
+	return IdDocumentType_ID_DOCUMENT_TYPE_UNSPECIFIED
 }
 
 func (x *SubmitVerificationRequest) GetDocumentKey() string {
@@ -201,9 +201,9 @@ var File_cribspace_v1_verification_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_verification_service_proto_rawDesc = "" +
 	"\n" +
-	"'cribspace/v1/verification_service.proto\x12\fcribspace.v1\x1a\x1fcribspace/v1/verification.proto\"W\n" +
-	"\x19SubmitVerificationRequest\x12\x17\n" +
-	"\aid_type\x18\x01 \x01(\tR\x06idType\x12!\n" +
+	"'cribspace/v1/verification_service.proto\x12\fcribspace.v1\x1a\x1fcribspace/v1/verification.proto\"u\n" +
+	"\x19SubmitVerificationRequest\x125\n" +
+	"\aid_type\x18\x01 \x01(\x0e2\x1c.cribspace.v1.IdDocumentTypeR\x06idType\x12!\n" +
 	"\fdocument_key\x18\x02 \x01(\tR\vdocumentKey\"\\\n" +
 	"\x1aSubmitVerificationResponse\x12>\n" +
 	"\fverification\x18\x01 \x01(\v2\x1a.cribspace.v1.VerificationR\fverification\"\x1a\n" +
@@ -233,20 +233,22 @@ var file_cribspace_v1_verification_service_proto_goTypes = []any{
 	(*SubmitVerificationResponse)(nil), // 1: cribspace.v1.SubmitVerificationResponse
 	(*GetMyVerificationRequest)(nil),   // 2: cribspace.v1.GetMyVerificationRequest
 	(*GetMyVerificationResponse)(nil),  // 3: cribspace.v1.GetMyVerificationResponse
-	(*Verification)(nil),               // 4: cribspace.v1.Verification
+	(IdDocumentType)(0),                // 4: cribspace.v1.IdDocumentType
+	(*Verification)(nil),               // 5: cribspace.v1.Verification
 }
 var file_cribspace_v1_verification_service_proto_depIdxs = []int32{
-	4, // 0: cribspace.v1.SubmitVerificationResponse.verification:type_name -> cribspace.v1.Verification
-	4, // 1: cribspace.v1.GetMyVerificationResponse.verification:type_name -> cribspace.v1.Verification
-	0, // 2: cribspace.v1.VerificationService.SubmitVerification:input_type -> cribspace.v1.SubmitVerificationRequest
-	2, // 3: cribspace.v1.VerificationService.GetMyVerification:input_type -> cribspace.v1.GetMyVerificationRequest
-	1, // 4: cribspace.v1.VerificationService.SubmitVerification:output_type -> cribspace.v1.SubmitVerificationResponse
-	3, // 5: cribspace.v1.VerificationService.GetMyVerification:output_type -> cribspace.v1.GetMyVerificationResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	4, // 0: cribspace.v1.SubmitVerificationRequest.id_type:type_name -> cribspace.v1.IdDocumentType
+	5, // 1: cribspace.v1.SubmitVerificationResponse.verification:type_name -> cribspace.v1.Verification
+	5, // 2: cribspace.v1.GetMyVerificationResponse.verification:type_name -> cribspace.v1.Verification
+	0, // 3: cribspace.v1.VerificationService.SubmitVerification:input_type -> cribspace.v1.SubmitVerificationRequest
+	2, // 4: cribspace.v1.VerificationService.GetMyVerification:input_type -> cribspace.v1.GetMyVerificationRequest
+	1, // 5: cribspace.v1.VerificationService.SubmitVerification:output_type -> cribspace.v1.SubmitVerificationResponse
+	3, // 6: cribspace.v1.VerificationService.GetMyVerification:output_type -> cribspace.v1.GetMyVerificationResponse
+	5, // [5:7] is the sub-list for method output_type
+	3, // [3:5] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_verification_service_proto_init() }

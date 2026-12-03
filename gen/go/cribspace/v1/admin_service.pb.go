@@ -103,7 +103,9 @@ func (x *GetStatsResponse) GetStats() *AdminStats {
 
 type ListVerificationsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // empty = all
+	Status        VerificationStatus     `protobuf:"varint,1,opt,name=status,proto3,enum=cribspace.v1.VerificationStatus" json:"status,omitempty"` // UNSPECIFIED = all
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -138,16 +140,31 @@ func (*ListVerificationsRequest) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_admin_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *ListVerificationsRequest) GetStatus() string {
+func (x *ListVerificationsRequest) GetStatus() VerificationStatus {
 	if x != nil {
 		return x.Status
 	}
+	return VerificationStatus_VERIFICATION_STATUS_UNSPECIFIED
+}
+
+func (x *ListVerificationsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
 	return ""
+}
+
+func (x *ListVerificationsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
 }
 
 type ListVerificationsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Verification        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -189,11 +206,18 @@ func (x *ListVerificationsResponse) GetItems() []*Verification {
 	return nil
 }
 
+func (x *ListVerificationsResponse) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
 type ReviewVerificationRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"` // approved | rejected
-	Notes         string                 `protobuf:"bytes,3,opt,name=notes,proto3" json:"notes,omitempty"`   // required when rejected
+	Status        VerificationStatus     `protobuf:"varint,2,opt,name=status,proto3,enum=cribspace.v1.VerificationStatus" json:"status,omitempty"` // APPROVED or REJECTED only
+	AdminNotes    *string                `protobuf:"bytes,3,opt,name=admin_notes,json=adminNotes,proto3,oneof" json:"admin_notes,omitempty"`       // required when REJECTED
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -235,16 +259,16 @@ func (x *ReviewVerificationRequest) GetId() string {
 	return ""
 }
 
-func (x *ReviewVerificationRequest) GetStatus() string {
+func (x *ReviewVerificationRequest) GetStatus() VerificationStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return VerificationStatus_VERIFICATION_STATUS_UNSPECIFIED
 }
 
-func (x *ReviewVerificationRequest) GetNotes() string {
-	if x != nil {
-		return x.Notes
+func (x *ReviewVerificationRequest) GetAdminNotes() string {
+	if x != nil && x.AdminNotes != nil {
+		return *x.AdminNotes
 	}
 	return ""
 }
@@ -295,7 +319,9 @@ func (x *ReviewVerificationResponse) GetVerification() *Verification {
 
 type ListReportsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"` // empty = all
+	Status        ReportStatus           `protobuf:"varint,1,opt,name=status,proto3,enum=cribspace.v1.ReportStatus" json:"status,omitempty"` // UNSPECIFIED = all
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -330,16 +356,31 @@ func (*ListReportsRequest) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_admin_service_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *ListReportsRequest) GetStatus() string {
+func (x *ListReportsRequest) GetStatus() ReportStatus {
 	if x != nil {
 		return x.Status
 	}
+	return ReportStatus_REPORT_STATUS_UNSPECIFIED
+}
+
+func (x *ListReportsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
 	return ""
+}
+
+func (x *ListReportsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
 }
 
 type ListReportsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Report              `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -381,10 +422,17 @@ func (x *ListReportsResponse) GetItems() []*Report {
 	return nil
 }
 
+func (x *ListReportsResponse) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
 type UpdateReportRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"` // resolved | dismissed
+	Status        ReportStatus           `protobuf:"varint,2,opt,name=status,proto3,enum=cribspace.v1.ReportStatus" json:"status,omitempty"` // RESOLVED or DISMISSED only
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -426,15 +474,16 @@ func (x *UpdateReportRequest) GetId() string {
 	return ""
 }
 
-func (x *UpdateReportRequest) GetStatus() string {
+func (x *UpdateReportRequest) GetStatus() ReportStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return ReportStatus_REPORT_STATUS_UNSPECIFIED
 }
 
 type UpdateReportResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Report        *Report                `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -469,32 +518,50 @@ func (*UpdateReportResponse) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_admin_service_proto_rawDescGZIP(), []int{9}
 }
 
+func (x *UpdateReportResponse) GetReport() *Report {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
 var File_cribspace_v1_admin_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_admin_service_proto_rawDesc = "" +
 	"\n" +
-	" cribspace/v1/admin_service.proto\x12\fcribspace.v1\x1a\x1fcribspace/v1/verification.proto\"\x11\n" +
+	" cribspace/v1/admin_service.proto\x12\fcribspace.v1\x1a\x18cribspace/v1/admin.proto\x1a\x19cribspace/v1/report.proto\x1a\x1fcribspace/v1/verification.proto\"\x11\n" +
 	"\x0fGetStatsRequest\"B\n" +
 	"\x10GetStatsResponse\x12.\n" +
-	"\x05stats\x18\x01 \x01(\v2\x18.cribspace.v1.AdminStatsR\x05stats\"2\n" +
-	"\x18ListVerificationsRequest\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\"M\n" +
+	"\x05stats\x18\x01 \x01(\v2\x18.cribspace.v1.AdminStatsR\x05stats\"\x82\x01\n" +
+	"\x18ListVerificationsRequest\x128\n" +
+	"\x06status\x18\x01 \x01(\x0e2 .cribspace.v1.VerificationStatusR\x06status\x12\x16\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x03 \x01(\x05R\x05limit\"n\n" +
 	"\x19ListVerificationsResponse\x120\n" +
-	"\x05items\x18\x01 \x03(\v2\x1a.cribspace.v1.VerificationR\x05items\"Y\n" +
+	"\x05items\x18\x01 \x03(\v2\x1a.cribspace.v1.VerificationR\x05items\x12\x1f\n" +
+	"\vnext_cursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\x9b\x01\n" +
 	"\x19ReviewVerificationRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\x12\x14\n" +
-	"\x05notes\x18\x03 \x01(\tR\x05notes\"\\\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x128\n" +
+	"\x06status\x18\x02 \x01(\x0e2 .cribspace.v1.VerificationStatusR\x06status\x12$\n" +
+	"\vadmin_notes\x18\x03 \x01(\tH\x00R\n" +
+	"adminNotes\x88\x01\x01B\x0e\n" +
+	"\f_admin_notes\"\\\n" +
 	"\x1aReviewVerificationResponse\x12>\n" +
-	"\fverification\x18\x01 \x01(\v2\x1a.cribspace.v1.VerificationR\fverification\",\n" +
-	"\x12ListReportsRequest\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\"A\n" +
+	"\fverification\x18\x01 \x01(\v2\x1a.cribspace.v1.VerificationR\fverification\"v\n" +
+	"\x12ListReportsRequest\x122\n" +
+	"\x06status\x18\x01 \x01(\x0e2\x1a.cribspace.v1.ReportStatusR\x06status\x12\x16\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x03 \x01(\x05R\x05limit\"b\n" +
 	"\x13ListReportsResponse\x12*\n" +
-	"\x05items\x18\x01 \x03(\v2\x14.cribspace.v1.ReportR\x05items\"=\n" +
+	"\x05items\x18\x01 \x03(\v2\x14.cribspace.v1.ReportR\x05items\x12\x1f\n" +
+	"\vnext_cursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"Y\n" +
 	"\x13UpdateReportRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\"\x16\n" +
-	"\x14UpdateReportResponse2\xd3\x03\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x122\n" +
+	"\x06status\x18\x02 \x01(\x0e2\x1a.cribspace.v1.ReportStatusR\x06status\"D\n" +
+	"\x14UpdateReportResponse\x12,\n" +
+	"\x06report\x18\x01 \x01(\v2\x14.cribspace.v1.ReportR\x06report2\xd3\x03\n" +
 	"\fAdminService\x12I\n" +
 	"\bGetStats\x12\x1d.cribspace.v1.GetStatsRequest\x1a\x1e.cribspace.v1.GetStatsResponse\x12d\n" +
 	"\x11ListVerifications\x12&.cribspace.v1.ListVerificationsRequest\x1a'.cribspace.v1.ListVerificationsResponse\x12g\n" +
@@ -528,29 +595,36 @@ var file_cribspace_v1_admin_service_proto_goTypes = []any{
 	(*UpdateReportRequest)(nil),        // 8: cribspace.v1.UpdateReportRequest
 	(*UpdateReportResponse)(nil),       // 9: cribspace.v1.UpdateReportResponse
 	(*AdminStats)(nil),                 // 10: cribspace.v1.AdminStats
-	(*Verification)(nil),               // 11: cribspace.v1.Verification
-	(*Report)(nil),                     // 12: cribspace.v1.Report
+	(VerificationStatus)(0),            // 11: cribspace.v1.VerificationStatus
+	(*Verification)(nil),               // 12: cribspace.v1.Verification
+	(ReportStatus)(0),                  // 13: cribspace.v1.ReportStatus
+	(*Report)(nil),                     // 14: cribspace.v1.Report
 }
 var file_cribspace_v1_admin_service_proto_depIdxs = []int32{
 	10, // 0: cribspace.v1.GetStatsResponse.stats:type_name -> cribspace.v1.AdminStats
-	11, // 1: cribspace.v1.ListVerificationsResponse.items:type_name -> cribspace.v1.Verification
-	11, // 2: cribspace.v1.ReviewVerificationResponse.verification:type_name -> cribspace.v1.Verification
-	12, // 3: cribspace.v1.ListReportsResponse.items:type_name -> cribspace.v1.Report
-	0,  // 4: cribspace.v1.AdminService.GetStats:input_type -> cribspace.v1.GetStatsRequest
-	2,  // 5: cribspace.v1.AdminService.ListVerifications:input_type -> cribspace.v1.ListVerificationsRequest
-	4,  // 6: cribspace.v1.AdminService.ReviewVerification:input_type -> cribspace.v1.ReviewVerificationRequest
-	6,  // 7: cribspace.v1.AdminService.ListReports:input_type -> cribspace.v1.ListReportsRequest
-	8,  // 8: cribspace.v1.AdminService.UpdateReport:input_type -> cribspace.v1.UpdateReportRequest
-	1,  // 9: cribspace.v1.AdminService.GetStats:output_type -> cribspace.v1.GetStatsResponse
-	3,  // 10: cribspace.v1.AdminService.ListVerifications:output_type -> cribspace.v1.ListVerificationsResponse
-	5,  // 11: cribspace.v1.AdminService.ReviewVerification:output_type -> cribspace.v1.ReviewVerificationResponse
-	7,  // 12: cribspace.v1.AdminService.ListReports:output_type -> cribspace.v1.ListReportsResponse
-	9,  // 13: cribspace.v1.AdminService.UpdateReport:output_type -> cribspace.v1.UpdateReportResponse
-	9,  // [9:14] is the sub-list for method output_type
-	4,  // [4:9] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	11, // 1: cribspace.v1.ListVerificationsRequest.status:type_name -> cribspace.v1.VerificationStatus
+	12, // 2: cribspace.v1.ListVerificationsResponse.items:type_name -> cribspace.v1.Verification
+	11, // 3: cribspace.v1.ReviewVerificationRequest.status:type_name -> cribspace.v1.VerificationStatus
+	12, // 4: cribspace.v1.ReviewVerificationResponse.verification:type_name -> cribspace.v1.Verification
+	13, // 5: cribspace.v1.ListReportsRequest.status:type_name -> cribspace.v1.ReportStatus
+	14, // 6: cribspace.v1.ListReportsResponse.items:type_name -> cribspace.v1.Report
+	13, // 7: cribspace.v1.UpdateReportRequest.status:type_name -> cribspace.v1.ReportStatus
+	14, // 8: cribspace.v1.UpdateReportResponse.report:type_name -> cribspace.v1.Report
+	0,  // 9: cribspace.v1.AdminService.GetStats:input_type -> cribspace.v1.GetStatsRequest
+	2,  // 10: cribspace.v1.AdminService.ListVerifications:input_type -> cribspace.v1.ListVerificationsRequest
+	4,  // 11: cribspace.v1.AdminService.ReviewVerification:input_type -> cribspace.v1.ReviewVerificationRequest
+	6,  // 12: cribspace.v1.AdminService.ListReports:input_type -> cribspace.v1.ListReportsRequest
+	8,  // 13: cribspace.v1.AdminService.UpdateReport:input_type -> cribspace.v1.UpdateReportRequest
+	1,  // 14: cribspace.v1.AdminService.GetStats:output_type -> cribspace.v1.GetStatsResponse
+	3,  // 15: cribspace.v1.AdminService.ListVerifications:output_type -> cribspace.v1.ListVerificationsResponse
+	5,  // 16: cribspace.v1.AdminService.ReviewVerification:output_type -> cribspace.v1.ReviewVerificationResponse
+	7,  // 17: cribspace.v1.AdminService.ListReports:output_type -> cribspace.v1.ListReportsResponse
+	9,  // 18: cribspace.v1.AdminService.UpdateReport:output_type -> cribspace.v1.UpdateReportResponse
+	14, // [14:19] is the sub-list for method output_type
+	9,  // [9:14] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_admin_service_proto_init() }
@@ -558,7 +632,10 @@ func file_cribspace_v1_admin_service_proto_init() {
 	if File_cribspace_v1_admin_service_proto != nil {
 		return
 	}
+	file_cribspace_v1_admin_proto_init()
+	file_cribspace_v1_report_proto_init()
 	file_cribspace_v1_verification_proto_init()
+	file_cribspace_v1_admin_service_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -2,15 +2,17 @@
 // @generated from file cribspace/v1/roommate.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Date } from "../../google/type/date_pb";
+import { file_google_type_date } from "../../google/type/date_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/roommate.proto.
  */
 export const file_cribspace_v1_roommate: GenFile = /*@__PURE__*/
-  fileDesc("Chtjcmlic3BhY2UvdjEvcm9vbW1hdGUucHJvdG8SDGNyaWJzcGFjZS52MSKJBQoNUm9vbW1hdGVJbnB1dBIMCgRnb2FsGAEgASgJEg0KBXRpdGxlGAIgASgJEgsKA2JpbxgDIAEoCRIQCghsb2NhdGlvbhgEIAEoCRIMCgRjaXR5GAUgASgJEg0KBXN0YXRlGAYgASgJEhcKCmJ1ZGdldF9taW4YByABKANIAIgBARIXCgpidWRnZXRfbWF4GAggASgDSAGIAQESGQoMbW92ZV9pbl9kYXRlGAkgASgJSAKIAQESEwoGZ2VuZGVyGAogASgJSAOIAQESHgoRZ2VuZGVyX3ByZWZlcmVuY2UYCyABKAlIBIgBARIRCglhZ2VfcmFuZ2UYDCABKAkSEgoKb2NjdXBhdGlvbhgNIAEoCRIPCgdzbW9raW5nGA4gASgJEgwKBHBldHMYDyABKAkSEwoLbm9pc2VfbGV2ZWwYECABKAkSFgoOc2xlZXBfc2NoZWR1bGUYESABKAkSEwoLY2xlYW5saW5lc3MYEiABKAkSGAoLc29jaWFsX3R5cGUYEyABKAlIBYgBARIcCg92aXNpdG9yc19wb2xpY3kYFCABKAlIBogBARIQCghwYXJ0eWluZxgVIAEoCRIMCgRkaWV0GBYgASgJEhAKCHJlbGlnaW9uGBcgASgJEhcKD3doYXRzYXBwX251bWJlchgYIAEoCRITCgZhY3RpdmUYGSABKAhIB4gBAUINCgtfYnVkZ2V0X21pbkINCgtfYnVkZ2V0X21heEIPCg1fbW92ZV9pbl9kYXRlQgkKB19nZW5kZXJCFAoSX2dlbmRlcl9wcmVmZXJlbmNlQg4KDF9zb2NpYWxfdHlwZUISChBfdmlzaXRvcnNfcG9saWN5QgkKB19hY3RpdmUi/gEKD1Jvb21tYXRlUHJvZmlsZRIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEioKBWlucHV0GAMgASgLMhsuY3JpYnNwYWNlLnYxLlJvb21tYXRlSW5wdXQSOQoHcHJvZmlsZRgEIAEoCzIjLmNyaWJzcGFjZS52MS5Sb29tbWF0ZVByb2ZpbGUuT3duZXJIAIgBARpbCgVPd25lchIZCgxkaXNwbGF5X25hbWUYASABKAlIAIgBARIXCgphdmF0YXJfdXJsGAIgASgJSAGIAQFCDwoNX2Rpc3BsYXlfbmFtZUINCgtfYXZhdGFyX3VybEIKCghfcHJvZmlsZUKuAQoQY29tLmNyaWJzcGFjZS52MUINUm9vbW1hdGVQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z");
+  fileDesc("Chtjcmlic3BhY2UvdjEvcm9vbW1hdGUucHJvdG8SDGNyaWJzcGFjZS52MSK3BgoNUm9vbW1hdGVJbnB1dBIoCgRnb2FsGAEgASgOMhouY3JpYnNwYWNlLnYxLlJvb21tYXRlR29hbBINCgV0aXRsZRgCIAEoCRILCgNiaW8YAyABKAkSEAoIbG9jYXRpb24YBCABKAkSDAoEY2l0eRgFIAEoCRINCgVzdGF0ZRgGIAEoCRIXCgpidWRnZXRfbWluGAcgASgDSACIAQESFwoKYnVkZ2V0X21heBgIIAEoA0gBiAEBEicKDG1vdmVfaW5fZGF0ZRgJIAEoCzIRLmdvb2dsZS50eXBlLkRhdGUSEwoGZ2VuZGVyGAogASgJSAKIAQESHgoRZ2VuZGVyX3ByZWZlcmVuY2UYCyABKAlIA4gBARIRCglhZ2VfcmFuZ2UYDCABKAkSEgoKb2NjdXBhdGlvbhgNIAEoCRImCgdzbW9raW5nGA4gASgOMhUuY3JpYnNwYWNlLnYxLlNtb2tpbmcSIAoEcGV0cxgPIAEoDjISLmNyaWJzcGFjZS52MS5QZXRzEi0KC25vaXNlX2xldmVsGBAgASgOMhguY3JpYnNwYWNlLnYxLk5vaXNlTGV2ZWwSMwoOc2xlZXBfc2NoZWR1bGUYESABKA4yGy5jcmlic3BhY2UudjEuU2xlZXBTY2hlZHVsZRIuCgtjbGVhbmxpbmVzcxgSIAEoDjIZLmNyaWJzcGFjZS52MS5DbGVhbmxpbmVzcxIYCgtzb2NpYWxfdHlwZRgTIAEoCUgEiAEBEhwKD3Zpc2l0b3JzX3BvbGljeRgUIAEoCUgFiAEBEigKCHBhcnR5aW5nGBUgASgOMhYuY3JpYnNwYWNlLnYxLlBhcnR5aW5nEgwKBGRpZXQYFiABKAkSEAoIcmVsaWdpb24YFyABKAkSFwoPd2hhdHNhcHBfbnVtYmVyGBggASgJEhMKBmFjdGl2ZRgZIAEoCEgGiAEBQg0KC19idWRnZXRfbWluQg0KC19idWRnZXRfbWF4QgkKB19nZW5kZXJCFAoSX2dlbmRlcl9wcmVmZXJlbmNlQg4KDF9zb2NpYWxfdHlwZUISChBfdmlzaXRvcnNfcG9saWN5QgkKB19hY3RpdmUi7QEKD1Jvb21tYXRlUHJvZmlsZRIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEioKBWlucHV0GAMgASgLMhsuY3JpYnNwYWNlLnYxLlJvb21tYXRlSW5wdXQSNAoHcHJvZmlsZRgEIAEoCzIjLmNyaWJzcGFjZS52MS5Sb29tbWF0ZVByb2ZpbGUuT3duZXIaWwoFT3duZXISGQoMZGlzcGxheV9uYW1lGAEgASgJSACIAQESFwoKYXZhdGFyX3VybBgCIAEoCUgBiAEBQg8KDV9kaXNwbGF5X25hbWVCDQoLX2F2YXRhcl91cmwqZwoMUm9vbW1hdGVHb2FsEh0KGVJPT01NQVRFX0dPQUxfVU5TUEVDSUZJRUQQABIbChdST09NTUFURV9HT0FMX05FRURfUk9PTRABEhsKF1JPT01NQVRFX0dPQUxfSEFWRV9ST09NEAIqWAoHU21va2luZxIXChNTTU9LSU5HX1VOU1BFQ0lGSUVEEAASDgoKU01PS0lOR19OTxABEhMKD1NNT0tJTkdfT1VUU0lERRACEg8KC1NNT0tJTkdfWUVTEAMqRQoEUGV0cxIUChBQRVRTX1VOU1BFQ0lGSUVEEAASCwoHUEVUU19OTxABEg0KCVBFVFNfSEFWRRACEgsKB1BFVFNfT0sQAypwCgpOb2lzZUxldmVsEhsKF05PSVNFX0xFVkVMX1VOU1BFQ0lGSUVEEAASFQoRTk9JU0VfTEVWRUxfUVVJRVQQARIYChROT0lTRV9MRVZFTF9NT0RFUkFURRACEhQKEE5PSVNFX0xFVkVMX0xPVUQQAyp9Cg1TbGVlcFNjaGVkdWxlEh4KGlNMRUVQX1NDSEVEVUxFX1VOU1BFQ0lGSUVEEAASGAoUU0xFRVBfU0NIRURVTEVfRUFSTFkQARIZChVTTEVFUF9TQ0hFRFVMRV9OT1JNQUwQAhIXChNTTEVFUF9TQ0hFRFVMRV9MQVRFEAMqcwoLQ2xlYW5saW5lc3MSGwoXQ0xFQU5MSU5FU1NfVU5TUEVDSUZJRUQQABIUChBDTEVBTkxJTkVTU19WRVJZEAESGAoUQ0xFQU5MSU5FU1NfTU9ERVJBVEUQAhIXChNDTEVBTkxJTkVTU19SRUxBWEVEEAMqXwoIUGFydHlpbmcSGAoUUEFSVFlJTkdfVU5TUEVDSUZJRUQQABIPCgtQQVJUWUlOR19OTxABEhYKElBBUlRZSU5HX1NPTUVUSU1FUxACEhAKDFBBUlRZSU5HX1lFUxADQq4BChBjb20uY3JpYnNwYWNlLnYxQg1Sb29tbWF0ZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_google_type_date]);
 
 /**
  * Compatibility scoring stays client-side (computeCompatibility in useRoommates), so it is not modelled here.
@@ -19,11 +21,9 @@ export const file_cribspace_v1_roommate: GenFile = /*@__PURE__*/
  */
 export type RoommateInput = Message<"cribspace.v1.RoommateInput"> & {
   /**
-   * need_room | have_room
-   *
-   * @generated from field: string goal = 1;
+   * @generated from field: cribspace.v1.RoommateGoal goal = 1;
    */
-  goal: string;
+  goal: RoommateGoal;
 
   /**
    * @generated from field: string title = 2;
@@ -61,21 +61,27 @@ export type RoommateInput = Message<"cribspace.v1.RoommateInput"> & {
   budgetMax?: bigint;
 
   /**
-   * @generated from field: optional string move_in_date = 9;
+   * @generated from field: google.type.Date move_in_date = 9;
    */
-  moveInDate?: string;
+  moveInDate?: Date;
 
   /**
+   * TODO: enum, values not specified
+   *
    * @generated from field: optional string gender = 10;
    */
   gender?: string;
 
   /**
+   * TODO: enum, values not specified
+   *
    * @generated from field: optional string gender_preference = 11;
    */
   genderPreference?: string;
 
   /**
+   * TODO: enum or min/max ints, values not specified
+   *
    * @generated from field: string age_range = 12;
    */
   ageRange: string;
@@ -86,58 +92,52 @@ export type RoommateInput = Message<"cribspace.v1.RoommateInput"> & {
   occupation: string;
 
   /**
-   * no | outside | yes
-   *
-   * @generated from field: string smoking = 14;
+   * @generated from field: cribspace.v1.Smoking smoking = 14;
    */
-  smoking: string;
+  smoking: Smoking;
 
   /**
-   * no | have | ok
-   *
-   * @generated from field: string pets = 15;
+   * @generated from field: cribspace.v1.Pets pets = 15;
    */
-  pets: string;
+  pets: Pets;
 
   /**
-   * quiet | moderate | loud
-   *
-   * @generated from field: string noise_level = 16;
+   * @generated from field: cribspace.v1.NoiseLevel noise_level = 16;
    */
-  noiseLevel: string;
+  noiseLevel: NoiseLevel;
 
   /**
-   * early | normal | late
-   *
-   * @generated from field: string sleep_schedule = 17;
+   * @generated from field: cribspace.v1.SleepSchedule sleep_schedule = 17;
    */
-  sleepSchedule: string;
+  sleepSchedule: SleepSchedule;
 
   /**
-   * very | moderate | relaxed
-   *
-   * @generated from field: string cleanliness = 18;
+   * @generated from field: cribspace.v1.Cleanliness cleanliness = 18;
    */
-  cleanliness: string;
+  cleanliness: Cleanliness;
 
   /**
+   * TODO: enum, values not specified
+   *
    * @generated from field: optional string social_type = 19;
    */
   socialType?: string;
 
   /**
+   * TODO: enum, values not specified
+   *
    * @generated from field: optional string visitors_policy = 20;
    */
   visitorsPolicy?: string;
 
   /**
-   * no | sometimes | yes
-   *
-   * @generated from field: string partying = 21;
+   * @generated from field: cribspace.v1.Partying partying = 21;
    */
-  partying: string;
+  partying: Partying;
 
   /**
+   * TODO: enum, values not specified
+   *
    * @generated from field: string diet = 22;
    */
   diet: string;
@@ -185,7 +185,7 @@ export type RoommateProfile = Message<"cribspace.v1.RoommateProfile"> & {
   input?: RoommateInput;
 
   /**
-   * @generated from field: optional cribspace.v1.RoommateProfile.Owner profile = 4;
+   * @generated from field: cribspace.v1.RoommateProfile.Owner profile = 4;
    */
   profile?: RoommateProfile_Owner;
 };
@@ -218,4 +218,216 @@ export type RoommateProfile_Owner = Message<"cribspace.v1.RoommateProfile.Owner"
  */
 export const RoommateProfile_OwnerSchema: GenMessage<RoommateProfile_Owner> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_roommate, 1, 0);
+
+/**
+ * @generated from enum cribspace.v1.RoommateGoal
+ */
+export enum RoommateGoal {
+  /**
+   * @generated from enum value: ROOMMATE_GOAL_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ROOMMATE_GOAL_NEED_ROOM = 1;
+   */
+  NEED_ROOM = 1,
+
+  /**
+   * @generated from enum value: ROOMMATE_GOAL_HAVE_ROOM = 2;
+   */
+  HAVE_ROOM = 2,
+}
+
+/**
+ * Describes the enum cribspace.v1.RoommateGoal.
+ */
+export const RoommateGoalSchema: GenEnum<RoommateGoal> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 0);
+
+/**
+ * @generated from enum cribspace.v1.Smoking
+ */
+export enum Smoking {
+  /**
+   * @generated from enum value: SMOKING_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SMOKING_NO = 1;
+   */
+  NO = 1,
+
+  /**
+   * @generated from enum value: SMOKING_OUTSIDE = 2;
+   */
+  OUTSIDE = 2,
+
+  /**
+   * @generated from enum value: SMOKING_YES = 3;
+   */
+  YES = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.Smoking.
+ */
+export const SmokingSchema: GenEnum<Smoking> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 1);
+
+/**
+ * @generated from enum cribspace.v1.Pets
+ */
+export enum Pets {
+  /**
+   * @generated from enum value: PETS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PETS_NO = 1;
+   */
+  NO = 1,
+
+  /**
+   * @generated from enum value: PETS_HAVE = 2;
+   */
+  HAVE = 2,
+
+  /**
+   * @generated from enum value: PETS_OK = 3;
+   */
+  OK = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.Pets.
+ */
+export const PetsSchema: GenEnum<Pets> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 2);
+
+/**
+ * @generated from enum cribspace.v1.NoiseLevel
+ */
+export enum NoiseLevel {
+  /**
+   * @generated from enum value: NOISE_LEVEL_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: NOISE_LEVEL_QUIET = 1;
+   */
+  QUIET = 1,
+
+  /**
+   * @generated from enum value: NOISE_LEVEL_MODERATE = 2;
+   */
+  MODERATE = 2,
+
+  /**
+   * @generated from enum value: NOISE_LEVEL_LOUD = 3;
+   */
+  LOUD = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.NoiseLevel.
+ */
+export const NoiseLevelSchema: GenEnum<NoiseLevel> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 3);
+
+/**
+ * @generated from enum cribspace.v1.SleepSchedule
+ */
+export enum SleepSchedule {
+  /**
+   * @generated from enum value: SLEEP_SCHEDULE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SLEEP_SCHEDULE_EARLY = 1;
+   */
+  EARLY = 1,
+
+  /**
+   * @generated from enum value: SLEEP_SCHEDULE_NORMAL = 2;
+   */
+  NORMAL = 2,
+
+  /**
+   * @generated from enum value: SLEEP_SCHEDULE_LATE = 3;
+   */
+  LATE = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.SleepSchedule.
+ */
+export const SleepScheduleSchema: GenEnum<SleepSchedule> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 4);
+
+/**
+ * @generated from enum cribspace.v1.Cleanliness
+ */
+export enum Cleanliness {
+  /**
+   * @generated from enum value: CLEANLINESS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CLEANLINESS_VERY = 1;
+   */
+  VERY = 1,
+
+  /**
+   * @generated from enum value: CLEANLINESS_MODERATE = 2;
+   */
+  MODERATE = 2,
+
+  /**
+   * @generated from enum value: CLEANLINESS_RELAXED = 3;
+   */
+  RELAXED = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.Cleanliness.
+ */
+export const CleanlinessSchema: GenEnum<Cleanliness> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 5);
+
+/**
+ * @generated from enum cribspace.v1.Partying
+ */
+export enum Partying {
+  /**
+   * @generated from enum value: PARTYING_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PARTYING_NO = 1;
+   */
+  NO = 1,
+
+  /**
+   * @generated from enum value: PARTYING_SOMETIMES = 2;
+   */
+  SOMETIMES = 2,
+
+  /**
+   * @generated from enum value: PARTYING_YES = 3;
+   */
+  YES = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.Partying.
+ */
+export const PartyingSchema: GenEnum<Partying> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 6);
 

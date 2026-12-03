@@ -2,24 +2,37 @@ syntax = "proto3";
 
 package cribspace.v1;
 
+import "google/protobuf/duration.proto";
+
 // Conventions for every file in this package:
 //  * Money is int64 NAIRA. Never strings like "₦350,000".
-//  * Dates are strings "YYYY-MM-DD", times are "HH:MM", instants are Timestamp.
-//  * Enum-like fields are plain strings (values in comments) so JSON keeps the old Supabase values,
-//    e.g. "service-apartment". Validate in handlers.
-//  * `optional` = nullable column.
+//  * Calendar dates are google.type.Date, times of day are google.type.TimeOfDay,
+//    instants are google.protobuf.Timestamp, spans are google.protobuf.Duration,
+//    coordinates are google.type.LatLng.
+//  * Fixed value sets are enums, defined in the entity file that owns them. Value 0 is always
+//    *_UNSPECIFIED: "not set" on writes, "no filter" on list requests. Over JSON the values are the
+//    enum names (e.g. PROPERTY_TYPE_SERVICE_APARTMENT), so the client maps them to display labels.
+//  * `optional` is for nullable scalars/strings only. Message and enum fields already have presence.
 //  * Entities live in <name>.proto; each service has its own <name>_service.proto.
 //  * Every RPC has its own <Rpc>Request and <Rpc>Response (buf STANDARD lint).
+//  * Lists use `cursor`/`limit` in the request and `next_cursor` in the response.
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROLE_USER = 1;
+  ROLE_AGENT = 2;
+  ROLE_ADMIN = 3;
+}
 
 message User {
   string id = 1;
   optional string email = 2; // only returned to self and admins
   string display_name = 3;
   optional string avatar_url = 4;
-  optional string role_label = 5;
+  optional string role_label = 5; // free-text title shown on the profile, not the permission role
   optional string phone = 6; // only to self, or to a conversation partner
   optional string bio = 7;
-  string role = 8; // user | agent | admin
+  Role role = 8;
   bool verified_agent = 9;
 }
 
@@ -34,6 +47,6 @@ message AgentProfile {
 message AuthSession {
   string access_token = 1;
   string refresh_token = 2;
-  int32 expires_in = 3;
+  google.protobuf.Duration expires_in = 3; // lifetime of access_token
   User user = 4;
 }

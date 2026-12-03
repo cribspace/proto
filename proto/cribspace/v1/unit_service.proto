@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package cribspace.v1;
 
-import "cribspace/v1/property.proto";
+import "cribspace/v1/unit.proto";
 
 service UnitService {
   rpc ListUnits(ListUnitsRequest) returns (ListUnitsResponse); // public, active units ordered by name
@@ -28,7 +28,7 @@ message ListUnitBookingsResponse {
 message CreateUnitRequest {
   string property_id = 1;
   string name = 2;
-  optional int32 capacity = 3;
+  optional int32 capacity = 3; // default 2
 }
 message CreateUnitResponse {
   Unit unit = 1;

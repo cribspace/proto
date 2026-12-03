@@ -23,8 +23,7 @@ const (
 
 type StartConversationRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	PropertyId     string                 `protobuf:"bytes,1,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
-	AgentId        string                 `protobuf:"bytes,2,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
+	PropertyId     string                 `protobuf:"bytes,1,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"` // the agent is derived server-side from the property
 	InitialMessage string                 `protobuf:"bytes,3,opt,name=initial_message,json=initialMessage,proto3" json:"initial_message,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -63,13 +62,6 @@ func (*StartConversationRequest) Descriptor() ([]byte, []int) {
 func (x *StartConversationRequest) GetPropertyId() string {
 	if x != nil {
 		return x.PropertyId
-	}
-	return ""
-}
-
-func (x *StartConversationRequest) GetAgentId() string {
-	if x != nil {
-		return x.AgentId
 	}
 	return ""
 }
@@ -296,7 +288,7 @@ func (x *GetConversationResponse) GetConversation() *Conversation {
 type ListMessagesRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	ConversationId string                 `protobuf:"bytes,1,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
-	Before         string                 `protobuf:"bytes,2,opt,name=before,proto3" json:"before,omitempty"` // cursor; empty = latest
+	Cursor         string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"` // empty = latest
 	Limit          int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
@@ -339,9 +331,9 @@ func (x *ListMessagesRequest) GetConversationId() string {
 	return ""
 }
 
-func (x *ListMessagesRequest) GetBefore() string {
+func (x *ListMessagesRequest) GetCursor() string {
 	if x != nil {
-		return x.Before
+		return x.Cursor
 	}
 	return ""
 }
@@ -356,6 +348,7 @@ func (x *ListMessagesRequest) GetLimit() int32 {
 type ListMessagesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*Message             `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"` // empty = no older messages
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -395,6 +388,13 @@ func (x *ListMessagesResponse) GetItems() []*Message {
 		return x.Items
 	}
 	return nil
+}
+
+func (x *ListMessagesResponse) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
 }
 
 type SendMessageRequest struct {
@@ -745,12 +745,11 @@ var File_cribspace_v1_messaging_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_messaging_service_proto_rawDesc = "" +
 	"\n" +
-	"$cribspace/v1/messaging_service.proto\x12\fcribspace.v1\x1a\x1fcribspace/v1/conversation.proto\"\x7f\n" +
+	"$cribspace/v1/messaging_service.proto\x12\fcribspace.v1\x1a\x1fcribspace/v1/conversation.proto\"j\n" +
 	"\x18StartConversationRequest\x12\x1f\n" +
 	"\vproperty_id\x18\x01 \x01(\tR\n" +
-	"propertyId\x12\x19\n" +
-	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12'\n" +
-	"\x0finitial_message\x18\x03 \x01(\tR\x0einitialMessage\"D\n" +
+	"propertyId\x12'\n" +
+	"\x0finitial_message\x18\x03 \x01(\tR\x0einitialMessageJ\x04\b\x02\x10\x03\"D\n" +
 	"\x19StartConversationResponse\x12'\n" +
 	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\"\x1a\n" +
 	"\x18ListConversationsRequest\"M\n" +
@@ -762,10 +761,12 @@ const file_cribspace_v1_messaging_service_proto_rawDesc = "" +
 	"\fconversation\x18\x01 \x01(\v2\x1a.cribspace.v1.ConversationR\fconversation\"l\n" +
 	"\x13ListMessagesRequest\x12'\n" +
 	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\x12\x16\n" +
-	"\x06before\x18\x02 \x01(\tR\x06before\x12\x14\n" +
-	"\x05limit\x18\x03 \x01(\x05R\x05limit\"C\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x03 \x01(\x05R\x05limit\"d\n" +
 	"\x14ListMessagesResponse\x12+\n" +
-	"\x05items\x18\x01 \x03(\v2\x15.cribspace.v1.MessageR\x05items\"\x87\x01\n" +
+	"\x05items\x18\x01 \x03(\v2\x15.cribspace.v1.MessageR\x05items\x12\x1f\n" +
+	"\vnext_cursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\x87\x01\n" +
 	"\x12SendMessageRequest\x12'\n" +
 	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\x12\x18\n" +
 	"\acontent\x18\x02 \x01(\tR\acontent\x12 \n" +

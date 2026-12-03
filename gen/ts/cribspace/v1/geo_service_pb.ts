@@ -2,15 +2,17 @@
 // @generated from file cribspace/v1/geo_service.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { LatLng } from "../../google/type/latlng_pb";
+import { file_google_type_latlng } from "../../google/type/latlng_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/geo_service.proto.
  */
 export const file_cribspace_v1_geo_service: GenFile = /*@__PURE__*/
-  fileDesc("Ch5jcmlic3BhY2UvdjEvZ2VvX3NlcnZpY2UucHJvdG8SDGNyaWJzcGFjZS52MSIhCg5HZW9jb2RlUmVxdWVzdBIPCgdhZGRyZXNzGAEgASgJInsKD0dlb2NvZGVSZXNwb25zZRIQCgNsYXQYASABKAFIAIgBARIQCgNsbmcYAiABKAFIAYgBARIeChFmb3JtYXR0ZWRfYWRkcmVzcxgDIAEoCUgCiAEBQgYKBF9sYXRCBgoEX2xuZ0IUChJfZm9ybWF0dGVkX2FkZHJlc3MiNwoTUmVkZXNpZ25Sb29tUmVxdWVzdBIRCglpbWFnZV91cmwYASABKAkSDQoFc3R5bGUYAiABKAkiKQoUUmVkZXNpZ25Sb29tUmVzcG9uc2USEQoJaW1hZ2VfdXJsGAEgASgJMqsBCgpHZW9TZXJ2aWNlEkYKB0dlb2NvZGUSHC5jcmlic3BhY2UudjEuR2VvY29kZVJlcXVlc3QaHS5jcmlic3BhY2UudjEuR2VvY29kZVJlc3BvbnNlElUKDFJlZGVzaWduUm9vbRIhLmNyaWJzcGFjZS52MS5SZWRlc2lnblJvb21SZXF1ZXN0GiIuY3JpYnNwYWNlLnYxLlJlZGVzaWduUm9vbVJlc3BvbnNlQrABChBjb20uY3JpYnNwYWNlLnYxQg9HZW9TZXJ2aWNlUHJvdG9QAVo6Z2l0aHViLmNvbS9jcmlic3BhY2UvcHJvdG8vZ2VuL2dvL2NyaWJzcGFjZS92MTtjcmlic3BhY2V2MaICA0NYWKoCDENyaWJzcGFjZS5WMcoCDENyaWJzcGFjZVxWMeICGENyaWJzcGFjZVxWMVxHUEJNZXRhZGF0YeoCDUNyaWJzcGFjZTo6VjFiBnByb3RvMw");
+  fileDesc("Ch5jcmlic3BhY2UvdjEvZ2VvX3NlcnZpY2UucHJvdG8SDGNyaWJzcGFjZS52MSIhCg5HZW9jb2RlUmVxdWVzdBIPCgdhZGRyZXNzGAEgASgJIncKD0dlb2NvZGVSZXNwb25zZRIoCgtjb29yZGluYXRlcxgBIAEoCzITLmdvb2dsZS50eXBlLkxhdExuZxIeChFmb3JtYXR0ZWRfYWRkcmVzcxgDIAEoCUgAiAEBQhQKEl9mb3JtYXR0ZWRfYWRkcmVzc0oECAIQAyJQChNSZWRlc2lnblJvb21SZXF1ZXN0EhEKCWltYWdlX3VybBgBIAEoCRImCgVzdHlsZRgCIAEoDjIXLmNyaWJzcGFjZS52MS5Sb29tU3R5bGUiKQoUUmVkZXNpZ25Sb29tUmVzcG9uc2USEQoJaW1hZ2VfdXJsGAEgASgJKsIBCglSb29tU3R5bGUSGgoWUk9PTV9TVFlMRV9VTlNQRUNJRklFRBAAEhUKEVJPT01fU1RZTEVfTU9ERVJOEAESGwoXUk9PTV9TVFlMRV9TQ0FORElOQVZJQU4QAhIZChVST09NX1NUWUxFX0lORFVTVFJJQUwQAxIXChNST09NX1NUWUxFX0JPSEVNSUFOEAQSFQoRUk9PTV9TVFlMRV9MVVhVUlkQBRIaChZST09NX1NUWUxFX1RSQURJVElPTkFMEAYyqwEKCkdlb1NlcnZpY2USRgoHR2VvY29kZRIcLmNyaWJzcGFjZS52MS5HZW9jb2RlUmVxdWVzdBodLmNyaWJzcGFjZS52MS5HZW9jb2RlUmVzcG9uc2USVQoMUmVkZXNpZ25Sb29tEiEuY3JpYnNwYWNlLnYxLlJlZGVzaWduUm9vbVJlcXVlc3QaIi5jcmlic3BhY2UudjEuUmVkZXNpZ25Sb29tUmVzcG9uc2VCsAEKEGNvbS5jcmlic3BhY2UudjFCD0dlb1NlcnZpY2VQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_google_type_latlng]);
 
 /**
  * @generated from message cribspace.v1.GeocodeRequest
@@ -36,14 +38,11 @@ export const GeocodeRequestSchema: GenMessage<GeocodeRequest> = /*@__PURE__*/
  */
 export type GeocodeResponse = Message<"cribspace.v1.GeocodeResponse"> & {
   /**
-   * @generated from field: optional double lat = 1;
+   * unset when the address could not be resolved
+   *
+   * @generated from field: google.type.LatLng coordinates = 1;
    */
-  lat?: number;
-
-  /**
-   * @generated from field: optional double lng = 2;
-   */
-  lng?: number;
+  coordinates?: LatLng;
 
   /**
    * @generated from field: optional string formatted_address = 3;
@@ -68,11 +67,9 @@ export type RedesignRoomRequest = Message<"cribspace.v1.RedesignRoomRequest"> & 
   imageUrl: string;
 
   /**
-   * Modern | Scandinavian | Industrial | Bohemian | Luxury | Traditional
-   *
-   * @generated from field: string style = 2;
+   * @generated from field: cribspace.v1.RoomStyle style = 2;
    */
-  style: string;
+  style: RoomStyle;
 };
 
 /**
@@ -98,6 +95,52 @@ export type RedesignRoomResponse = Message<"cribspace.v1.RedesignRoomResponse"> 
  */
 export const RedesignRoomResponseSchema: GenMessage<RedesignRoomResponse> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_geo_service, 3);
+
+/**
+ * @generated from enum cribspace.v1.RoomStyle
+ */
+export enum RoomStyle {
+  /**
+   * @generated from enum value: ROOM_STYLE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ROOM_STYLE_MODERN = 1;
+   */
+  MODERN = 1,
+
+  /**
+   * @generated from enum value: ROOM_STYLE_SCANDINAVIAN = 2;
+   */
+  SCANDINAVIAN = 2,
+
+  /**
+   * @generated from enum value: ROOM_STYLE_INDUSTRIAL = 3;
+   */
+  INDUSTRIAL = 3,
+
+  /**
+   * @generated from enum value: ROOM_STYLE_BOHEMIAN = 4;
+   */
+  BOHEMIAN = 4,
+
+  /**
+   * @generated from enum value: ROOM_STYLE_LUXURY = 5;
+   */
+  LUXURY = 5,
+
+  /**
+   * @generated from enum value: ROOM_STYLE_TRADITIONAL = 6;
+   */
+  TRADITIONAL = 6,
+}
+
+/**
+ * Describes the enum cribspace.v1.RoomStyle.
+ */
+export const RoomStyleSchema: GenEnum<RoomStyle> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_geo_service, 0);
 
 /**
  * @generated from service cribspace.v1.GeoService

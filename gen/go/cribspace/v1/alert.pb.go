@@ -24,13 +24,13 @@ const (
 
 // Matching runs inside PropertyService.CreateProperty with the exact rules of the old
 // match_property_alerts trigger: location substring (location/city/state), budget range on the
-// integer price, type equal (case-insensitive), beds EQUAL when both set, never the lister, insert-only.
+// integer price, type equal, beds EQUAL when both set, never the lister, insert-only.
 type AlertInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Location      *string                `protobuf:"bytes,1,opt,name=location,proto3,oneof" json:"location,omitempty"`
 	MinBudget     *int64                 `protobuf:"varint,2,opt,name=min_budget,json=minBudget,proto3,oneof" json:"min_budget,omitempty"`
 	MaxBudget     *int64                 `protobuf:"varint,3,opt,name=max_budget,json=maxBudget,proto3,oneof" json:"max_budget,omitempty"`
-	PropertyType  *string                `protobuf:"bytes,4,opt,name=property_type,json=propertyType,proto3,oneof" json:"property_type,omitempty"`
+	PropertyType  PropertyType           `protobuf:"varint,4,opt,name=property_type,json=propertyType,proto3,enum=cribspace.v1.PropertyType" json:"property_type,omitempty"` // UNSPECIFIED = any type
 	Beds          *int32                 `protobuf:"varint,5,opt,name=beds,proto3,oneof" json:"beds,omitempty"`
 	Active        *bool                  `protobuf:"varint,6,opt,name=active,proto3,oneof" json:"active,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -88,11 +88,11 @@ func (x *AlertInput) GetMaxBudget() int64 {
 	return 0
 }
 
-func (x *AlertInput) GetPropertyType() string {
-	if x != nil && x.PropertyType != nil {
-		return *x.PropertyType
+func (x *AlertInput) GetPropertyType() PropertyType {
+	if x != nil {
+		return x.PropertyType
 	}
-	return ""
+	return PropertyType_PROPERTY_TYPE_UNSPECIFIED
 }
 
 func (x *AlertInput) GetBeds() int32 {
@@ -115,7 +115,7 @@ type Alert struct {
 	Location      *string                `protobuf:"bytes,2,opt,name=location,proto3,oneof" json:"location,omitempty"`
 	MinBudget     *int64                 `protobuf:"varint,3,opt,name=min_budget,json=minBudget,proto3,oneof" json:"min_budget,omitempty"`
 	MaxBudget     *int64                 `protobuf:"varint,4,opt,name=max_budget,json=maxBudget,proto3,oneof" json:"max_budget,omitempty"`
-	PropertyType  *string                `protobuf:"bytes,5,opt,name=property_type,json=propertyType,proto3,oneof" json:"property_type,omitempty"`
+	PropertyType  PropertyType           `protobuf:"varint,5,opt,name=property_type,json=propertyType,proto3,enum=cribspace.v1.PropertyType" json:"property_type,omitempty"` // UNSPECIFIED = any type
 	Beds          *int32                 `protobuf:"varint,6,opt,name=beds,proto3,oneof" json:"beds,omitempty"`
 	Active        bool                   `protobuf:"varint,7,opt,name=active,proto3" json:"active,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -180,11 +180,11 @@ func (x *Alert) GetMaxBudget() int64 {
 	return 0
 }
 
-func (x *Alert) GetPropertyType() string {
-	if x != nil && x.PropertyType != nil {
-		return *x.PropertyType
+func (x *Alert) GetPropertyType() PropertyType {
+	if x != nil {
+		return x.PropertyType
 	}
-	return ""
+	return PropertyType_PROPERTY_TYPE_UNSPECIFIED
 }
 
 func (x *Alert) GetBeds() int32 {
@@ -209,7 +209,7 @@ type AlertNotification struct {
 	PropertyId    string                 `protobuf:"bytes,4,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
 	Read          bool                   `protobuf:"varint,5,opt,name=read,proto3" json:"read,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	Property      *Property              `protobuf:"bytes,7,opt,name=property,proto3,oneof" json:"property,omitempty"`
+	Property      *Property              `protobuf:"bytes,7,opt,name=property,proto3" json:"property,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -297,38 +297,36 @@ var File_cribspace_v1_alert_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_alert_proto_rawDesc = "" +
 	"\n" +
-	"\x18cribspace/v1/alert.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa6\x02\n" +
+	"\x18cribspace/v1/alert.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xab\x02\n" +
 	"\n" +
 	"AlertInput\x12\x1f\n" +
 	"\blocation\x18\x01 \x01(\tH\x00R\blocation\x88\x01\x01\x12\"\n" +
 	"\n" +
 	"min_budget\x18\x02 \x01(\x03H\x01R\tminBudget\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"max_budget\x18\x03 \x01(\x03H\x02R\tmaxBudget\x88\x01\x01\x12(\n" +
-	"\rproperty_type\x18\x04 \x01(\tH\x03R\fpropertyType\x88\x01\x01\x12\x17\n" +
-	"\x04beds\x18\x05 \x01(\x05H\x04R\x04beds\x88\x01\x01\x12\x1b\n" +
-	"\x06active\x18\x06 \x01(\bH\x05R\x06active\x88\x01\x01B\v\n" +
+	"max_budget\x18\x03 \x01(\x03H\x02R\tmaxBudget\x88\x01\x01\x12?\n" +
+	"\rproperty_type\x18\x04 \x01(\x0e2\x1a.cribspace.v1.PropertyTypeR\fpropertyType\x12\x17\n" +
+	"\x04beds\x18\x05 \x01(\x05H\x03R\x04beds\x88\x01\x01\x12\x1b\n" +
+	"\x06active\x18\x06 \x01(\bH\x04R\x06active\x88\x01\x01B\v\n" +
 	"\t_locationB\r\n" +
 	"\v_min_budgetB\r\n" +
-	"\v_max_budgetB\x10\n" +
-	"\x0e_property_typeB\a\n" +
+	"\v_max_budgetB\a\n" +
 	"\x05_bedsB\t\n" +
-	"\a_active\"\xa1\x02\n" +
+	"\a_active\"\xa6\x02\n" +
 	"\x05Alert\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\blocation\x18\x02 \x01(\tH\x00R\blocation\x88\x01\x01\x12\"\n" +
 	"\n" +
 	"min_budget\x18\x03 \x01(\x03H\x01R\tminBudget\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"max_budget\x18\x04 \x01(\x03H\x02R\tmaxBudget\x88\x01\x01\x12(\n" +
-	"\rproperty_type\x18\x05 \x01(\tH\x03R\fpropertyType\x88\x01\x01\x12\x17\n" +
-	"\x04beds\x18\x06 \x01(\x05H\x04R\x04beds\x88\x01\x01\x12\x16\n" +
+	"max_budget\x18\x04 \x01(\x03H\x02R\tmaxBudget\x88\x01\x01\x12?\n" +
+	"\rproperty_type\x18\x05 \x01(\x0e2\x1a.cribspace.v1.PropertyTypeR\fpropertyType\x12\x17\n" +
+	"\x04beds\x18\x06 \x01(\x05H\x03R\x04beds\x88\x01\x01\x12\x16\n" +
 	"\x06active\x18\a \x01(\bR\x06activeB\v\n" +
 	"\t_locationB\r\n" +
 	"\v_min_budgetB\r\n" +
-	"\v_max_budgetB\x10\n" +
-	"\x0e_property_typeB\a\n" +
-	"\x05_beds\"\x8d\x02\n" +
+	"\v_max_budgetB\a\n" +
+	"\x05_beds\"\xfb\x01\n" +
 	"\x11AlertNotification\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\balert_id\x18\x02 \x01(\tR\aalertId\x12\x17\n" +
@@ -337,9 +335,8 @@ const file_cribspace_v1_alert_proto_rawDesc = "" +
 	"propertyId\x12\x12\n" +
 	"\x04read\x18\x05 \x01(\bR\x04read\x129\n" +
 	"\n" +
-	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x127\n" +
-	"\bproperty\x18\a \x01(\v2\x16.cribspace.v1.PropertyH\x00R\bproperty\x88\x01\x01B\v\n" +
-	"\t_propertyB\xab\x01\n" +
+	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x122\n" +
+	"\bproperty\x18\a \x01(\v2\x16.cribspace.v1.PropertyR\bpropertyB\xab\x01\n" +
 	"\x10com.cribspace.v1B\n" +
 	"AlertProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
@@ -360,17 +357,20 @@ var file_cribspace_v1_alert_proto_goTypes = []any{
 	(*AlertInput)(nil),            // 0: cribspace.v1.AlertInput
 	(*Alert)(nil),                 // 1: cribspace.v1.Alert
 	(*AlertNotification)(nil),     // 2: cribspace.v1.AlertNotification
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
-	(*Property)(nil),              // 4: cribspace.v1.Property
+	(PropertyType)(0),             // 3: cribspace.v1.PropertyType
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+	(*Property)(nil),              // 5: cribspace.v1.Property
 }
 var file_cribspace_v1_alert_proto_depIdxs = []int32{
-	3, // 0: cribspace.v1.AlertNotification.created_at:type_name -> google.protobuf.Timestamp
-	4, // 1: cribspace.v1.AlertNotification.property:type_name -> cribspace.v1.Property
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	3, // 0: cribspace.v1.AlertInput.property_type:type_name -> cribspace.v1.PropertyType
+	3, // 1: cribspace.v1.Alert.property_type:type_name -> cribspace.v1.PropertyType
+	4, // 2: cribspace.v1.AlertNotification.created_at:type_name -> google.protobuf.Timestamp
+	5, // 3: cribspace.v1.AlertNotification.property:type_name -> cribspace.v1.Property
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_alert_proto_init() }
@@ -381,7 +381,6 @@ func file_cribspace_v1_alert_proto_init() {
 	file_cribspace_v1_property_proto_init()
 	file_cribspace_v1_alert_proto_msgTypes[0].OneofWrappers = []any{}
 	file_cribspace_v1_alert_proto_msgTypes[1].OneofWrappers = []any{}
-	file_cribspace_v1_alert_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

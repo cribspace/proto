@@ -3,6 +3,8 @@ syntax = "proto3";
 package cribspace.v1;
 
 import "cribspace/v1/booking.proto";
+import "google/type/date.proto";
+import "google/type/timeofday.proto";
 
 service BookingService {
   rpc CreateBooking(CreateBookingRequest) returns (CreateBookingResponse);
@@ -15,10 +17,10 @@ service BookingService {
 message CreateBookingRequest {
   string property_id = 1; // user_id and agent_id are derived server-side, never accepted
   optional string unit_id = 2;
-  string booking_date = 3; // YYYY-MM-DD (always sent today, stays included)
-  string booking_time = 4; // HH:MM
-  optional string check_in_date = 5;
-  optional string check_out_date = 6; // must be after check_in_date
+  google.type.Date booking_date = 3; // always sent today, stays included
+  google.type.TimeOfDay booking_time = 4;
+  google.type.Date check_in_date = 5;
+  google.type.Date check_out_date = 6; // must be after check_in_date; both or neither
   optional string note = 7;
 }
 message CreateBookingResponse {
@@ -42,7 +44,7 @@ message CancelBookingResponse {}
 
 message UpdateBookingStatusRequest {
   string id = 1;
-  string status = 2; // confirmed | cancelled | completed
+  BookingStatus status = 2; // CONFIRMED, CANCELLED or COMPLETED only
 }
 message UpdateBookingStatusResponse {
   Booking booking = 1;

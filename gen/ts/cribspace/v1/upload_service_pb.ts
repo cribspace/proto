@@ -2,26 +2,24 @@
 // @generated from file cribspace/v1/upload_service.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/upload_service.proto.
  */
 export const file_cribspace_v1_upload_service: GenFile = /*@__PURE__*/
-  fileDesc("CiFjcmlic3BhY2UvdjEvdXBsb2FkX3NlcnZpY2UucHJvdG8SDGNyaWJzcGFjZS52MSJjChRQcmVzaWduVXBsb2FkUmVxdWVzdBIPCgdwdXJwb3NlGAEgASgJEhQKDGNvbnRlbnRfdHlwZRgCIAEoCRISCgpzaXplX2J5dGVzGAMgASgDEhAKCGZpbGVuYW1lGAQgASgJIkwKFVByZXNpZ25VcGxvYWRSZXNwb25zZRISCgp1cGxvYWRfdXJsGAEgASgJEgsKA2tleRgCIAEoCRISCgpwdWJsaWNfdXJsGAMgASgJIiIKE0dldFNpZ25lZFVybFJlcXVlc3QSCwoDa2V5GAEgASgJIiMKFEdldFNpZ25lZFVybFJlc3BvbnNlEgsKA3VybBgBIAEoCTLAAQoNVXBsb2FkU2VydmljZRJYCg1QcmVzaWduVXBsb2FkEiIuY3JpYnNwYWNlLnYxLlByZXNpZ25VcGxvYWRSZXF1ZXN0GiMuY3JpYnNwYWNlLnYxLlByZXNpZ25VcGxvYWRSZXNwb25zZRJVCgxHZXRTaWduZWRVcmwSIS5jcmlic3BhY2UudjEuR2V0U2lnbmVkVXJsUmVxdWVzdBoiLmNyaWJzcGFjZS52MS5HZXRTaWduZWRVcmxSZXNwb25zZUKzAQoQY29tLmNyaWJzcGFjZS52MUISVXBsb2FkU2VydmljZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM");
+  fileDesc("CiFjcmlic3BhY2UvdjEvdXBsb2FkX3NlcnZpY2UucHJvdG8SDGNyaWJzcGFjZS52MSKAAQoUUHJlc2lnblVwbG9hZFJlcXVlc3QSLAoHcHVycG9zZRgBIAEoDjIbLmNyaWJzcGFjZS52MS5VcGxvYWRQdXJwb3NlEhQKDGNvbnRlbnRfdHlwZRgCIAEoCRISCgpzaXplX2J5dGVzGAMgASgDEhAKCGZpbGVuYW1lGAQgASgJImAKFVByZXNpZ25VcGxvYWRSZXNwb25zZRISCgp1cGxvYWRfdXJsGAEgASgJEgsKA2tleRgCIAEoCRIXCgpwdWJsaWNfdXJsGAMgASgJSACIAQFCDQoLX3B1YmxpY191cmwiIgoTR2V0U2lnbmVkVXJsUmVxdWVzdBILCgNrZXkYASABKAkiIwoUR2V0U2lnbmVkVXJsUmVzcG9uc2USCwoDdXJsGAEgASgJKtQBCg1VcGxvYWRQdXJwb3NlEh4KGlVQTE9BRF9QVVJQT1NFX1VOU1BFQ0lGSUVEEAASIQodVVBMT0FEX1BVUlBPU0VfUFJPUEVSVFlfSU1BR0UQARIhCh1VUExPQURfUFVSUE9TRV9QUk9QRVJUWV9WSURFTxACEh0KGVVQTE9BRF9QVVJQT1NFX0NIQVRfSU1BR0UQAxIjCh9VUExPQURfUFVSUE9TRV9WRVJJRklDQVRJT05fRE9DEAQSGQoVVVBMT0FEX1BVUlBPU0VfQVZBVEFSEAUywAEKDVVwbG9hZFNlcnZpY2USWAoNUHJlc2lnblVwbG9hZBIiLmNyaWJzcGFjZS52MS5QcmVzaWduVXBsb2FkUmVxdWVzdBojLmNyaWJzcGFjZS52MS5QcmVzaWduVXBsb2FkUmVzcG9uc2USVQoMR2V0U2lnbmVkVXJsEiEuY3JpYnNwYWNlLnYxLkdldFNpZ25lZFVybFJlcXVlc3QaIi5jcmlic3BhY2UudjEuR2V0U2lnbmVkVXJsUmVzcG9uc2VCswEKEGNvbS5jcmlic3BhY2UudjFCElVwbG9hZFNlcnZpY2VQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z");
 
 /**
  * @generated from message cribspace.v1.PresignUploadRequest
  */
 export type PresignUploadRequest = Message<"cribspace.v1.PresignUploadRequest"> & {
   /**
-   * property_image | property_video | chat_image | verification_doc | avatar
-   *
-   * @generated from field: string purpose = 1;
+   * @generated from field: cribspace.v1.UploadPurpose purpose = 1;
    */
-  purpose: string;
+  purpose: UploadPurpose;
 
   /**
    * @generated from field: string content_type = 2;
@@ -63,11 +61,11 @@ export type PresignUploadResponse = Message<"cribspace.v1.PresignUploadResponse"
   key: string;
 
   /**
-   * empty for private purposes
+   * unset for private purposes
    *
-   * @generated from field: string public_url = 3;
+   * @generated from field: optional string public_url = 3;
    */
-  publicUrl: string;
+  publicUrl?: string;
 };
 
 /**
@@ -110,6 +108,49 @@ export type GetSignedUrlResponse = Message<"cribspace.v1.GetSignedUrlResponse"> 
  */
 export const GetSignedUrlResponseSchema: GenMessage<GetSignedUrlResponse> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_upload_service, 3);
+
+/**
+ * @generated from enum cribspace.v1.UploadPurpose
+ */
+export enum UploadPurpose {
+  /**
+   * @generated from enum value: UPLOAD_PURPOSE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: UPLOAD_PURPOSE_PROPERTY_IMAGE = 1;
+   */
+  PROPERTY_IMAGE = 1,
+
+  /**
+   * @generated from enum value: UPLOAD_PURPOSE_PROPERTY_VIDEO = 2;
+   */
+  PROPERTY_VIDEO = 2,
+
+  /**
+   * @generated from enum value: UPLOAD_PURPOSE_CHAT_IMAGE = 3;
+   */
+  CHAT_IMAGE = 3,
+
+  /**
+   * private
+   *
+   * @generated from enum value: UPLOAD_PURPOSE_VERIFICATION_DOC = 4;
+   */
+  VERIFICATION_DOC = 4,
+
+  /**
+   * @generated from enum value: UPLOAD_PURPOSE_AVATAR = 5;
+   */
+  AVATAR = 5,
+}
+
+/**
+ * Describes the enum cribspace.v1.UploadPurpose.
+ */
+export const UploadPurposeSchema: GenEnum<UploadPurpose> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_upload_service, 0);
 
 /**
  * The client PUTs the file straight to object storage (S3/R2) using the presigned URL.

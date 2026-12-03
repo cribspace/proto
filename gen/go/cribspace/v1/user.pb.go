@@ -9,6 +9,7 @@ package cribspacev1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	durationpb "google.golang.org/protobuf/types/known/durationpb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -21,16 +22,68 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type Role int32
+
+const (
+	Role_ROLE_UNSPECIFIED Role = 0
+	Role_ROLE_USER        Role = 1
+	Role_ROLE_AGENT       Role = 2
+	Role_ROLE_ADMIN       Role = 3
+)
+
+// Enum value maps for Role.
+var (
+	Role_name = map[int32]string{
+		0: "ROLE_UNSPECIFIED",
+		1: "ROLE_USER",
+		2: "ROLE_AGENT",
+		3: "ROLE_ADMIN",
+	}
+	Role_value = map[string]int32{
+		"ROLE_UNSPECIFIED": 0,
+		"ROLE_USER":        1,
+		"ROLE_AGENT":       2,
+		"ROLE_ADMIN":       3,
+	}
+)
+
+func (x Role) Enum() *Role {
+	p := new(Role)
+	*p = x
+	return p
+}
+
+func (x Role) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Role) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_user_proto_enumTypes[0].Descriptor()
+}
+
+func (Role) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_user_proto_enumTypes[0]
+}
+
+func (x Role) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Role.Descriptor instead.
+func (Role) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_user_proto_rawDescGZIP(), []int{0}
+}
+
 type User struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Email         *string                `protobuf:"bytes,2,opt,name=email,proto3,oneof" json:"email,omitempty"` // only returned to self and admins
 	DisplayName   string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	AvatarUrl     *string                `protobuf:"bytes,4,opt,name=avatar_url,json=avatarUrl,proto3,oneof" json:"avatar_url,omitempty"`
-	RoleLabel     *string                `protobuf:"bytes,5,opt,name=role_label,json=roleLabel,proto3,oneof" json:"role_label,omitempty"`
-	Phone         *string                `protobuf:"bytes,6,opt,name=phone,proto3,oneof" json:"phone,omitempty"` // only to self, or to a conversation partner
+	RoleLabel     *string                `protobuf:"bytes,5,opt,name=role_label,json=roleLabel,proto3,oneof" json:"role_label,omitempty"` // free-text title shown on the profile, not the permission role
+	Phone         *string                `protobuf:"bytes,6,opt,name=phone,proto3,oneof" json:"phone,omitempty"`                          // only to self, or to a conversation partner
 	Bio           *string                `protobuf:"bytes,7,opt,name=bio,proto3,oneof" json:"bio,omitempty"`
-	Role          string                 `protobuf:"bytes,8,opt,name=role,proto3" json:"role,omitempty"` // user | agent | admin
+	Role          Role                   `protobuf:"varint,8,opt,name=role,proto3,enum=cribspace.v1.Role" json:"role,omitempty"`
 	VerifiedAgent bool                   `protobuf:"varint,9,opt,name=verified_agent,json=verifiedAgent,proto3" json:"verified_agent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -115,11 +168,11 @@ func (x *User) GetBio() string {
 	return ""
 }
 
-func (x *User) GetRole() string {
+func (x *User) GetRole() Role {
 	if x != nil {
 		return x.Role
 	}
-	return ""
+	return Role_ROLE_UNSPECIFIED
 }
 
 func (x *User) GetVerifiedAgent() bool {
@@ -209,7 +262,7 @@ type AuthSession struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	RefreshToken  string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
-	ExpiresIn     int32                  `protobuf:"varint,3,opt,name=expires_in,json=expiresIn,proto3" json:"expires_in,omitempty"`
+	ExpiresIn     *durationpb.Duration   `protobuf:"bytes,3,opt,name=expires_in,json=expiresIn,proto3" json:"expires_in,omitempty"` // lifetime of access_token
 	User          *User                  `protobuf:"bytes,4,opt,name=user,proto3" json:"user,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -259,11 +312,11 @@ func (x *AuthSession) GetRefreshToken() string {
 	return ""
 }
 
-func (x *AuthSession) GetExpiresIn() int32 {
+func (x *AuthSession) GetExpiresIn() *durationpb.Duration {
 	if x != nil {
 		return x.ExpiresIn
 	}
-	return 0
+	return nil
 }
 
 func (x *AuthSession) GetUser() *User {
@@ -277,7 +330,7 @@ var File_cribspace_v1_user_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x17cribspace/v1/user.proto\x12\fcribspace.v1\"\xc3\x02\n" +
+	"\x17cribspace/v1/user.proto\x12\fcribspace.v1\x1a\x1egoogle/protobuf/duration.proto\"\xd7\x02\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x88\x01\x01\x12!\n" +
@@ -287,8 +340,8 @@ const file_cribspace_v1_user_proto_rawDesc = "" +
 	"\n" +
 	"role_label\x18\x05 \x01(\tH\x02R\troleLabel\x88\x01\x01\x12\x19\n" +
 	"\x05phone\x18\x06 \x01(\tH\x03R\x05phone\x88\x01\x01\x12\x15\n" +
-	"\x03bio\x18\a \x01(\tH\x04R\x03bio\x88\x01\x01\x12\x12\n" +
-	"\x04role\x18\b \x01(\tR\x04role\x12%\n" +
+	"\x03bio\x18\a \x01(\tH\x04R\x03bio\x88\x01\x01\x12&\n" +
+	"\x04role\x18\b \x01(\x0e2\x12.cribspace.v1.RoleR\x04role\x12%\n" +
 	"\x0everified_agent\x18\t \x01(\bR\rverifiedAgentB\b\n" +
 	"\x06_emailB\r\n" +
 	"\v_avatar_urlB\r\n" +
@@ -301,13 +354,20 @@ const file_cribspace_v1_user_proto_rawDesc = "" +
 	"\freview_count\x18\x03 \x01(\x05R\vreviewCount\x12\x1d\n" +
 	"\n" +
 	"avg_rating\x18\x04 \x01(\x01R\tavgRating\x12-\n" +
-	"\x12conversation_count\x18\x05 \x01(\x05R\x11conversationCount\"\x9c\x01\n" +
+	"\x12conversation_count\x18\x05 \x01(\x05R\x11conversationCount\"\xb7\x01\n" +
 	"\vAuthSession\x12!\n" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12#\n" +
-	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x12\x1d\n" +
+	"\rrefresh_token\x18\x02 \x01(\tR\frefreshToken\x128\n" +
 	"\n" +
-	"expires_in\x18\x03 \x01(\x05R\texpiresIn\x12&\n" +
-	"\x04user\x18\x04 \x01(\v2\x12.cribspace.v1.UserR\x04userB\xaa\x01\n" +
+	"expires_in\x18\x03 \x01(\v2\x19.google.protobuf.DurationR\texpiresIn\x12&\n" +
+	"\x04user\x18\x04 \x01(\v2\x12.cribspace.v1.UserR\x04user*K\n" +
+	"\x04Role\x12\x14\n" +
+	"\x10ROLE_UNSPECIFIED\x10\x00\x12\r\n" +
+	"\tROLE_USER\x10\x01\x12\x0e\n" +
+	"\n" +
+	"ROLE_AGENT\x10\x02\x12\x0e\n" +
+	"\n" +
+	"ROLE_ADMIN\x10\x03B\xaa\x01\n" +
 	"\x10com.cribspace.v1B\tUserProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -322,20 +382,25 @@ func file_cribspace_v1_user_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_user_proto_rawDescData
 }
 
+var file_cribspace_v1_user_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_cribspace_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_cribspace_v1_user_proto_goTypes = []any{
-	(*User)(nil),         // 0: cribspace.v1.User
-	(*AgentProfile)(nil), // 1: cribspace.v1.AgentProfile
-	(*AuthSession)(nil),  // 2: cribspace.v1.AuthSession
+	(Role)(0),                   // 0: cribspace.v1.Role
+	(*User)(nil),                // 1: cribspace.v1.User
+	(*AgentProfile)(nil),        // 2: cribspace.v1.AgentProfile
+	(*AuthSession)(nil),         // 3: cribspace.v1.AuthSession
+	(*durationpb.Duration)(nil), // 4: google.protobuf.Duration
 }
 var file_cribspace_v1_user_proto_depIdxs = []int32{
-	0, // 0: cribspace.v1.AgentProfile.user:type_name -> cribspace.v1.User
-	0, // 1: cribspace.v1.AuthSession.user:type_name -> cribspace.v1.User
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // 0: cribspace.v1.User.role:type_name -> cribspace.v1.Role
+	1, // 1: cribspace.v1.AgentProfile.user:type_name -> cribspace.v1.User
+	4, // 2: cribspace.v1.AuthSession.expires_in:type_name -> google.protobuf.Duration
+	1, // 3: cribspace.v1.AuthSession.user:type_name -> cribspace.v1.User
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_user_proto_init() }
@@ -349,13 +414,14 @@ func file_cribspace_v1_user_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_user_proto_rawDesc), len(file_cribspace_v1_user_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cribspace_v1_user_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_user_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_user_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_user_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_user_proto = out.File

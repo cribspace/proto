@@ -11,8 +11,8 @@ service VerificationService {
 }
 
 message SubmitVerificationRequest {
-  string id_type = 1; // nin | international_passport
-  string document_key = 2; // key from PresignUpload(purpose=verification_doc)
+  IdDocumentType id_type = 1;
+  string document_key = 2; // key from PresignUpload(purpose=UPLOAD_PURPOSE_VERIFICATION_DOC)
 }
 message SubmitVerificationResponse {
   Verification verification = 1;

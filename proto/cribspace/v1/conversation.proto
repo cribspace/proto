@@ -4,6 +4,13 @@ package cribspace.v1;
 
 import "google/protobuf/timestamp.proto";
 
+enum EventType {
+  EVENT_TYPE_UNSPECIFIED = 0;
+  EVENT_TYPE_CONVERSATION_CHANGED = 1;
+  EVENT_TYPE_MESSAGE_NEW = 2;
+  EVENT_TYPE_ALERT_NEW = 3;
+}
+
 message Conversation {
   message OtherUser {
     optional string display_name = 1;
@@ -23,8 +30,8 @@ message Conversation {
   optional string last_message_text = 6;
   google.protobuf.Timestamp created_at = 7;
   int32 unread_count = 8;
-  optional OtherUser other_user = 9; // the party that isn't the caller (one query, no N+1)
-  optional PropertySummary property = 10;
+  OtherUser other_user = 9; // the party that isn't the caller (one query, no N+1)
+  PropertySummary property = 10;
 }
 
 message Message {
@@ -39,6 +46,6 @@ message Message {
 
 // Realtime hint. The hooks only used realtime to refetch, so events stay tiny.
 message Event {
-  string type = 1; // conversation.changed | message.new | alert.new
-  string conversation_id = 2;
+  EventType type = 1;
+  string conversation_id = 2; // empty for ALERT_NEW
 }

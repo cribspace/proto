@@ -21,9 +21,67 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type UploadPurpose int32
+
+const (
+	UploadPurpose_UPLOAD_PURPOSE_UNSPECIFIED      UploadPurpose = 0
+	UploadPurpose_UPLOAD_PURPOSE_PROPERTY_IMAGE   UploadPurpose = 1
+	UploadPurpose_UPLOAD_PURPOSE_PROPERTY_VIDEO   UploadPurpose = 2
+	UploadPurpose_UPLOAD_PURPOSE_CHAT_IMAGE       UploadPurpose = 3
+	UploadPurpose_UPLOAD_PURPOSE_VERIFICATION_DOC UploadPurpose = 4 // private
+	UploadPurpose_UPLOAD_PURPOSE_AVATAR           UploadPurpose = 5
+)
+
+// Enum value maps for UploadPurpose.
+var (
+	UploadPurpose_name = map[int32]string{
+		0: "UPLOAD_PURPOSE_UNSPECIFIED",
+		1: "UPLOAD_PURPOSE_PROPERTY_IMAGE",
+		2: "UPLOAD_PURPOSE_PROPERTY_VIDEO",
+		3: "UPLOAD_PURPOSE_CHAT_IMAGE",
+		4: "UPLOAD_PURPOSE_VERIFICATION_DOC",
+		5: "UPLOAD_PURPOSE_AVATAR",
+	}
+	UploadPurpose_value = map[string]int32{
+		"UPLOAD_PURPOSE_UNSPECIFIED":      0,
+		"UPLOAD_PURPOSE_PROPERTY_IMAGE":   1,
+		"UPLOAD_PURPOSE_PROPERTY_VIDEO":   2,
+		"UPLOAD_PURPOSE_CHAT_IMAGE":       3,
+		"UPLOAD_PURPOSE_VERIFICATION_DOC": 4,
+		"UPLOAD_PURPOSE_AVATAR":           5,
+	}
+)
+
+func (x UploadPurpose) Enum() *UploadPurpose {
+	p := new(UploadPurpose)
+	*p = x
+	return p
+}
+
+func (x UploadPurpose) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (UploadPurpose) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_upload_service_proto_enumTypes[0].Descriptor()
+}
+
+func (UploadPurpose) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_upload_service_proto_enumTypes[0]
+}
+
+func (x UploadPurpose) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use UploadPurpose.Descriptor instead.
+func (UploadPurpose) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_upload_service_proto_rawDescGZIP(), []int{0}
+}
+
 type PresignUploadRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Purpose       string                 `protobuf:"bytes,1,opt,name=purpose,proto3" json:"purpose,omitempty"` // property_image | property_video | chat_image | verification_doc | avatar
+	Purpose       UploadPurpose          `protobuf:"varint,1,opt,name=purpose,proto3,enum=cribspace.v1.UploadPurpose" json:"purpose,omitempty"`
 	ContentType   string                 `protobuf:"bytes,2,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
 	SizeBytes     int64                  `protobuf:"varint,3,opt,name=size_bytes,json=sizeBytes,proto3" json:"size_bytes,omitempty"` // limits: images 5MB, video 50MB, enforced here
 	Filename      string                 `protobuf:"bytes,4,opt,name=filename,proto3" json:"filename,omitempty"`
@@ -61,11 +119,11 @@ func (*PresignUploadRequest) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_upload_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *PresignUploadRequest) GetPurpose() string {
+func (x *PresignUploadRequest) GetPurpose() UploadPurpose {
 	if x != nil {
 		return x.Purpose
 	}
-	return ""
+	return UploadPurpose_UPLOAD_PURPOSE_UNSPECIFIED
 }
 
 func (x *PresignUploadRequest) GetContentType() string {
@@ -93,7 +151,7 @@ type PresignUploadResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UploadUrl     string                 `protobuf:"bytes,1,opt,name=upload_url,json=uploadUrl,proto3" json:"upload_url,omitempty"`
 	Key           string                 `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
-	PublicUrl     string                 `protobuf:"bytes,3,opt,name=public_url,json=publicUrl,proto3" json:"public_url,omitempty"` // empty for private purposes
+	PublicUrl     *string                `protobuf:"bytes,3,opt,name=public_url,json=publicUrl,proto3,oneof" json:"public_url,omitempty"` // unset for private purposes
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -143,8 +201,8 @@ func (x *PresignUploadResponse) GetKey() string {
 }
 
 func (x *PresignUploadResponse) GetPublicUrl() string {
-	if x != nil {
-		return x.PublicUrl
+	if x != nil && x.PublicUrl != nil {
+		return *x.PublicUrl
 	}
 	return ""
 }
@@ -241,23 +299,31 @@ var File_cribspace_v1_upload_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_upload_service_proto_rawDesc = "" +
 	"\n" +
-	"!cribspace/v1/upload_service.proto\x12\fcribspace.v1\"\x8e\x01\n" +
-	"\x14PresignUploadRequest\x12\x18\n" +
-	"\apurpose\x18\x01 \x01(\tR\apurpose\x12!\n" +
+	"!cribspace/v1/upload_service.proto\x12\fcribspace.v1\"\xab\x01\n" +
+	"\x14PresignUploadRequest\x125\n" +
+	"\apurpose\x18\x01 \x01(\x0e2\x1b.cribspace.v1.UploadPurposeR\apurpose\x12!\n" +
 	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\x12\x1d\n" +
 	"\n" +
 	"size_bytes\x18\x03 \x01(\x03R\tsizeBytes\x12\x1a\n" +
-	"\bfilename\x18\x04 \x01(\tR\bfilename\"g\n" +
+	"\bfilename\x18\x04 \x01(\tR\bfilename\"{\n" +
 	"\x15PresignUploadResponse\x12\x1d\n" +
 	"\n" +
 	"upload_url\x18\x01 \x01(\tR\tuploadUrl\x12\x10\n" +
-	"\x03key\x18\x02 \x01(\tR\x03key\x12\x1d\n" +
+	"\x03key\x18\x02 \x01(\tR\x03key\x12\"\n" +
 	"\n" +
-	"public_url\x18\x03 \x01(\tR\tpublicUrl\"'\n" +
+	"public_url\x18\x03 \x01(\tH\x00R\tpublicUrl\x88\x01\x01B\r\n" +
+	"\v_public_url\"'\n" +
 	"\x13GetSignedUrlRequest\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\"(\n" +
 	"\x14GetSignedUrlResponse\x12\x10\n" +
-	"\x03url\x18\x01 \x01(\tR\x03url2\xc0\x01\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url*\xd4\x01\n" +
+	"\rUploadPurpose\x12\x1e\n" +
+	"\x1aUPLOAD_PURPOSE_UNSPECIFIED\x10\x00\x12!\n" +
+	"\x1dUPLOAD_PURPOSE_PROPERTY_IMAGE\x10\x01\x12!\n" +
+	"\x1dUPLOAD_PURPOSE_PROPERTY_VIDEO\x10\x02\x12\x1d\n" +
+	"\x19UPLOAD_PURPOSE_CHAT_IMAGE\x10\x03\x12#\n" +
+	"\x1fUPLOAD_PURPOSE_VERIFICATION_DOC\x10\x04\x12\x19\n" +
+	"\x15UPLOAD_PURPOSE_AVATAR\x10\x052\xc0\x01\n" +
 	"\rUploadService\x12X\n" +
 	"\rPresignUpload\x12\".cribspace.v1.PresignUploadRequest\x1a#.cribspace.v1.PresignUploadResponse\x12U\n" +
 	"\fGetSignedUrl\x12!.cribspace.v1.GetSignedUrlRequest\x1a\".cribspace.v1.GetSignedUrlResponseB\xb3\x01\n" +
@@ -275,23 +341,26 @@ func file_cribspace_v1_upload_service_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_upload_service_proto_rawDescData
 }
 
+var file_cribspace_v1_upload_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_cribspace_v1_upload_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_cribspace_v1_upload_service_proto_goTypes = []any{
-	(*PresignUploadRequest)(nil),  // 0: cribspace.v1.PresignUploadRequest
-	(*PresignUploadResponse)(nil), // 1: cribspace.v1.PresignUploadResponse
-	(*GetSignedUrlRequest)(nil),   // 2: cribspace.v1.GetSignedUrlRequest
-	(*GetSignedUrlResponse)(nil),  // 3: cribspace.v1.GetSignedUrlResponse
+	(UploadPurpose)(0),            // 0: cribspace.v1.UploadPurpose
+	(*PresignUploadRequest)(nil),  // 1: cribspace.v1.PresignUploadRequest
+	(*PresignUploadResponse)(nil), // 2: cribspace.v1.PresignUploadResponse
+	(*GetSignedUrlRequest)(nil),   // 3: cribspace.v1.GetSignedUrlRequest
+	(*GetSignedUrlResponse)(nil),  // 4: cribspace.v1.GetSignedUrlResponse
 }
 var file_cribspace_v1_upload_service_proto_depIdxs = []int32{
-	0, // 0: cribspace.v1.UploadService.PresignUpload:input_type -> cribspace.v1.PresignUploadRequest
-	2, // 1: cribspace.v1.UploadService.GetSignedUrl:input_type -> cribspace.v1.GetSignedUrlRequest
-	1, // 2: cribspace.v1.UploadService.PresignUpload:output_type -> cribspace.v1.PresignUploadResponse
-	3, // 3: cribspace.v1.UploadService.GetSignedUrl:output_type -> cribspace.v1.GetSignedUrlResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: cribspace.v1.PresignUploadRequest.purpose:type_name -> cribspace.v1.UploadPurpose
+	1, // 1: cribspace.v1.UploadService.PresignUpload:input_type -> cribspace.v1.PresignUploadRequest
+	3, // 2: cribspace.v1.UploadService.GetSignedUrl:input_type -> cribspace.v1.GetSignedUrlRequest
+	2, // 3: cribspace.v1.UploadService.PresignUpload:output_type -> cribspace.v1.PresignUploadResponse
+	4, // 4: cribspace.v1.UploadService.GetSignedUrl:output_type -> cribspace.v1.GetSignedUrlResponse
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_upload_service_proto_init() }
@@ -299,18 +368,20 @@ func file_cribspace_v1_upload_service_proto_init() {
 	if File_cribspace_v1_upload_service_proto != nil {
 		return
 	}
+	file_cribspace_v1_upload_service_proto_msgTypes[1].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_upload_service_proto_rawDesc), len(file_cribspace_v1_upload_service_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_cribspace_v1_upload_service_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_upload_service_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_upload_service_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_upload_service_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_upload_service_proto = out.File

@@ -2,8 +2,8 @@
 // @generated from file cribspace/v1/conversation.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message as Message$1 } from "@bufbuild/protobuf";
@@ -12,7 +12,7 @@ import type { Message as Message$1 } from "@bufbuild/protobuf";
  * Describes the file cribspace/v1/conversation.proto.
  */
 export const file_cribspace_v1_conversation: GenFile = /*@__PURE__*/
-  fileDesc("Ch9jcmlic3BhY2UvdjEvY29udmVyc2F0aW9uLnByb3RvEgxjcmlic3BhY2UudjEi2AQKDENvbnZlcnNhdGlvbhIKCgJpZBgBIAEoCRITCgtwcm9wZXJ0eV9pZBgCIAEoCRIRCglzZWVrZXJfaWQYAyABKAkSEAoIYWdlbnRfaWQYBCABKAkSMwoPbGFzdF9tZXNzYWdlX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIeChFsYXN0X21lc3NhZ2VfdGV4dBgGIAEoCUgAiAEBEi4KCmNyZWF0ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhQKDHVucmVhZF9jb3VudBgIIAEoBRI9CgpvdGhlcl91c2VyGAkgASgLMiQuY3JpYnNwYWNlLnYxLkNvbnZlcnNhdGlvbi5PdGhlclVzZXJIAYgBARJBCghwcm9wZXJ0eRgKIAEoCzIqLmNyaWJzcGFjZS52MS5Db252ZXJzYXRpb24uUHJvcGVydHlTdW1tYXJ5SAKIAQEaXwoJT3RoZXJVc2VyEhkKDGRpc3BsYXlfbmFtZRgBIAEoCUgAiAEBEhcKCmF2YXRhcl91cmwYAiABKAlIAYgBAUIPCg1fZGlzcGxheV9uYW1lQg0KC19hdmF0YXJfdXJsGlIKD1Byb3BlcnR5U3VtbWFyeRIKCgJpZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIWCglpbWFnZV91cmwYAyABKAlIAIgBAUIMCgpfaW1hZ2VfdXJsQhQKEl9sYXN0X21lc3NhZ2VfdGV4dEINCgtfb3RoZXJfdXNlckILCglfcHJvcGVydHkitgEKB01lc3NhZ2USCgoCaWQYASABKAkSFwoPY29udmVyc2F0aW9uX2lkGAIgASgJEhEKCXNlbmRlcl9pZBgDIAEoCRIPCgdjb250ZW50GAQgASgJEhYKCWltYWdlX3VybBgFIAEoCUgAiAEBEgwKBHJlYWQYBiABKAgSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCDAoKX2ltYWdlX3VybCIuCgVFdmVudBIMCgR0eXBlGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCUKyAQoQY29tLmNyaWJzcGFjZS52MUIRQ29udmVyc2F0aW9uUHJvdG9QAVo6Z2l0aHViLmNvbS9jcmlic3BhY2UvcHJvdG8vZ2VuL2dvL2NyaWJzcGFjZS92MTtjcmlic3BhY2V2MaICA0NYWKoCDENyaWJzcGFjZS5WMcoCDENyaWJzcGFjZVxWMeICGENyaWJzcGFjZVxWMVxHUEJNZXRhZGF0YeoCDUNyaWJzcGFjZTo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("Ch9jcmlic3BhY2UvdjEvY29udmVyc2F0aW9uLnByb3RvEgxjcmlic3BhY2UudjEisgQKDENvbnZlcnNhdGlvbhIKCgJpZBgBIAEoCRITCgtwcm9wZXJ0eV9pZBgCIAEoCRIRCglzZWVrZXJfaWQYAyABKAkSEAoIYWdlbnRfaWQYBCABKAkSMwoPbGFzdF9tZXNzYWdlX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIeChFsYXN0X21lc3NhZ2VfdGV4dBgGIAEoCUgAiAEBEi4KCmNyZWF0ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhQKDHVucmVhZF9jb3VudBgIIAEoBRI4CgpvdGhlcl91c2VyGAkgASgLMiQuY3JpYnNwYWNlLnYxLkNvbnZlcnNhdGlvbi5PdGhlclVzZXISPAoIcHJvcGVydHkYCiABKAsyKi5jcmlic3BhY2UudjEuQ29udmVyc2F0aW9uLlByb3BlcnR5U3VtbWFyeRpfCglPdGhlclVzZXISGQoMZGlzcGxheV9uYW1lGAEgASgJSACIAQESFwoKYXZhdGFyX3VybBgCIAEoCUgBiAEBQg8KDV9kaXNwbGF5X25hbWVCDQoLX2F2YXRhcl91cmwaUgoPUHJvcGVydHlTdW1tYXJ5EgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhYKCWltYWdlX3VybBgDIAEoCUgAiAEBQgwKCl9pbWFnZV91cmxCFAoSX2xhc3RfbWVzc2FnZV90ZXh0IrYBCgdNZXNzYWdlEgoKAmlkGAEgASgJEhcKD2NvbnZlcnNhdGlvbl9pZBgCIAEoCRIRCglzZW5kZXJfaWQYAyABKAkSDwoHY29udGVudBgEIAEoCRIWCglpbWFnZV91cmwYBSABKAlIAIgBARIMCgRyZWFkGAYgASgIEi4KCmNyZWF0ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgwKCl9pbWFnZV91cmwiRwoFRXZlbnQSJQoEdHlwZRgBIAEoDjIXLmNyaWJzcGFjZS52MS5FdmVudFR5cGUSFwoPY29udmVyc2F0aW9uX2lkGAIgASgJKoIBCglFdmVudFR5cGUSGgoWRVZFTlRfVFlQRV9VTlNQRUNJRklFRBAAEiMKH0VWRU5UX1RZUEVfQ09OVkVSU0FUSU9OX0NIQU5HRUQQARIaChZFVkVOVF9UWVBFX01FU1NBR0VfTkVXEAISGAoURVZFTlRfVFlQRV9BTEVSVF9ORVcQA0KyAQoQY29tLmNyaWJzcGFjZS52MUIRQ29udmVyc2F0aW9uUHJvdG9QAVo6Z2l0aHViLmNvbS9jcmlic3BhY2UvcHJvdG8vZ2VuL2dvL2NyaWJzcGFjZS92MTtjcmlic3BhY2V2MaICA0NYWKoCDENyaWJzcGFjZS5WMcoCDENyaWJzcGFjZVxWMeICGENyaWJzcGFjZVxWMVxHUEJNZXRhZGF0YeoCDUNyaWJzcGFjZTo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message cribspace.v1.Conversation
@@ -61,12 +61,12 @@ export type Conversation = Message$1<"cribspace.v1.Conversation"> & {
   /**
    * the party that isn't the caller (one query, no N+1)
    *
-   * @generated from field: optional cribspace.v1.Conversation.OtherUser other_user = 9;
+   * @generated from field: cribspace.v1.Conversation.OtherUser other_user = 9;
    */
   otherUser?: Conversation_OtherUser;
 
   /**
-   * @generated from field: optional cribspace.v1.Conversation.PropertySummary property = 10;
+   * @generated from field: cribspace.v1.Conversation.PropertySummary property = 10;
    */
   property?: Conversation_PropertySummary;
 };
@@ -183,13 +183,13 @@ export const MessageSchema: GenMessage<Message> = /*@__PURE__*/
  */
 export type Event = Message$1<"cribspace.v1.Event"> & {
   /**
-   * conversation.changed | message.new | alert.new
-   *
-   * @generated from field: string type = 1;
+   * @generated from field: cribspace.v1.EventType type = 1;
    */
-  type: string;
+  type: EventType;
 
   /**
+   * empty for ALERT_NEW
+   *
    * @generated from field: string conversation_id = 2;
    */
   conversationId: string;
@@ -201,4 +201,35 @@ export type Event = Message$1<"cribspace.v1.Event"> & {
  */
 export const EventSchema: GenMessage<Event> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_conversation, 2);
+
+/**
+ * @generated from enum cribspace.v1.EventType
+ */
+export enum EventType {
+  /**
+   * @generated from enum value: EVENT_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_CONVERSATION_CHANGED = 1;
+   */
+  CONVERSATION_CHANGED = 1,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_MESSAGE_NEW = 2;
+   */
+  MESSAGE_NEW = 2,
+
+  /**
+   * @generated from enum value: EVENT_TYPE_ALERT_NEW = 3;
+   */
+  ALERT_NEW = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.EventType.
+ */
+export const EventTypeSchema: GenEnum<EventType> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_conversation, 0);
 

@@ -2,8 +2,8 @@
 // @generated from file cribspace/v1/verification.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import type { User } from "./user_pb";
 import { file_cribspace_v1_user } from "./user_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cribspace/v1/verification.proto.
  */
 export const file_cribspace_v1_verification: GenFile = /*@__PURE__*/
-  fileDesc("Ch9jcmlic3BhY2UvdjEvdmVyaWZpY2F0aW9uLnByb3RvEgxjcmlic3BhY2UudjEi5AIKDFZlcmlmaWNhdGlvbhIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEg8KB2lkX3R5cGUYAyABKAkSDgoGc3RhdHVzGAQgASgJEhgKC2FkbWluX25vdGVzGAUgASgJSACIAQESMAoMc3VibWl0dGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI0CgtyZXZpZXdlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAYgBARIYCgtyZXZpZXdlZF9ieRgIIAEoCUgCiAEBEhQKDGRvY3VtZW50X3VybBgJIAEoCRIoCgdwcm9maWxlGAogASgLMhIuY3JpYnNwYWNlLnYxLlVzZXJIA4gBAUIOCgxfYWRtaW5fbm90ZXNCDgoMX3Jldmlld2VkX2F0Qg4KDF9yZXZpZXdlZF9ieUIKCghfcHJvZmlsZSKsAQoGUmVwb3J0EgoKAmlkGAEgASgJEhMKC3Byb3BlcnR5X2lkGAIgASgJEg8KB3VzZXJfaWQYAyABKAkSDgoGcmVhc29uGAQgASgJEhQKB2RldGFpbHMYBSABKAlIAIgBARIOCgZzdGF0dXMYBiABKAkSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCCgoIX2RldGFpbHMidwoKQWRtaW5TdGF0cxINCgV1c2VycxgBIAEoBRISCgpwcm9wZXJ0aWVzGAIgASgFEg4KBmFnZW50cxgDIAEoBRIdChVwZW5kaW5nX3ZlcmlmaWNhdGlvbnMYBCABKAUSFwoPcGVuZGluZ19yZXBvcnRzGAUgASgFQrIBChBjb20uY3JpYnNwYWNlLnYxQhFWZXJpZmljYXRpb25Qcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_cribspace_v1_user, file_google_protobuf_timestamp]);
+  fileDesc("Ch9jcmlic3BhY2UvdjEvdmVyaWZpY2F0aW9uLnByb3RvEgxjcmlic3BhY2UudjEilAMKDFZlcmlmaWNhdGlvbhIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEi0KB2lkX3R5cGUYAyABKA4yHC5jcmlic3BhY2UudjEuSWREb2N1bWVudFR5cGUSMAoGc3RhdHVzGAQgASgOMiAuY3JpYnNwYWNlLnYxLlZlcmlmaWNhdGlvblN0YXR1cxIYCgthZG1pbl9ub3RlcxgFIAEoCUgAiAEBEjAKDHN1Ym1pdHRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLcmV2aWV3ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhgKC3Jldmlld2VkX2J5GAggASgJSAGIAQESGQoMZG9jdW1lbnRfdXJsGAkgASgJSAKIAQESIwoHcHJvZmlsZRgKIAEoCzISLmNyaWJzcGFjZS52MS5Vc2VyQg4KDF9hZG1pbl9ub3Rlc0IOCgxfcmV2aWV3ZWRfYnlCDwoNX2RvY3VtZW50X3VybCp5Cg5JZERvY3VtZW50VHlwZRIgChxJRF9ET0NVTUVOVF9UWVBFX1VOU1BFQ0lGSUVEEAASGAoUSURfRE9DVU1FTlRfVFlQRV9OSU4QARIrCidJRF9ET0NVTUVOVF9UWVBFX0lOVEVSTkFUSU9OQUxfUEFTU1BPUlQQAiqeAQoSVmVyaWZpY2F0aW9uU3RhdHVzEiMKH1ZFUklGSUNBVElPTl9TVEFUVVNfVU5TUEVDSUZJRUQQABIfChtWRVJJRklDQVRJT05fU1RBVFVTX1BFTkRJTkcQARIgChxWRVJJRklDQVRJT05fU1RBVFVTX0FQUFJPVkVEEAISIAocVkVSSUZJQ0FUSU9OX1NUQVRVU19SRUpFQ1RFRBADQrIBChBjb20uY3JpYnNwYWNlLnYxQhFWZXJpZmljYXRpb25Qcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_cribspace_v1_user, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message cribspace.v1.Verification
@@ -31,18 +31,14 @@ export type Verification = Message<"cribspace.v1.Verification"> & {
   userId: string;
 
   /**
-   * nin | international_passport
-   *
-   * @generated from field: string id_type = 3;
+   * @generated from field: cribspace.v1.IdDocumentType id_type = 3;
    */
-  idType: string;
+  idType: IdDocumentType;
 
   /**
-   * pending | approved | rejected
-   *
-   * @generated from field: string status = 4;
+   * @generated from field: cribspace.v1.VerificationStatus status = 4;
    */
-  status: string;
+  status: VerificationStatus;
 
   /**
    * @generated from field: optional string admin_notes = 5;
@@ -55,24 +51,30 @@ export type Verification = Message<"cribspace.v1.Verification"> & {
   submittedAt?: Timestamp;
 
   /**
-   * @generated from field: optional google.protobuf.Timestamp reviewed_at = 7;
+   * unset while pending
+   *
+   * @generated from field: google.protobuf.Timestamp reviewed_at = 7;
    */
   reviewedAt?: Timestamp;
 
   /**
+   * admin user id
+   *
    * @generated from field: optional string reviewed_by = 8;
    */
   reviewedBy?: string;
 
   /**
-   * admin only: short-lived signed URL, never the raw key
+   * admin responses only: short-lived signed URL, never the raw key
    *
-   * @generated from field: string document_url = 9;
+   * @generated from field: optional string document_url = 9;
    */
-  documentUrl: string;
+  documentUrl?: string;
 
   /**
-   * @generated from field: optional cribspace.v1.User profile = 10;
+   * admin responses only
+   *
+   * @generated from field: cribspace.v1.User profile = 10;
    */
   profile?: User;
 };
@@ -85,88 +87,59 @@ export const VerificationSchema: GenMessage<Verification> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_verification, 0);
 
 /**
- * @generated from message cribspace.v1.Report
+ * @generated from enum cribspace.v1.IdDocumentType
  */
-export type Report = Message<"cribspace.v1.Report"> & {
+export enum IdDocumentType {
   /**
-   * @generated from field: string id = 1;
+   * @generated from enum value: ID_DOCUMENT_TYPE_UNSPECIFIED = 0;
    */
-  id: string;
+  UNSPECIFIED = 0,
 
   /**
-   * @generated from field: string property_id = 2;
+   * @generated from enum value: ID_DOCUMENT_TYPE_NIN = 1;
    */
-  propertyId: string;
+  NIN = 1,
 
   /**
-   * @generated from field: string user_id = 3;
+   * @generated from enum value: ID_DOCUMENT_TYPE_INTERNATIONAL_PASSPORT = 2;
    */
-  userId: string;
-
-  /**
-   * @generated from field: string reason = 4;
-   */
-  reason: string;
-
-  /**
-   * @generated from field: optional string details = 5;
-   */
-  details?: string;
-
-  /**
-   * pending | resolved | dismissed
-   *
-   * @generated from field: string status = 6;
-   */
-  status: string;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp created_at = 7;
-   */
-  createdAt?: Timestamp;
-};
+  INTERNATIONAL_PASSPORT = 2,
+}
 
 /**
- * Describes the message cribspace.v1.Report.
- * Use `create(ReportSchema)` to create a new message.
+ * Describes the enum cribspace.v1.IdDocumentType.
  */
-export const ReportSchema: GenMessage<Report> = /*@__PURE__*/
-  messageDesc(file_cribspace_v1_verification, 1);
+export const IdDocumentTypeSchema: GenEnum<IdDocumentType> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_verification, 0);
 
 /**
- * @generated from message cribspace.v1.AdminStats
+ * @generated from enum cribspace.v1.VerificationStatus
  */
-export type AdminStats = Message<"cribspace.v1.AdminStats"> & {
+export enum VerificationStatus {
   /**
-   * @generated from field: int32 users = 1;
+   * @generated from enum value: VERIFICATION_STATUS_UNSPECIFIED = 0;
    */
-  users: number;
+  UNSPECIFIED = 0,
 
   /**
-   * @generated from field: int32 properties = 2;
+   * @generated from enum value: VERIFICATION_STATUS_PENDING = 1;
    */
-  properties: number;
+  PENDING = 1,
 
   /**
-   * @generated from field: int32 agents = 3;
+   * @generated from enum value: VERIFICATION_STATUS_APPROVED = 2;
    */
-  agents: number;
+  APPROVED = 2,
 
   /**
-   * @generated from field: int32 pending_verifications = 4;
+   * @generated from enum value: VERIFICATION_STATUS_REJECTED = 3;
    */
-  pendingVerifications: number;
-
-  /**
-   * @generated from field: int32 pending_reports = 5;
-   */
-  pendingReports: number;
-};
+  REJECTED = 3,
+}
 
 /**
- * Describes the message cribspace.v1.AdminStats.
- * Use `create(AdminStatsSchema)` to create a new message.
+ * Describes the enum cribspace.v1.VerificationStatus.
  */
-export const AdminStatsSchema: GenMessage<AdminStats> = /*@__PURE__*/
-  messageDesc(file_cribspace_v1_verification, 2);
+export const VerificationStatusSchema: GenEnum<VerificationStatus> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_verification, 1);
 

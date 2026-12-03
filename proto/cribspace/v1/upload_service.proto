@@ -2,6 +2,15 @@ syntax = "proto3";
 
 package cribspace.v1;
 
+enum UploadPurpose {
+  UPLOAD_PURPOSE_UNSPECIFIED = 0;
+  UPLOAD_PURPOSE_PROPERTY_IMAGE = 1;
+  UPLOAD_PURPOSE_PROPERTY_VIDEO = 2;
+  UPLOAD_PURPOSE_CHAT_IMAGE = 3;
+  UPLOAD_PURPOSE_VERIFICATION_DOC = 4; // private
+  UPLOAD_PURPOSE_AVATAR = 5;
+}
+
 // The client PUTs the file straight to object storage (S3/R2) using the presigned URL.
 service UploadService {
   rpc PresignUpload(PresignUploadRequest) returns (PresignUploadResponse);
@@ -9,7 +18,7 @@ service UploadService {
 }
 
 message PresignUploadRequest {
-  string purpose = 1; // property_image | property_video | chat_image | verification_doc | avatar
+  UploadPurpose purpose = 1;
   string content_type = 2;
   int64 size_bytes = 3; // limits: images 5MB, video 50MB, enforced here
   string filename = 4;
@@ -17,7 +26,7 @@ message PresignUploadRequest {
 message PresignUploadResponse {
   string upload_url = 1;
   string key = 2;
-  string public_url = 3; // empty for private purposes
+  optional string public_url = 3; // unset for private purposes
 }
 
 message GetSignedUrlRequest {

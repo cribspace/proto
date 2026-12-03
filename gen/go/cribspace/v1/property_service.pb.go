@@ -7,6 +7,7 @@
 package cribspacev1
 
 import (
+	_type "github.com/cribspace/proto/gen/go/google/type"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -21,19 +22,77 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type PropertySort int32
+
+const (
+	PropertySort_PROPERTY_SORT_UNSPECIFIED PropertySort = 0 // same as NEWEST
+	PropertySort_PROPERTY_SORT_NEWEST      PropertySort = 1
+	PropertySort_PROPERTY_SORT_PRICE_LOW   PropertySort = 2
+	PropertySort_PROPERTY_SORT_PRICE_HIGH  PropertySort = 3
+	PropertySort_PROPERTY_SORT_SIZE_LARGE  PropertySort = 4
+	PropertySort_PROPERTY_SORT_SIZE_SMALL  PropertySort = 5
+)
+
+// Enum value maps for PropertySort.
+var (
+	PropertySort_name = map[int32]string{
+		0: "PROPERTY_SORT_UNSPECIFIED",
+		1: "PROPERTY_SORT_NEWEST",
+		2: "PROPERTY_SORT_PRICE_LOW",
+		3: "PROPERTY_SORT_PRICE_HIGH",
+		4: "PROPERTY_SORT_SIZE_LARGE",
+		5: "PROPERTY_SORT_SIZE_SMALL",
+	}
+	PropertySort_value = map[string]int32{
+		"PROPERTY_SORT_UNSPECIFIED": 0,
+		"PROPERTY_SORT_NEWEST":      1,
+		"PROPERTY_SORT_PRICE_LOW":   2,
+		"PROPERTY_SORT_PRICE_HIGH":  3,
+		"PROPERTY_SORT_SIZE_LARGE":  4,
+		"PROPERTY_SORT_SIZE_SMALL":  5,
+	}
+)
+
+func (x PropertySort) Enum() *PropertySort {
+	p := new(PropertySort)
+	*p = x
+	return p
+}
+
+func (x PropertySort) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PropertySort) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_property_service_proto_enumTypes[0].Descriptor()
+}
+
+func (PropertySort) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_property_service_proto_enumTypes[0]
+}
+
+func (x PropertySort) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PropertySort.Descriptor instead.
+func (PropertySort) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_property_service_proto_rawDescGZIP(), []int{0}
+}
+
 type ListPropertiesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Q             string                 `protobuf:"bytes,1,opt,name=q,proto3" json:"q,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Type          PropertyType           `protobuf:"varint,2,opt,name=type,proto3,enum=cribspace.v1.PropertyType" json:"type,omitempty"` // UNSPECIFIED = any
 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
 	City          string                 `protobuf:"bytes,4,opt,name=city,proto3" json:"city,omitempty"`
-	Capacity      string                 `protobuf:"bytes,5,opt,name=capacity,proto3" json:"capacity,omitempty"`
+	Capacity      CapacityRange          `protobuf:"varint,5,opt,name=capacity,proto3,enum=cribspace.v1.CapacityRange" json:"capacity,omitempty"` // UNSPECIFIED = any
 	MinPrice      *int64                 `protobuf:"varint,6,opt,name=min_price,json=minPrice,proto3,oneof" json:"min_price,omitempty"`
 	MaxPrice      *int64                 `protobuf:"varint,7,opt,name=max_price,json=maxPrice,proto3,oneof" json:"max_price,omitempty"`
 	Beds          *int32                 `protobuf:"varint,8,opt,name=beds,proto3,oneof" json:"beds,omitempty"`
 	AgentId       string                 `protobuf:"bytes,9,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
 	Featured      *bool                  `protobuf:"varint,10,opt,name=featured,proto3,oneof" json:"featured,omitempty"`
-	Sort          string                 `protobuf:"bytes,11,opt,name=sort,proto3" json:"sort,omitempty"` // newest | price_low | price_high | size_large | size_small
+	Sort          PropertySort           `protobuf:"varint,11,opt,name=sort,proto3,enum=cribspace.v1.PropertySort" json:"sort,omitempty"`
 	Cursor        string                 `protobuf:"bytes,12,opt,name=cursor,proto3" json:"cursor,omitempty"`
 	Limit         int32                  `protobuf:"varint,13,opt,name=limit,proto3" json:"limit,omitempty"` // 0 = return all (what the app does today); add paging after launch
 	unknownFields protoimpl.UnknownFields
@@ -77,11 +136,11 @@ func (x *ListPropertiesRequest) GetQ() string {
 	return ""
 }
 
-func (x *ListPropertiesRequest) GetType() string {
+func (x *ListPropertiesRequest) GetType() PropertyType {
 	if x != nil {
 		return x.Type
 	}
-	return ""
+	return PropertyType_PROPERTY_TYPE_UNSPECIFIED
 }
 
 func (x *ListPropertiesRequest) GetState() string {
@@ -98,11 +157,11 @@ func (x *ListPropertiesRequest) GetCity() string {
 	return ""
 }
 
-func (x *ListPropertiesRequest) GetCapacity() string {
+func (x *ListPropertiesRequest) GetCapacity() CapacityRange {
 	if x != nil {
 		return x.Capacity
 	}
-	return ""
+	return CapacityRange_CAPACITY_RANGE_UNSPECIFIED
 }
 
 func (x *ListPropertiesRequest) GetMinPrice() int64 {
@@ -140,11 +199,11 @@ func (x *ListPropertiesRequest) GetFeatured() bool {
 	return false
 }
 
-func (x *ListPropertiesRequest) GetSort() string {
+func (x *ListPropertiesRequest) GetSort() PropertySort {
 	if x != nil {
 		return x.Sort
 	}
-	return ""
+	return PropertySort_PROPERTY_SORT_UNSPECIFIED
 }
 
 func (x *ListPropertiesRequest) GetCursor() string {
@@ -215,10 +274,9 @@ func (x *ListPropertiesResponse) GetNextCursor() string {
 
 type ListNearbyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Lat           float64                `protobuf:"fixed64,1,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           float64                `protobuf:"fixed64,2,opt,name=lng,proto3" json:"lng,omitempty"`
-	RadiusKm      float64                `protobuf:"fixed64,3,opt,name=radius_km,json=radiusKm,proto3" json:"radius_km,omitempty"` // default 10
-	Type          string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`
+	Center        *_type.LatLng          `protobuf:"bytes,1,opt,name=center,proto3" json:"center,omitempty"`
+	RadiusKm      float64                `protobuf:"fixed64,3,opt,name=radius_km,json=radiusKm,proto3" json:"radius_km,omitempty"`       // default 10
+	Type          PropertyType           `protobuf:"varint,4,opt,name=type,proto3,enum=cribspace.v1.PropertyType" json:"type,omitempty"` // UNSPECIFIED = any
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -253,18 +311,11 @@ func (*ListNearbyRequest) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_property_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *ListNearbyRequest) GetLat() float64 {
+func (x *ListNearbyRequest) GetCenter() *_type.LatLng {
 	if x != nil {
-		return x.Lat
+		return x.Center
 	}
-	return 0
-}
-
-func (x *ListNearbyRequest) GetLng() float64 {
-	if x != nil {
-		return x.Lng
-	}
-	return 0
+	return nil
 }
 
 func (x *ListNearbyRequest) GetRadiusKm() float64 {
@@ -274,11 +325,11 @@ func (x *ListNearbyRequest) GetRadiusKm() float64 {
 	return 0
 }
 
-func (x *ListNearbyRequest) GetType() string {
+func (x *ListNearbyRequest) GetType() PropertyType {
 	if x != nil {
 		return x.Type
 	}
-	return ""
+	return PropertyType_PROPERTY_TYPE_UNSPECIFIED
 }
 
 type ListNearbyResponse struct {
@@ -849,7 +900,7 @@ type ReportPropertyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PropertyId    string                 `protobuf:"bytes,1,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
 	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
-	Details       string                 `protobuf:"bytes,3,opt,name=details,proto3" json:"details,omitempty"`
+	Details       *string                `protobuf:"bytes,3,opt,name=details,proto3,oneof" json:"details,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -899,8 +950,8 @@ func (x *ReportPropertyRequest) GetReason() string {
 }
 
 func (x *ReportPropertyRequest) GetDetails() string {
-	if x != nil {
-		return x.Details
+	if x != nil && x.Details != nil {
+		return *x.Details
 	}
 	return ""
 }
@@ -945,20 +996,20 @@ var File_cribspace_v1_property_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_property_service_proto_rawDesc = "" +
 	"\n" +
-	"#cribspace/v1/property_service.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\"\x8c\x03\n" +
+	"#cribspace/v1/property_service.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\x1a\x18google/type/latlng.proto\"\xe1\x03\n" +
 	"\x15ListPropertiesRequest\x12\f\n" +
-	"\x01q\x18\x01 \x01(\tR\x01q\x12\x12\n" +
-	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
+	"\x01q\x18\x01 \x01(\tR\x01q\x12.\n" +
+	"\x04type\x18\x02 \x01(\x0e2\x1a.cribspace.v1.PropertyTypeR\x04type\x12\x14\n" +
 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x12\n" +
-	"\x04city\x18\x04 \x01(\tR\x04city\x12\x1a\n" +
-	"\bcapacity\x18\x05 \x01(\tR\bcapacity\x12 \n" +
+	"\x04city\x18\x04 \x01(\tR\x04city\x127\n" +
+	"\bcapacity\x18\x05 \x01(\x0e2\x1b.cribspace.v1.CapacityRangeR\bcapacity\x12 \n" +
 	"\tmin_price\x18\x06 \x01(\x03H\x00R\bminPrice\x88\x01\x01\x12 \n" +
 	"\tmax_price\x18\a \x01(\x03H\x01R\bmaxPrice\x88\x01\x01\x12\x17\n" +
 	"\x04beds\x18\b \x01(\x05H\x02R\x04beds\x88\x01\x01\x12\x19\n" +
 	"\bagent_id\x18\t \x01(\tR\aagentId\x12\x1f\n" +
 	"\bfeatured\x18\n" +
-	" \x01(\bH\x03R\bfeatured\x88\x01\x01\x12\x12\n" +
-	"\x04sort\x18\v \x01(\tR\x04sort\x12\x16\n" +
+	" \x01(\bH\x03R\bfeatured\x88\x01\x01\x12.\n" +
+	"\x04sort\x18\v \x01(\x0e2\x1a.cribspace.v1.PropertySortR\x04sort\x12\x16\n" +
 	"\x06cursor\x18\f \x01(\tR\x06cursor\x12\x14\n" +
 	"\x05limit\x18\r \x01(\x05R\x05limitB\f\n" +
 	"\n" +
@@ -970,12 +1021,11 @@ const file_cribspace_v1_property_service_proto_rawDesc = "" +
 	"\x16ListPropertiesResponse\x12,\n" +
 	"\x05items\x18\x01 \x03(\v2\x16.cribspace.v1.PropertyR\x05items\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"h\n" +
-	"\x11ListNearbyRequest\x12\x10\n" +
-	"\x03lat\x18\x01 \x01(\x01R\x03lat\x12\x10\n" +
-	"\x03lng\x18\x02 \x01(\x01R\x03lng\x12\x1b\n" +
-	"\tradius_km\x18\x03 \x01(\x01R\bradiusKm\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\"B\n" +
+	"nextCursor\"\x93\x01\n" +
+	"\x11ListNearbyRequest\x12+\n" +
+	"\x06center\x18\x01 \x01(\v2\x13.google.type.LatLngR\x06center\x12\x1b\n" +
+	"\tradius_km\x18\x03 \x01(\x01R\bradiusKm\x12.\n" +
+	"\x04type\x18\x04 \x01(\x0e2\x1a.cribspace.v1.PropertyTypeR\x04typeJ\x04\b\x02\x10\x03\"B\n" +
 	"\x12ListNearbyResponse\x12,\n" +
 	"\x05items\x18\x01 \x03(\v2\x16.cribspace.v1.PropertyR\x05items\"$\n" +
 	"\x12GetPropertyRequest\x12\x0e\n" +
@@ -1000,13 +1050,22 @@ const file_cribspace_v1_property_service_proto_rawDesc = "" +
 	"\x16DeletePropertyResponse\"\x19\n" +
 	"\x17ListMyPropertiesRequest\"H\n" +
 	"\x18ListMyPropertiesResponse\x12,\n" +
-	"\x05items\x18\x01 \x03(\v2\x16.cribspace.v1.PropertyR\x05items\"j\n" +
+	"\x05items\x18\x01 \x03(\v2\x16.cribspace.v1.PropertyR\x05items\"{\n" +
 	"\x15ReportPropertyRequest\x12\x1f\n" +
 	"\vproperty_id\x18\x01 \x01(\tR\n" +
 	"propertyId\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\x12\x18\n" +
-	"\adetails\x18\x03 \x01(\tR\adetails\"\x18\n" +
-	"\x16ReportPropertyResponse2\xd0\x06\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\x12\x1d\n" +
+	"\adetails\x18\x03 \x01(\tH\x00R\adetails\x88\x01\x01B\n" +
+	"\n" +
+	"\b_details\"\x18\n" +
+	"\x16ReportPropertyResponse*\xbe\x01\n" +
+	"\fPropertySort\x12\x1d\n" +
+	"\x19PROPERTY_SORT_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14PROPERTY_SORT_NEWEST\x10\x01\x12\x1b\n" +
+	"\x17PROPERTY_SORT_PRICE_LOW\x10\x02\x12\x1c\n" +
+	"\x18PROPERTY_SORT_PRICE_HIGH\x10\x03\x12\x1c\n" +
+	"\x18PROPERTY_SORT_SIZE_LARGE\x10\x04\x12\x1c\n" +
+	"\x18PROPERTY_SORT_SIZE_SMALL\x10\x052\xd0\x06\n" +
 	"\x0fPropertyService\x12[\n" +
 	"\x0eListProperties\x12#.cribspace.v1.ListPropertiesRequest\x1a$.cribspace.v1.ListPropertiesResponse\x12O\n" +
 	"\n" +
@@ -1032,62 +1091,72 @@ func file_cribspace_v1_property_service_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_property_service_proto_rawDescData
 }
 
+var file_cribspace_v1_property_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_cribspace_v1_property_service_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_cribspace_v1_property_service_proto_goTypes = []any{
-	(*ListPropertiesRequest)(nil),     // 0: cribspace.v1.ListPropertiesRequest
-	(*ListPropertiesResponse)(nil),    // 1: cribspace.v1.ListPropertiesResponse
-	(*ListNearbyRequest)(nil),         // 2: cribspace.v1.ListNearbyRequest
-	(*ListNearbyResponse)(nil),        // 3: cribspace.v1.ListNearbyResponse
-	(*GetPropertyRequest)(nil),        // 4: cribspace.v1.GetPropertyRequest
-	(*GetPropertyResponse)(nil),       // 5: cribspace.v1.GetPropertyResponse
-	(*ComparePropertiesRequest)(nil),  // 6: cribspace.v1.ComparePropertiesRequest
-	(*ComparePropertiesResponse)(nil), // 7: cribspace.v1.ComparePropertiesResponse
-	(*CreatePropertyRequest)(nil),     // 8: cribspace.v1.CreatePropertyRequest
-	(*CreatePropertyResponse)(nil),    // 9: cribspace.v1.CreatePropertyResponse
-	(*UpdatePropertyRequest)(nil),     // 10: cribspace.v1.UpdatePropertyRequest
-	(*UpdatePropertyResponse)(nil),    // 11: cribspace.v1.UpdatePropertyResponse
-	(*DeletePropertyRequest)(nil),     // 12: cribspace.v1.DeletePropertyRequest
-	(*DeletePropertyResponse)(nil),    // 13: cribspace.v1.DeletePropertyResponse
-	(*ListMyPropertiesRequest)(nil),   // 14: cribspace.v1.ListMyPropertiesRequest
-	(*ListMyPropertiesResponse)(nil),  // 15: cribspace.v1.ListMyPropertiesResponse
-	(*ReportPropertyRequest)(nil),     // 16: cribspace.v1.ReportPropertyRequest
-	(*ReportPropertyResponse)(nil),    // 17: cribspace.v1.ReportPropertyResponse
-	(*Property)(nil),                  // 18: cribspace.v1.Property
-	(*PropertyInput)(nil),             // 19: cribspace.v1.PropertyInput
+	(PropertySort)(0),                 // 0: cribspace.v1.PropertySort
+	(*ListPropertiesRequest)(nil),     // 1: cribspace.v1.ListPropertiesRequest
+	(*ListPropertiesResponse)(nil),    // 2: cribspace.v1.ListPropertiesResponse
+	(*ListNearbyRequest)(nil),         // 3: cribspace.v1.ListNearbyRequest
+	(*ListNearbyResponse)(nil),        // 4: cribspace.v1.ListNearbyResponse
+	(*GetPropertyRequest)(nil),        // 5: cribspace.v1.GetPropertyRequest
+	(*GetPropertyResponse)(nil),       // 6: cribspace.v1.GetPropertyResponse
+	(*ComparePropertiesRequest)(nil),  // 7: cribspace.v1.ComparePropertiesRequest
+	(*ComparePropertiesResponse)(nil), // 8: cribspace.v1.ComparePropertiesResponse
+	(*CreatePropertyRequest)(nil),     // 9: cribspace.v1.CreatePropertyRequest
+	(*CreatePropertyResponse)(nil),    // 10: cribspace.v1.CreatePropertyResponse
+	(*UpdatePropertyRequest)(nil),     // 11: cribspace.v1.UpdatePropertyRequest
+	(*UpdatePropertyResponse)(nil),    // 12: cribspace.v1.UpdatePropertyResponse
+	(*DeletePropertyRequest)(nil),     // 13: cribspace.v1.DeletePropertyRequest
+	(*DeletePropertyResponse)(nil),    // 14: cribspace.v1.DeletePropertyResponse
+	(*ListMyPropertiesRequest)(nil),   // 15: cribspace.v1.ListMyPropertiesRequest
+	(*ListMyPropertiesResponse)(nil),  // 16: cribspace.v1.ListMyPropertiesResponse
+	(*ReportPropertyRequest)(nil),     // 17: cribspace.v1.ReportPropertyRequest
+	(*ReportPropertyResponse)(nil),    // 18: cribspace.v1.ReportPropertyResponse
+	(PropertyType)(0),                 // 19: cribspace.v1.PropertyType
+	(CapacityRange)(0),                // 20: cribspace.v1.CapacityRange
+	(*Property)(nil),                  // 21: cribspace.v1.Property
+	(*_type.LatLng)(nil),              // 22: google.type.LatLng
+	(*PropertyInput)(nil),             // 23: cribspace.v1.PropertyInput
 }
 var file_cribspace_v1_property_service_proto_depIdxs = []int32{
-	18, // 0: cribspace.v1.ListPropertiesResponse.items:type_name -> cribspace.v1.Property
-	18, // 1: cribspace.v1.ListNearbyResponse.items:type_name -> cribspace.v1.Property
-	18, // 2: cribspace.v1.GetPropertyResponse.property:type_name -> cribspace.v1.Property
-	18, // 3: cribspace.v1.ComparePropertiesResponse.items:type_name -> cribspace.v1.Property
-	19, // 4: cribspace.v1.CreatePropertyRequest.input:type_name -> cribspace.v1.PropertyInput
-	18, // 5: cribspace.v1.CreatePropertyResponse.property:type_name -> cribspace.v1.Property
-	19, // 6: cribspace.v1.UpdatePropertyRequest.input:type_name -> cribspace.v1.PropertyInput
-	18, // 7: cribspace.v1.UpdatePropertyResponse.property:type_name -> cribspace.v1.Property
-	18, // 8: cribspace.v1.ListMyPropertiesResponse.items:type_name -> cribspace.v1.Property
-	0,  // 9: cribspace.v1.PropertyService.ListProperties:input_type -> cribspace.v1.ListPropertiesRequest
-	2,  // 10: cribspace.v1.PropertyService.ListNearby:input_type -> cribspace.v1.ListNearbyRequest
-	4,  // 11: cribspace.v1.PropertyService.GetProperty:input_type -> cribspace.v1.GetPropertyRequest
-	6,  // 12: cribspace.v1.PropertyService.CompareProperties:input_type -> cribspace.v1.ComparePropertiesRequest
-	8,  // 13: cribspace.v1.PropertyService.CreateProperty:input_type -> cribspace.v1.CreatePropertyRequest
-	10, // 14: cribspace.v1.PropertyService.UpdateProperty:input_type -> cribspace.v1.UpdatePropertyRequest
-	12, // 15: cribspace.v1.PropertyService.DeleteProperty:input_type -> cribspace.v1.DeletePropertyRequest
-	14, // 16: cribspace.v1.PropertyService.ListMyProperties:input_type -> cribspace.v1.ListMyPropertiesRequest
-	16, // 17: cribspace.v1.PropertyService.ReportProperty:input_type -> cribspace.v1.ReportPropertyRequest
-	1,  // 18: cribspace.v1.PropertyService.ListProperties:output_type -> cribspace.v1.ListPropertiesResponse
-	3,  // 19: cribspace.v1.PropertyService.ListNearby:output_type -> cribspace.v1.ListNearbyResponse
-	5,  // 20: cribspace.v1.PropertyService.GetProperty:output_type -> cribspace.v1.GetPropertyResponse
-	7,  // 21: cribspace.v1.PropertyService.CompareProperties:output_type -> cribspace.v1.ComparePropertiesResponse
-	9,  // 22: cribspace.v1.PropertyService.CreateProperty:output_type -> cribspace.v1.CreatePropertyResponse
-	11, // 23: cribspace.v1.PropertyService.UpdateProperty:output_type -> cribspace.v1.UpdatePropertyResponse
-	13, // 24: cribspace.v1.PropertyService.DeleteProperty:output_type -> cribspace.v1.DeletePropertyResponse
-	15, // 25: cribspace.v1.PropertyService.ListMyProperties:output_type -> cribspace.v1.ListMyPropertiesResponse
-	17, // 26: cribspace.v1.PropertyService.ReportProperty:output_type -> cribspace.v1.ReportPropertyResponse
-	18, // [18:27] is the sub-list for method output_type
-	9,  // [9:18] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	19, // 0: cribspace.v1.ListPropertiesRequest.type:type_name -> cribspace.v1.PropertyType
+	20, // 1: cribspace.v1.ListPropertiesRequest.capacity:type_name -> cribspace.v1.CapacityRange
+	0,  // 2: cribspace.v1.ListPropertiesRequest.sort:type_name -> cribspace.v1.PropertySort
+	21, // 3: cribspace.v1.ListPropertiesResponse.items:type_name -> cribspace.v1.Property
+	22, // 4: cribspace.v1.ListNearbyRequest.center:type_name -> google.type.LatLng
+	19, // 5: cribspace.v1.ListNearbyRequest.type:type_name -> cribspace.v1.PropertyType
+	21, // 6: cribspace.v1.ListNearbyResponse.items:type_name -> cribspace.v1.Property
+	21, // 7: cribspace.v1.GetPropertyResponse.property:type_name -> cribspace.v1.Property
+	21, // 8: cribspace.v1.ComparePropertiesResponse.items:type_name -> cribspace.v1.Property
+	23, // 9: cribspace.v1.CreatePropertyRequest.input:type_name -> cribspace.v1.PropertyInput
+	21, // 10: cribspace.v1.CreatePropertyResponse.property:type_name -> cribspace.v1.Property
+	23, // 11: cribspace.v1.UpdatePropertyRequest.input:type_name -> cribspace.v1.PropertyInput
+	21, // 12: cribspace.v1.UpdatePropertyResponse.property:type_name -> cribspace.v1.Property
+	21, // 13: cribspace.v1.ListMyPropertiesResponse.items:type_name -> cribspace.v1.Property
+	1,  // 14: cribspace.v1.PropertyService.ListProperties:input_type -> cribspace.v1.ListPropertiesRequest
+	3,  // 15: cribspace.v1.PropertyService.ListNearby:input_type -> cribspace.v1.ListNearbyRequest
+	5,  // 16: cribspace.v1.PropertyService.GetProperty:input_type -> cribspace.v1.GetPropertyRequest
+	7,  // 17: cribspace.v1.PropertyService.CompareProperties:input_type -> cribspace.v1.ComparePropertiesRequest
+	9,  // 18: cribspace.v1.PropertyService.CreateProperty:input_type -> cribspace.v1.CreatePropertyRequest
+	11, // 19: cribspace.v1.PropertyService.UpdateProperty:input_type -> cribspace.v1.UpdatePropertyRequest
+	13, // 20: cribspace.v1.PropertyService.DeleteProperty:input_type -> cribspace.v1.DeletePropertyRequest
+	15, // 21: cribspace.v1.PropertyService.ListMyProperties:input_type -> cribspace.v1.ListMyPropertiesRequest
+	17, // 22: cribspace.v1.PropertyService.ReportProperty:input_type -> cribspace.v1.ReportPropertyRequest
+	2,  // 23: cribspace.v1.PropertyService.ListProperties:output_type -> cribspace.v1.ListPropertiesResponse
+	4,  // 24: cribspace.v1.PropertyService.ListNearby:output_type -> cribspace.v1.ListNearbyResponse
+	6,  // 25: cribspace.v1.PropertyService.GetProperty:output_type -> cribspace.v1.GetPropertyResponse
+	8,  // 26: cribspace.v1.PropertyService.CompareProperties:output_type -> cribspace.v1.ComparePropertiesResponse
+	10, // 27: cribspace.v1.PropertyService.CreateProperty:output_type -> cribspace.v1.CreatePropertyResponse
+	12, // 28: cribspace.v1.PropertyService.UpdateProperty:output_type -> cribspace.v1.UpdatePropertyResponse
+	14, // 29: cribspace.v1.PropertyService.DeleteProperty:output_type -> cribspace.v1.DeletePropertyResponse
+	16, // 30: cribspace.v1.PropertyService.ListMyProperties:output_type -> cribspace.v1.ListMyPropertiesResponse
+	18, // 31: cribspace.v1.PropertyService.ReportProperty:output_type -> cribspace.v1.ReportPropertyResponse
+	23, // [23:32] is the sub-list for method output_type
+	14, // [14:23] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_property_service_proto_init() }
@@ -1097,18 +1166,20 @@ func file_cribspace_v1_property_service_proto_init() {
 	}
 	file_cribspace_v1_property_proto_init()
 	file_cribspace_v1_property_service_proto_msgTypes[0].OneofWrappers = []any{}
+	file_cribspace_v1_property_service_proto_msgTypes[16].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_property_service_proto_rawDesc), len(file_cribspace_v1_property_service_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_cribspace_v1_property_service_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_property_service_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_property_service_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_property_service_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_property_service_proto = out.File

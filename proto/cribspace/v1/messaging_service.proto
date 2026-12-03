@@ -18,8 +18,8 @@ service MessagingService {
 }
 
 message StartConversationRequest {
-  string property_id = 1;
-  string agent_id = 2;
+  string property_id = 1; // the agent is derived server-side from the property
+  reserved 2; // was: string agent_id
   string initial_message = 3;
 }
 message StartConversationResponse {
@@ -40,11 +40,12 @@ message GetConversationResponse {
 
 message ListMessagesRequest {
   string conversation_id = 1;
-  string before = 2; // cursor; empty = latest
+  string cursor = 2; // empty = latest
   int32 limit = 3;
 }
 message ListMessagesResponse {
   repeated Message items = 1;
+  string next_cursor = 2; // empty = no older messages
 }
 
 message SendMessageRequest {

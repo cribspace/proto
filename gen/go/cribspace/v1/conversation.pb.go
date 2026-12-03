@@ -22,6 +22,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type EventType int32
+
+const (
+	EventType_EVENT_TYPE_UNSPECIFIED          EventType = 0
+	EventType_EVENT_TYPE_CONVERSATION_CHANGED EventType = 1
+	EventType_EVENT_TYPE_MESSAGE_NEW          EventType = 2
+	EventType_EVENT_TYPE_ALERT_NEW            EventType = 3
+)
+
+// Enum value maps for EventType.
+var (
+	EventType_name = map[int32]string{
+		0: "EVENT_TYPE_UNSPECIFIED",
+		1: "EVENT_TYPE_CONVERSATION_CHANGED",
+		2: "EVENT_TYPE_MESSAGE_NEW",
+		3: "EVENT_TYPE_ALERT_NEW",
+	}
+	EventType_value = map[string]int32{
+		"EVENT_TYPE_UNSPECIFIED":          0,
+		"EVENT_TYPE_CONVERSATION_CHANGED": 1,
+		"EVENT_TYPE_MESSAGE_NEW":          2,
+		"EVENT_TYPE_ALERT_NEW":            3,
+	}
+)
+
+func (x EventType) Enum() *EventType {
+	p := new(EventType)
+	*p = x
+	return p
+}
+
+func (x EventType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EventType) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_conversation_proto_enumTypes[0].Descriptor()
+}
+
+func (EventType) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_conversation_proto_enumTypes[0]
+}
+
+func (x EventType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EventType.Descriptor instead.
+func (EventType) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_conversation_proto_rawDescGZIP(), []int{0}
+}
+
 type Conversation struct {
 	state           protoimpl.MessageState        `protogen:"open.v1"`
 	Id              string                        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -32,8 +84,8 @@ type Conversation struct {
 	LastMessageText *string                       `protobuf:"bytes,6,opt,name=last_message_text,json=lastMessageText,proto3,oneof" json:"last_message_text,omitempty"`
 	CreatedAt       *timestamppb.Timestamp        `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UnreadCount     int32                         `protobuf:"varint,8,opt,name=unread_count,json=unreadCount,proto3" json:"unread_count,omitempty"`
-	OtherUser       *Conversation_OtherUser       `protobuf:"bytes,9,opt,name=other_user,json=otherUser,proto3,oneof" json:"other_user,omitempty"` // the party that isn't the caller (one query, no N+1)
-	Property        *Conversation_PropertySummary `protobuf:"bytes,10,opt,name=property,proto3,oneof" json:"property,omitempty"`
+	OtherUser       *Conversation_OtherUser       `protobuf:"bytes,9,opt,name=other_user,json=otherUser,proto3" json:"other_user,omitempty"` // the party that isn't the caller (one query, no N+1)
+	Property        *Conversation_PropertySummary `protobuf:"bytes,10,opt,name=property,proto3" json:"property,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -233,8 +285,8 @@ func (x *Message) GetCreatedAt() *timestamppb.Timestamp {
 // Realtime hint. The hooks only used realtime to refetch, so events stay tiny.
 type Event struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	Type           string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"` // conversation.changed | message.new | alert.new
-	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	Type           EventType              `protobuf:"varint,1,opt,name=type,proto3,enum=cribspace.v1.EventType" json:"type,omitempty"`
+	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"` // empty for ALERT_NEW
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -269,11 +321,11 @@ func (*Event) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_conversation_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *Event) GetType() string {
+func (x *Event) GetType() EventType {
 	if x != nil {
 		return x.Type
 	}
-	return ""
+	return EventType_EVENT_TYPE_UNSPECIFIED
 }
 
 func (x *Event) GetConversationId() string {
@@ -399,7 +451,7 @@ var File_cribspace_v1_conversation_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_conversation_proto_rawDesc = "" +
 	"\n" +
-	"\x1fcribspace/v1/conversation.proto\x12\fcribspace.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf5\x05\n" +
+	"\x1fcribspace/v1/conversation.proto\x12\fcribspace.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcf\x05\n" +
 	"\fConversation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\vproperty_id\x18\x02 \x01(\tR\n" +
@@ -410,11 +462,11 @@ const file_cribspace_v1_conversation_proto_rawDesc = "" +
 	"\x11last_message_text\x18\x06 \x01(\tH\x00R\x0flastMessageText\x88\x01\x01\x129\n" +
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12!\n" +
-	"\funread_count\x18\b \x01(\x05R\vunreadCount\x12H\n" +
+	"\funread_count\x18\b \x01(\x05R\vunreadCount\x12C\n" +
 	"\n" +
-	"other_user\x18\t \x01(\v2$.cribspace.v1.Conversation.OtherUserH\x01R\totherUser\x88\x01\x01\x12K\n" +
+	"other_user\x18\t \x01(\v2$.cribspace.v1.Conversation.OtherUserR\totherUser\x12F\n" +
 	"\bproperty\x18\n" +
-	" \x01(\v2*.cribspace.v1.Conversation.PropertySummaryH\x02R\bproperty\x88\x01\x01\x1aw\n" +
+	" \x01(\v2*.cribspace.v1.Conversation.PropertySummaryR\bproperty\x1aw\n" +
 	"\tOtherUser\x12&\n" +
 	"\fdisplay_name\x18\x01 \x01(\tH\x00R\vdisplayName\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -427,9 +479,7 @@ const file_cribspace_v1_conversation_proto_rawDesc = "" +
 	"\timage_url\x18\x03 \x01(\tH\x00R\bimageUrl\x88\x01\x01B\f\n" +
 	"\n" +
 	"_image_urlB\x14\n" +
-	"\x12_last_message_textB\r\n" +
-	"\v_other_userB\v\n" +
-	"\t_property\"\xf8\x01\n" +
+	"\x12_last_message_text\"\xf8\x01\n" +
 	"\aMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x1b\n" +
@@ -440,10 +490,15 @@ const file_cribspace_v1_conversation_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAtB\f\n" +
 	"\n" +
-	"_image_url\"D\n" +
-	"\x05Event\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\x12'\n" +
-	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationIdB\xb2\x01\n" +
+	"_image_url\"]\n" +
+	"\x05Event\x12+\n" +
+	"\x04type\x18\x01 \x01(\x0e2\x17.cribspace.v1.EventTypeR\x04type\x12'\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId*\x82\x01\n" +
+	"\tEventType\x12\x1a\n" +
+	"\x16EVENT_TYPE_UNSPECIFIED\x10\x00\x12#\n" +
+	"\x1fEVENT_TYPE_CONVERSATION_CHANGED\x10\x01\x12\x1a\n" +
+	"\x16EVENT_TYPE_MESSAGE_NEW\x10\x02\x12\x18\n" +
+	"\x14EVENT_TYPE_ALERT_NEW\x10\x03B\xb2\x01\n" +
 	"\x10com.cribspace.v1B\x11ConversationProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -458,26 +513,29 @@ func file_cribspace_v1_conversation_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_conversation_proto_rawDescData
 }
 
+var file_cribspace_v1_conversation_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_cribspace_v1_conversation_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_cribspace_v1_conversation_proto_goTypes = []any{
-	(*Conversation)(nil),                 // 0: cribspace.v1.Conversation
-	(*Message)(nil),                      // 1: cribspace.v1.Message
-	(*Event)(nil),                        // 2: cribspace.v1.Event
-	(*Conversation_OtherUser)(nil),       // 3: cribspace.v1.Conversation.OtherUser
-	(*Conversation_PropertySummary)(nil), // 4: cribspace.v1.Conversation.PropertySummary
-	(*timestamppb.Timestamp)(nil),        // 5: google.protobuf.Timestamp
+	(EventType)(0),                       // 0: cribspace.v1.EventType
+	(*Conversation)(nil),                 // 1: cribspace.v1.Conversation
+	(*Message)(nil),                      // 2: cribspace.v1.Message
+	(*Event)(nil),                        // 3: cribspace.v1.Event
+	(*Conversation_OtherUser)(nil),       // 4: cribspace.v1.Conversation.OtherUser
+	(*Conversation_PropertySummary)(nil), // 5: cribspace.v1.Conversation.PropertySummary
+	(*timestamppb.Timestamp)(nil),        // 6: google.protobuf.Timestamp
 }
 var file_cribspace_v1_conversation_proto_depIdxs = []int32{
-	5, // 0: cribspace.v1.Conversation.last_message_at:type_name -> google.protobuf.Timestamp
-	5, // 1: cribspace.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
-	3, // 2: cribspace.v1.Conversation.other_user:type_name -> cribspace.v1.Conversation.OtherUser
-	4, // 3: cribspace.v1.Conversation.property:type_name -> cribspace.v1.Conversation.PropertySummary
-	5, // 4: cribspace.v1.Message.created_at:type_name -> google.protobuf.Timestamp
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	6, // 0: cribspace.v1.Conversation.last_message_at:type_name -> google.protobuf.Timestamp
+	6, // 1: cribspace.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
+	4, // 2: cribspace.v1.Conversation.other_user:type_name -> cribspace.v1.Conversation.OtherUser
+	5, // 3: cribspace.v1.Conversation.property:type_name -> cribspace.v1.Conversation.PropertySummary
+	6, // 4: cribspace.v1.Message.created_at:type_name -> google.protobuf.Timestamp
+	0, // 5: cribspace.v1.Event.type:type_name -> cribspace.v1.EventType
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_conversation_proto_init() }
@@ -494,13 +552,14 @@ func file_cribspace_v1_conversation_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_conversation_proto_rawDesc), len(file_cribspace_v1_conversation_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cribspace_v1_conversation_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_conversation_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_conversation_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_conversation_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_conversation_proto = out.File

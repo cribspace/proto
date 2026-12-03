@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/booking.proto";
+import "google/type/date.proto";
+
+// property_units: name, capacity (default 2), active.
+message Unit {
+  string id = 1;
+  string property_id = 2;
+  string name = 3;
+  int32 capacity = 4;
+  bool active = 5;
+}
+
+// Availability calendar entry: pending + confirmed stays only, no personal data.
+message UnitBooking {
+  optional string unit_id = 1;
+  google.type.Date check_in_date = 2;
+  google.type.Date check_out_date = 3;
+  BookingStatus status = 4; // PENDING or CONFIRMED
+}

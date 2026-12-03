@@ -7,12 +7,12 @@ import "google/protobuf/timestamp.proto";
 
 // Matching runs inside PropertyService.CreateProperty with the exact rules of the old
 // match_property_alerts trigger: location substring (location/city/state), budget range on the
-// integer price, type equal (case-insensitive), beds EQUAL when both set, never the lister, insert-only.
+// integer price, type equal, beds EQUAL when both set, never the lister, insert-only.
 message AlertInput {
   optional string location = 1;
   optional int64 min_budget = 2;
   optional int64 max_budget = 3;
-  optional string property_type = 4;
+  PropertyType property_type = 4; // UNSPECIFIED = any type
   optional int32 beds = 5;
   optional bool active = 6;
 }
@@ -22,7 +22,7 @@ message Alert {
   optional string location = 2;
   optional int64 min_budget = 3;
   optional int64 max_budget = 4;
-  optional string property_type = 5;
+  PropertyType property_type = 5; // UNSPECIFIED = any type
   optional int32 beds = 6;
   bool active = 7;
 }
@@ -34,5 +34,5 @@ message AlertNotification {
   string property_id = 4;
   bool read = 5;
   google.protobuf.Timestamp created_at = 6;
-  optional Property property = 7;
+  Property property = 7;
 }

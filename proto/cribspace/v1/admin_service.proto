@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package cribspace.v1;
 
+import "cribspace/v1/admin.proto";
+import "cribspace/v1/report.proto";
 import "cribspace/v1/verification.proto";
 
 // Every procedure requires role=admin, enforced by an interceptor, not the UI.
@@ -19,30 +21,38 @@ message GetStatsResponse {
 }
 
 message ListVerificationsRequest {
-  string status = 1; // empty = all
+  VerificationStatus status = 1; // UNSPECIFIED = all
+  string cursor = 2;
+  int32 limit = 3;
 }
 message ListVerificationsResponse {
   repeated Verification items = 1;
+  string next_cursor = 2;
 }
 
 message ReviewVerificationRequest {
   string id = 1;
-  string status = 2; // approved | rejected
-  string notes = 3; // required when rejected
+  VerificationStatus status = 2; // APPROVED or REJECTED only
+  optional string admin_notes = 3; // required when REJECTED
 }
 message ReviewVerificationResponse {
   Verification verification = 1;
 }
 
 message ListReportsRequest {
-  string status = 1; // empty = all
+  ReportStatus status = 1; // UNSPECIFIED = all
+  string cursor = 2;
+  int32 limit = 3;
 }
 message ListReportsResponse {
   repeated Report items = 1;
+  string next_cursor = 2;
 }
 
 message UpdateReportRequest {
   string id = 1;
-  string status = 2; // resolved | dismissed
+  ReportStatus status = 2; // RESOLVED or DISMISSED only
 }
-message UpdateReportResponse {}
+message UpdateReportResponse {
+  Report report = 1;
+}

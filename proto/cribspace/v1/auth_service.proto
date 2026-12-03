@@ -18,7 +18,7 @@ message SignUpRequest {
   string email = 1;
   string password = 2; // min 8
   string display_name = 3;
-  string role = 4; // "user" | "agent" only. "admin" is rejected (closes the old signup-as-admin hole).
+  Role role = 4; // USER or AGENT only. ADMIN and UNSPECIFIED are rejected.
   optional string phone = 5;
 }
 message SignUpResponse {

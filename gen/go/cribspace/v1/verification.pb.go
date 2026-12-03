@@ -22,18 +22,119 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type IdDocumentType int32
+
+const (
+	IdDocumentType_ID_DOCUMENT_TYPE_UNSPECIFIED            IdDocumentType = 0
+	IdDocumentType_ID_DOCUMENT_TYPE_NIN                    IdDocumentType = 1
+	IdDocumentType_ID_DOCUMENT_TYPE_INTERNATIONAL_PASSPORT IdDocumentType = 2
+)
+
+// Enum value maps for IdDocumentType.
+var (
+	IdDocumentType_name = map[int32]string{
+		0: "ID_DOCUMENT_TYPE_UNSPECIFIED",
+		1: "ID_DOCUMENT_TYPE_NIN",
+		2: "ID_DOCUMENT_TYPE_INTERNATIONAL_PASSPORT",
+	}
+	IdDocumentType_value = map[string]int32{
+		"ID_DOCUMENT_TYPE_UNSPECIFIED":            0,
+		"ID_DOCUMENT_TYPE_NIN":                    1,
+		"ID_DOCUMENT_TYPE_INTERNATIONAL_PASSPORT": 2,
+	}
+)
+
+func (x IdDocumentType) Enum() *IdDocumentType {
+	p := new(IdDocumentType)
+	*p = x
+	return p
+}
+
+func (x IdDocumentType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IdDocumentType) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_verification_proto_enumTypes[0].Descriptor()
+}
+
+func (IdDocumentType) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_verification_proto_enumTypes[0]
+}
+
+func (x IdDocumentType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use IdDocumentType.Descriptor instead.
+func (IdDocumentType) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_verification_proto_rawDescGZIP(), []int{0}
+}
+
+type VerificationStatus int32
+
+const (
+	VerificationStatus_VERIFICATION_STATUS_UNSPECIFIED VerificationStatus = 0
+	VerificationStatus_VERIFICATION_STATUS_PENDING     VerificationStatus = 1
+	VerificationStatus_VERIFICATION_STATUS_APPROVED    VerificationStatus = 2
+	VerificationStatus_VERIFICATION_STATUS_REJECTED    VerificationStatus = 3
+)
+
+// Enum value maps for VerificationStatus.
+var (
+	VerificationStatus_name = map[int32]string{
+		0: "VERIFICATION_STATUS_UNSPECIFIED",
+		1: "VERIFICATION_STATUS_PENDING",
+		2: "VERIFICATION_STATUS_APPROVED",
+		3: "VERIFICATION_STATUS_REJECTED",
+	}
+	VerificationStatus_value = map[string]int32{
+		"VERIFICATION_STATUS_UNSPECIFIED": 0,
+		"VERIFICATION_STATUS_PENDING":     1,
+		"VERIFICATION_STATUS_APPROVED":    2,
+		"VERIFICATION_STATUS_REJECTED":    3,
+	}
+)
+
+func (x VerificationStatus) Enum() *VerificationStatus {
+	p := new(VerificationStatus)
+	*p = x
+	return p
+}
+
+func (x VerificationStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (VerificationStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_verification_proto_enumTypes[1].Descriptor()
+}
+
+func (VerificationStatus) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_verification_proto_enumTypes[1]
+}
+
+func (x VerificationStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use VerificationStatus.Descriptor instead.
+func (VerificationStatus) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_verification_proto_rawDescGZIP(), []int{1}
+}
+
 type Verification struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	IdType        string                 `protobuf:"bytes,3,opt,name=id_type,json=idType,proto3" json:"id_type,omitempty"` // nin | international_passport
-	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`               // pending | approved | rejected
+	IdType        IdDocumentType         `protobuf:"varint,3,opt,name=id_type,json=idType,proto3,enum=cribspace.v1.IdDocumentType" json:"id_type,omitempty"`
+	Status        VerificationStatus     `protobuf:"varint,4,opt,name=status,proto3,enum=cribspace.v1.VerificationStatus" json:"status,omitempty"`
 	AdminNotes    *string                `protobuf:"bytes,5,opt,name=admin_notes,json=adminNotes,proto3,oneof" json:"admin_notes,omitempty"`
 	SubmittedAt   *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
-	ReviewedAt    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=reviewed_at,json=reviewedAt,proto3,oneof" json:"reviewed_at,omitempty"`
-	ReviewedBy    *string                `protobuf:"bytes,8,opt,name=reviewed_by,json=reviewedBy,proto3,oneof" json:"reviewed_by,omitempty"`
-	DocumentUrl   string                 `protobuf:"bytes,9,opt,name=document_url,json=documentUrl,proto3" json:"document_url,omitempty"` // admin only: short-lived signed URL, never the raw key
-	Profile       *User                  `protobuf:"bytes,10,opt,name=profile,proto3,oneof" json:"profile,omitempty"`
+	ReviewedAt    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=reviewed_at,json=reviewedAt,proto3" json:"reviewed_at,omitempty"`          // unset while pending
+	ReviewedBy    *string                `protobuf:"bytes,8,opt,name=reviewed_by,json=reviewedBy,proto3,oneof" json:"reviewed_by,omitempty"`    // admin user id
+	DocumentUrl   *string                `protobuf:"bytes,9,opt,name=document_url,json=documentUrl,proto3,oneof" json:"document_url,omitempty"` // admin responses only: short-lived signed URL, never the raw key
+	Profile       *User                  `protobuf:"bytes,10,opt,name=profile,proto3" json:"profile,omitempty"`                                 // admin responses only
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -82,18 +183,18 @@ func (x *Verification) GetUserId() string {
 	return ""
 }
 
-func (x *Verification) GetIdType() string {
+func (x *Verification) GetIdType() IdDocumentType {
 	if x != nil {
 		return x.IdType
 	}
-	return ""
+	return IdDocumentType_ID_DOCUMENT_TYPE_UNSPECIFIED
 }
 
-func (x *Verification) GetStatus() string {
+func (x *Verification) GetStatus() VerificationStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return VerificationStatus_VERIFICATION_STATUS_UNSPECIFIED
 }
 
 func (x *Verification) GetAdminNotes() string {
@@ -125,8 +226,8 @@ func (x *Verification) GetReviewedBy() string {
 }
 
 func (x *Verification) GetDocumentUrl() string {
-	if x != nil {
-		return x.DocumentUrl
+	if x != nil && x.DocumentUrl != nil {
+		return *x.DocumentUrl
 	}
 	return ""
 }
@@ -138,220 +239,38 @@ func (x *Verification) GetProfile() *User {
 	return nil
 }
 
-type Report struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	PropertyId    string                 `protobuf:"bytes,2,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
-	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
-	Details       *string                `protobuf:"bytes,5,opt,name=details,proto3,oneof" json:"details,omitempty"`
-	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"` // pending | resolved | dismissed
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Report) Reset() {
-	*x = Report{}
-	mi := &file_cribspace_v1_verification_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Report) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Report) ProtoMessage() {}
-
-func (x *Report) ProtoReflect() protoreflect.Message {
-	mi := &file_cribspace_v1_verification_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Report.ProtoReflect.Descriptor instead.
-func (*Report) Descriptor() ([]byte, []int) {
-	return file_cribspace_v1_verification_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *Report) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Report) GetPropertyId() string {
-	if x != nil {
-		return x.PropertyId
-	}
-	return ""
-}
-
-func (x *Report) GetUserId() string {
-	if x != nil {
-		return x.UserId
-	}
-	return ""
-}
-
-func (x *Report) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
-}
-
-func (x *Report) GetDetails() string {
-	if x != nil && x.Details != nil {
-		return *x.Details
-	}
-	return ""
-}
-
-func (x *Report) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *Report) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-type AdminStats struct {
-	state                protoimpl.MessageState `protogen:"open.v1"`
-	Users                int32                  `protobuf:"varint,1,opt,name=users,proto3" json:"users,omitempty"`
-	Properties           int32                  `protobuf:"varint,2,opt,name=properties,proto3" json:"properties,omitempty"`
-	Agents               int32                  `protobuf:"varint,3,opt,name=agents,proto3" json:"agents,omitempty"`
-	PendingVerifications int32                  `protobuf:"varint,4,opt,name=pending_verifications,json=pendingVerifications,proto3" json:"pending_verifications,omitempty"`
-	PendingReports       int32                  `protobuf:"varint,5,opt,name=pending_reports,json=pendingReports,proto3" json:"pending_reports,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
-}
-
-func (x *AdminStats) Reset() {
-	*x = AdminStats{}
-	mi := &file_cribspace_v1_verification_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AdminStats) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AdminStats) ProtoMessage() {}
-
-func (x *AdminStats) ProtoReflect() protoreflect.Message {
-	mi := &file_cribspace_v1_verification_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AdminStats.ProtoReflect.Descriptor instead.
-func (*AdminStats) Descriptor() ([]byte, []int) {
-	return file_cribspace_v1_verification_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *AdminStats) GetUsers() int32 {
-	if x != nil {
-		return x.Users
-	}
-	return 0
-}
-
-func (x *AdminStats) GetProperties() int32 {
-	if x != nil {
-		return x.Properties
-	}
-	return 0
-}
-
-func (x *AdminStats) GetAgents() int32 {
-	if x != nil {
-		return x.Agents
-	}
-	return 0
-}
-
-func (x *AdminStats) GetPendingVerifications() int32 {
-	if x != nil {
-		return x.PendingVerifications
-	}
-	return 0
-}
-
-func (x *AdminStats) GetPendingReports() int32 {
-	if x != nil {
-		return x.PendingReports
-	}
-	return 0
-}
-
 var File_cribspace_v1_verification_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_verification_proto_rawDesc = "" +
 	"\n" +
-	"\x1fcribspace/v1/verification.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc7\x03\n" +
+	"\x1fcribspace/v1/verification.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf7\x03\n" +
 	"\fVerification\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x17\n" +
-	"\aid_type\x18\x03 \x01(\tR\x06idType\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06status\x12$\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userId\x125\n" +
+	"\aid_type\x18\x03 \x01(\x0e2\x1c.cribspace.v1.IdDocumentTypeR\x06idType\x128\n" +
+	"\x06status\x18\x04 \x01(\x0e2 .cribspace.v1.VerificationStatusR\x06status\x12$\n" +
 	"\vadmin_notes\x18\x05 \x01(\tH\x00R\n" +
 	"adminNotes\x88\x01\x01\x12=\n" +
-	"\fsubmitted_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12@\n" +
-	"\vreviewed_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampH\x01R\n" +
-	"reviewedAt\x88\x01\x01\x12$\n" +
-	"\vreviewed_by\x18\b \x01(\tH\x02R\n" +
-	"reviewedBy\x88\x01\x01\x12!\n" +
-	"\fdocument_url\x18\t \x01(\tR\vdocumentUrl\x121\n" +
+	"\fsubmitted_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12;\n" +
+	"\vreviewed_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"reviewedAt\x12$\n" +
+	"\vreviewed_by\x18\b \x01(\tH\x01R\n" +
+	"reviewedBy\x88\x01\x01\x12&\n" +
+	"\fdocument_url\x18\t \x01(\tH\x02R\vdocumentUrl\x88\x01\x01\x12,\n" +
 	"\aprofile\x18\n" +
-	" \x01(\v2\x12.cribspace.v1.UserH\x03R\aprofile\x88\x01\x01B\x0e\n" +
+	" \x01(\v2\x12.cribspace.v1.UserR\aprofileB\x0e\n" +
 	"\f_admin_notesB\x0e\n" +
-	"\f_reviewed_atB\x0e\n" +
-	"\f_reviewed_byB\n" +
-	"\n" +
-	"\b_profile\"\xe8\x01\n" +
-	"\x06Report\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vproperty_id\x18\x02 \x01(\tR\n" +
-	"propertyId\x12\x17\n" +
-	"\auser_id\x18\x03 \x01(\tR\x06userId\x12\x16\n" +
-	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x1d\n" +
-	"\adetails\x18\x05 \x01(\tH\x00R\adetails\x88\x01\x01\x12\x16\n" +
-	"\x06status\x18\x06 \x01(\tR\x06status\x129\n" +
-	"\n" +
-	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAtB\n" +
-	"\n" +
-	"\b_details\"\xb8\x01\n" +
-	"\n" +
-	"AdminStats\x12\x14\n" +
-	"\x05users\x18\x01 \x01(\x05R\x05users\x12\x1e\n" +
-	"\n" +
-	"properties\x18\x02 \x01(\x05R\n" +
-	"properties\x12\x16\n" +
-	"\x06agents\x18\x03 \x01(\x05R\x06agents\x123\n" +
-	"\x15pending_verifications\x18\x04 \x01(\x05R\x14pendingVerifications\x12'\n" +
-	"\x0fpending_reports\x18\x05 \x01(\x05R\x0ependingReportsB\xb2\x01\n" +
+	"\f_reviewed_byB\x0f\n" +
+	"\r_document_url*y\n" +
+	"\x0eIdDocumentType\x12 \n" +
+	"\x1cID_DOCUMENT_TYPE_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14ID_DOCUMENT_TYPE_NIN\x10\x01\x12+\n" +
+	"'ID_DOCUMENT_TYPE_INTERNATIONAL_PASSPORT\x10\x02*\x9e\x01\n" +
+	"\x12VerificationStatus\x12#\n" +
+	"\x1fVERIFICATION_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x1bVERIFICATION_STATUS_PENDING\x10\x01\x12 \n" +
+	"\x1cVERIFICATION_STATUS_APPROVED\x10\x02\x12 \n" +
+	"\x1cVERIFICATION_STATUS_REJECTED\x10\x03B\xb2\x01\n" +
 	"\x10com.cribspace.v1B\x11VerificationProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -366,24 +285,26 @@ func file_cribspace_v1_verification_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_verification_proto_rawDescData
 }
 
-var file_cribspace_v1_verification_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_cribspace_v1_verification_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_cribspace_v1_verification_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_cribspace_v1_verification_proto_goTypes = []any{
-	(*Verification)(nil),          // 0: cribspace.v1.Verification
-	(*Report)(nil),                // 1: cribspace.v1.Report
-	(*AdminStats)(nil),            // 2: cribspace.v1.AdminStats
+	(IdDocumentType)(0),           // 0: cribspace.v1.IdDocumentType
+	(VerificationStatus)(0),       // 1: cribspace.v1.VerificationStatus
+	(*Verification)(nil),          // 2: cribspace.v1.Verification
 	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
 	(*User)(nil),                  // 4: cribspace.v1.User
 }
 var file_cribspace_v1_verification_proto_depIdxs = []int32{
-	3, // 0: cribspace.v1.Verification.submitted_at:type_name -> google.protobuf.Timestamp
-	3, // 1: cribspace.v1.Verification.reviewed_at:type_name -> google.protobuf.Timestamp
-	4, // 2: cribspace.v1.Verification.profile:type_name -> cribspace.v1.User
-	3, // 3: cribspace.v1.Report.created_at:type_name -> google.protobuf.Timestamp
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	0, // 0: cribspace.v1.Verification.id_type:type_name -> cribspace.v1.IdDocumentType
+	1, // 1: cribspace.v1.Verification.status:type_name -> cribspace.v1.VerificationStatus
+	3, // 2: cribspace.v1.Verification.submitted_at:type_name -> google.protobuf.Timestamp
+	3, // 3: cribspace.v1.Verification.reviewed_at:type_name -> google.protobuf.Timestamp
+	4, // 4: cribspace.v1.Verification.profile:type_name -> cribspace.v1.User
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_verification_proto_init() }
@@ -393,19 +314,19 @@ func file_cribspace_v1_verification_proto_init() {
 	}
 	file_cribspace_v1_user_proto_init()
 	file_cribspace_v1_verification_proto_msgTypes[0].OneofWrappers = []any{}
-	file_cribspace_v1_verification_proto_msgTypes[1].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_verification_proto_rawDesc), len(file_cribspace_v1_verification_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   3,
+			NumEnums:      2,
+			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cribspace_v1_verification_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_verification_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_verification_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_verification_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_verification_proto = out.File

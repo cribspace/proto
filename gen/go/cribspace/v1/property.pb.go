@@ -7,6 +7,7 @@
 package cribspacev1
 
 import (
+	_type "github.com/cribspace/proto/gen/go/google/type"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -22,16 +23,188 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type PropertyType int32
+
+const (
+	PropertyType_PROPERTY_TYPE_UNSPECIFIED       PropertyType = 0
+	PropertyType_PROPERTY_TYPE_RENTAL            PropertyType = 1
+	PropertyType_PROPERTY_TYPE_HOTEL             PropertyType = 2
+	PropertyType_PROPERTY_TYPE_SERVICE_APARTMENT PropertyType = 3
+	PropertyType_PROPERTY_TYPE_SALE              PropertyType = 4
+	PropertyType_PROPERTY_TYPE_EVENT_HALL        PropertyType = 5
+	PropertyType_PROPERTY_TYPE_OFFICE            PropertyType = 6
+)
+
+// Enum value maps for PropertyType.
+var (
+	PropertyType_name = map[int32]string{
+		0: "PROPERTY_TYPE_UNSPECIFIED",
+		1: "PROPERTY_TYPE_RENTAL",
+		2: "PROPERTY_TYPE_HOTEL",
+		3: "PROPERTY_TYPE_SERVICE_APARTMENT",
+		4: "PROPERTY_TYPE_SALE",
+		5: "PROPERTY_TYPE_EVENT_HALL",
+		6: "PROPERTY_TYPE_OFFICE",
+	}
+	PropertyType_value = map[string]int32{
+		"PROPERTY_TYPE_UNSPECIFIED":       0,
+		"PROPERTY_TYPE_RENTAL":            1,
+		"PROPERTY_TYPE_HOTEL":             2,
+		"PROPERTY_TYPE_SERVICE_APARTMENT": 3,
+		"PROPERTY_TYPE_SALE":              4,
+		"PROPERTY_TYPE_EVENT_HALL":        5,
+		"PROPERTY_TYPE_OFFICE":            6,
+	}
+)
+
+func (x PropertyType) Enum() *PropertyType {
+	p := new(PropertyType)
+	*p = x
+	return p
+}
+
+func (x PropertyType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PropertyType) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_property_proto_enumTypes[0].Descriptor()
+}
+
+func (PropertyType) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_property_proto_enumTypes[0]
+}
+
+func (x PropertyType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PropertyType.Descriptor instead.
+func (PropertyType) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_property_proto_rawDescGZIP(), []int{0}
+}
+
+type PropertyStatus int32
+
+const (
+	PropertyStatus_PROPERTY_STATUS_UNSPECIFIED PropertyStatus = 0
+	PropertyStatus_PROPERTY_STATUS_ACTIVE      PropertyStatus = 1
+	PropertyStatus_PROPERTY_STATUS_INACTIVE    PropertyStatus = 2
+	PropertyStatus_PROPERTY_STATUS_REMOVED     PropertyStatus = 3 // soft deleted
+)
+
+// Enum value maps for PropertyStatus.
+var (
+	PropertyStatus_name = map[int32]string{
+		0: "PROPERTY_STATUS_UNSPECIFIED",
+		1: "PROPERTY_STATUS_ACTIVE",
+		2: "PROPERTY_STATUS_INACTIVE",
+		3: "PROPERTY_STATUS_REMOVED",
+	}
+	PropertyStatus_value = map[string]int32{
+		"PROPERTY_STATUS_UNSPECIFIED": 0,
+		"PROPERTY_STATUS_ACTIVE":      1,
+		"PROPERTY_STATUS_INACTIVE":    2,
+		"PROPERTY_STATUS_REMOVED":     3,
+	}
+)
+
+func (x PropertyStatus) Enum() *PropertyStatus {
+	p := new(PropertyStatus)
+	*p = x
+	return p
+}
+
+func (x PropertyStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PropertyStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_property_proto_enumTypes[1].Descriptor()
+}
+
+func (PropertyStatus) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_property_proto_enumTypes[1]
+}
+
+func (x PropertyStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PropertyStatus.Descriptor instead.
+func (PropertyStatus) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_property_proto_rawDescGZIP(), []int{1}
+}
+
+// Event-hall guest capacity bucket.
+type CapacityRange int32
+
+const (
+	CapacityRange_CAPACITY_RANGE_UNSPECIFIED CapacityRange = 0
+	CapacityRange_CAPACITY_RANGE_0_50        CapacityRange = 1
+	CapacityRange_CAPACITY_RANGE_50_100      CapacityRange = 2
+	CapacityRange_CAPACITY_RANGE_100_200     CapacityRange = 3
+	CapacityRange_CAPACITY_RANGE_200_500     CapacityRange = 4
+	CapacityRange_CAPACITY_RANGE_500_PLUS    CapacityRange = 5
+)
+
+// Enum value maps for CapacityRange.
+var (
+	CapacityRange_name = map[int32]string{
+		0: "CAPACITY_RANGE_UNSPECIFIED",
+		1: "CAPACITY_RANGE_0_50",
+		2: "CAPACITY_RANGE_50_100",
+		3: "CAPACITY_RANGE_100_200",
+		4: "CAPACITY_RANGE_200_500",
+		5: "CAPACITY_RANGE_500_PLUS",
+	}
+	CapacityRange_value = map[string]int32{
+		"CAPACITY_RANGE_UNSPECIFIED": 0,
+		"CAPACITY_RANGE_0_50":        1,
+		"CAPACITY_RANGE_50_100":      2,
+		"CAPACITY_RANGE_100_200":     3,
+		"CAPACITY_RANGE_200_500":     4,
+		"CAPACITY_RANGE_500_PLUS":    5,
+	}
+)
+
+func (x CapacityRange) Enum() *CapacityRange {
+	p := new(CapacityRange)
+	*p = x
+	return p
+}
+
+func (x CapacityRange) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CapacityRange) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_property_proto_enumTypes[2].Descriptor()
+}
+
+func (CapacityRange) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_property_proto_enumTypes[2]
+}
+
+func (x CapacityRange) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CapacityRange.Descriptor instead.
+func (CapacityRange) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_property_proto_rawDescGZIP(), []int{2}
+}
+
 type Property struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	AgentId       string                 `protobuf:"bytes,2,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
 	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Type          string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"` // rental | hotel | service-apartment | sale | event-hall | office
+	Type          PropertyType           `protobuf:"varint,4,opt,name=type,proto3,enum=cribspace.v1.PropertyType" json:"type,omitempty"`
 	Price         int64                  `protobuf:"varint,5,opt,name=price,proto3" json:"price,omitempty"`
 	PriceLabel    string                 `protobuf:"bytes,6,opt,name=price_label,json=priceLabel,proto3" json:"price_label,omitempty"`
 	Description   string                 `protobuf:"bytes,7,opt,name=description,proto3" json:"description,omitempty"`
-	Location      string                 `protobuf:"bytes,8,opt,name=location,proto3" json:"location,omitempty"`
+	Location      string                 `protobuf:"bytes,8,opt,name=location,proto3" json:"location,omitempty"` // street address / area text
 	City          string                 `protobuf:"bytes,9,opt,name=city,proto3" json:"city,omitempty"`
 	State         string                 `protobuf:"bytes,10,opt,name=state,proto3" json:"state,omitempty"`
 	Beds          *int32                 `protobuf:"varint,11,opt,name=beds,proto3,oneof" json:"beds,omitempty"`
@@ -40,9 +213,8 @@ type Property struct {
 	Amenities     []string               `protobuf:"bytes,14,rep,name=amenities,proto3" json:"amenities,omitempty"`
 	Services      []string               `protobuf:"bytes,15,rep,name=services,proto3" json:"services,omitempty"`
 	HouseRules    []string               `protobuf:"bytes,16,rep,name=house_rules,json=houseRules,proto3" json:"house_rules,omitempty"`
-	Capacity      *string                `protobuf:"bytes,17,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"` // 0-50 | 50-100 | 100-200 | 200-500 | 500+
-	Lat           float64                `protobuf:"fixed64,18,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           float64                `protobuf:"fixed64,19,opt,name=lng,proto3" json:"lng,omitempty"`
+	Capacity      CapacityRange          `protobuf:"varint,17,opt,name=capacity,proto3,enum=cribspace.v1.CapacityRange" json:"capacity,omitempty"` // event halls only, otherwise UNSPECIFIED
+	Coordinates   *_type.LatLng          `protobuf:"bytes,18,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
 	ImageUrl      *string                `protobuf:"bytes,20,opt,name=image_url,json=imageUrl,proto3,oneof" json:"image_url,omitempty"`
 	Images        []string               `protobuf:"bytes,21,rep,name=images,proto3" json:"images,omitempty"`
 	VideoUrl      *string                `protobuf:"bytes,22,opt,name=video_url,json=videoUrl,proto3,oneof" json:"video_url,omitempty"`
@@ -50,15 +222,15 @@ type Property struct {
 	LegalFee      *int64                 `protobuf:"varint,24,opt,name=legal_fee,json=legalFee,proto3,oneof" json:"legal_fee,omitempty"`
 	CautionFee    *int64                 `protobuf:"varint,25,opt,name=caution_fee,json=cautionFee,proto3,oneof" json:"caution_fee,omitempty"`
 	ServiceFee    *int64                 `protobuf:"varint,26,opt,name=service_fee,json=serviceFee,proto3,oneof" json:"service_fee,omitempty"`
-	AvailableFrom *string                `protobuf:"bytes,27,opt,name=available_from,json=availableFrom,proto3,oneof" json:"available_from,omitempty"`
-	AvailableTo   *string                `protobuf:"bytes,28,opt,name=available_to,json=availableTo,proto3,oneof" json:"available_to,omitempty"`
+	AvailableFrom *_type.Date            `protobuf:"bytes,27,opt,name=available_from,json=availableFrom,proto3" json:"available_from,omitempty"`
+	AvailableTo   *_type.Date            `protobuf:"bytes,28,opt,name=available_to,json=availableTo,proto3" json:"available_to,omitempty"`
 	Tour_3DUrl    *string                `protobuf:"bytes,29,opt,name=tour_3d_url,json=tour3dUrl,proto3,oneof" json:"tour_3d_url,omitempty"`
 	FloorPlanUrl  *string                `protobuf:"bytes,30,opt,name=floor_plan_url,json=floorPlanUrl,proto3,oneof" json:"floor_plan_url,omitempty"`
 	Featured      bool                   `protobuf:"varint,31,opt,name=featured,proto3" json:"featured,omitempty"`
 	Verified      bool                   `protobuf:"varint,32,opt,name=verified,proto3" json:"verified,omitempty"`
-	Status        string                 `protobuf:"bytes,33,opt,name=status,proto3" json:"status,omitempty"` // active | inactive | removed
+	Status        PropertyStatus         `protobuf:"varint,33,opt,name=status,proto3,enum=cribspace.v1.PropertyStatus" json:"status,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,34,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	AgentProfile  *User                  `protobuf:"bytes,35,opt,name=agent_profile,json=agentProfile,proto3,oneof" json:"agent_profile,omitempty"` // embedded on get/list, replaces the profiles join
+	AgentProfile  *User                  `protobuf:"bytes,35,opt,name=agent_profile,json=agentProfile,proto3" json:"agent_profile,omitempty"` // embedded on get/list, replaces the profiles join
 	IsFavorite    *bool                  `protobuf:"varint,36,opt,name=is_favorite,json=isFavorite,proto3,oneof" json:"is_favorite,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -115,11 +287,11 @@ func (x *Property) GetTitle() string {
 	return ""
 }
 
-func (x *Property) GetType() string {
+func (x *Property) GetType() PropertyType {
 	if x != nil {
 		return x.Type
 	}
-	return ""
+	return PropertyType_PROPERTY_TYPE_UNSPECIFIED
 }
 
 func (x *Property) GetPrice() int64 {
@@ -206,25 +378,18 @@ func (x *Property) GetHouseRules() []string {
 	return nil
 }
 
-func (x *Property) GetCapacity() string {
-	if x != nil && x.Capacity != nil {
-		return *x.Capacity
+func (x *Property) GetCapacity() CapacityRange {
+	if x != nil {
+		return x.Capacity
 	}
-	return ""
+	return CapacityRange_CAPACITY_RANGE_UNSPECIFIED
 }
 
-func (x *Property) GetLat() float64 {
+func (x *Property) GetCoordinates() *_type.LatLng {
 	if x != nil {
-		return x.Lat
+		return x.Coordinates
 	}
-	return 0
-}
-
-func (x *Property) GetLng() float64 {
-	if x != nil {
-		return x.Lng
-	}
-	return 0
+	return nil
 }
 
 func (x *Property) GetImageUrl() string {
@@ -276,18 +441,18 @@ func (x *Property) GetServiceFee() int64 {
 	return 0
 }
 
-func (x *Property) GetAvailableFrom() string {
-	if x != nil && x.AvailableFrom != nil {
-		return *x.AvailableFrom
+func (x *Property) GetAvailableFrom() *_type.Date {
+	if x != nil {
+		return x.AvailableFrom
 	}
-	return ""
+	return nil
 }
 
-func (x *Property) GetAvailableTo() string {
-	if x != nil && x.AvailableTo != nil {
-		return *x.AvailableTo
+func (x *Property) GetAvailableTo() *_type.Date {
+	if x != nil {
+		return x.AvailableTo
 	}
-	return ""
+	return nil
 }
 
 func (x *Property) GetTour_3DUrl() string {
@@ -318,11 +483,11 @@ func (x *Property) GetVerified() bool {
 	return false
 }
 
-func (x *Property) GetStatus() string {
+func (x *Property) GetStatus() PropertyStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return PropertyStatus_PROPERTY_STATUS_UNSPECIFIED
 }
 
 func (x *Property) GetCreatedAt() *timestamppb.Timestamp {
@@ -349,7 +514,7 @@ func (x *Property) GetIsFavorite() bool {
 type PropertyInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Type          PropertyType           `protobuf:"varint,2,opt,name=type,proto3,enum=cribspace.v1.PropertyType" json:"type,omitempty"`
 	Price         int64                  `protobuf:"varint,3,opt,name=price,proto3" json:"price,omitempty"`
 	PriceLabel    string                 `protobuf:"bytes,4,opt,name=price_label,json=priceLabel,proto3" json:"price_label,omitempty"`
 	Description   string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
@@ -362,17 +527,16 @@ type PropertyInput struct {
 	Amenities     []string               `protobuf:"bytes,12,rep,name=amenities,proto3" json:"amenities,omitempty"`
 	Services      []string               `protobuf:"bytes,13,rep,name=services,proto3" json:"services,omitempty"`
 	HouseRules    []string               `protobuf:"bytes,14,rep,name=house_rules,json=houseRules,proto3" json:"house_rules,omitempty"`
-	Capacity      *string                `protobuf:"bytes,15,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"`
-	Lat           float64                `protobuf:"fixed64,16,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           float64                `protobuf:"fixed64,17,opt,name=lng,proto3" json:"lng,omitempty"`
+	Capacity      CapacityRange          `protobuf:"varint,15,opt,name=capacity,proto3,enum=cribspace.v1.CapacityRange" json:"capacity,omitempty"`
+	Coordinates   *_type.LatLng          `protobuf:"bytes,16,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
 	Images        []string               `protobuf:"bytes,18,rep,name=images,proto3" json:"images,omitempty"` // max 6; keys/URLs from UploadService.PresignUpload
 	VideoUrl      *string                `protobuf:"bytes,19,opt,name=video_url,json=videoUrl,proto3,oneof" json:"video_url,omitempty"`
 	AgencyFee     *int64                 `protobuf:"varint,20,opt,name=agency_fee,json=agencyFee,proto3,oneof" json:"agency_fee,omitempty"`
 	LegalFee      *int64                 `protobuf:"varint,21,opt,name=legal_fee,json=legalFee,proto3,oneof" json:"legal_fee,omitempty"`
 	CautionFee    *int64                 `protobuf:"varint,22,opt,name=caution_fee,json=cautionFee,proto3,oneof" json:"caution_fee,omitempty"`
 	ServiceFee    *int64                 `protobuf:"varint,23,opt,name=service_fee,json=serviceFee,proto3,oneof" json:"service_fee,omitempty"`
-	AvailableFrom *string                `protobuf:"bytes,24,opt,name=available_from,json=availableFrom,proto3,oneof" json:"available_from,omitempty"`
-	AvailableTo   *string                `protobuf:"bytes,25,opt,name=available_to,json=availableTo,proto3,oneof" json:"available_to,omitempty"`
+	AvailableFrom *_type.Date            `protobuf:"bytes,24,opt,name=available_from,json=availableFrom,proto3" json:"available_from,omitempty"`
+	AvailableTo   *_type.Date            `protobuf:"bytes,25,opt,name=available_to,json=availableTo,proto3" json:"available_to,omitempty"`
 	Tour_3DUrl    *string                `protobuf:"bytes,26,opt,name=tour_3d_url,json=tour3dUrl,proto3,oneof" json:"tour_3d_url,omitempty"`
 	FloorPlanUrl  *string                `protobuf:"bytes,27,opt,name=floor_plan_url,json=floorPlanUrl,proto3,oneof" json:"floor_plan_url,omitempty"`
 	Featured      *bool                  `protobuf:"varint,28,opt,name=featured,proto3,oneof" json:"featured,omitempty"` // admin only; ignored otherwise
@@ -417,11 +581,11 @@ func (x *PropertyInput) GetTitle() string {
 	return ""
 }
 
-func (x *PropertyInput) GetType() string {
+func (x *PropertyInput) GetType() PropertyType {
 	if x != nil {
 		return x.Type
 	}
-	return ""
+	return PropertyType_PROPERTY_TYPE_UNSPECIFIED
 }
 
 func (x *PropertyInput) GetPrice() int64 {
@@ -508,25 +672,18 @@ func (x *PropertyInput) GetHouseRules() []string {
 	return nil
 }
 
-func (x *PropertyInput) GetCapacity() string {
-	if x != nil && x.Capacity != nil {
-		return *x.Capacity
+func (x *PropertyInput) GetCapacity() CapacityRange {
+	if x != nil {
+		return x.Capacity
 	}
-	return ""
+	return CapacityRange_CAPACITY_RANGE_UNSPECIFIED
 }
 
-func (x *PropertyInput) GetLat() float64 {
+func (x *PropertyInput) GetCoordinates() *_type.LatLng {
 	if x != nil {
-		return x.Lat
+		return x.Coordinates
 	}
-	return 0
-}
-
-func (x *PropertyInput) GetLng() float64 {
-	if x != nil {
-		return x.Lng
-	}
-	return 0
+	return nil
 }
 
 func (x *PropertyInput) GetImages() []string {
@@ -571,18 +728,18 @@ func (x *PropertyInput) GetServiceFee() int64 {
 	return 0
 }
 
-func (x *PropertyInput) GetAvailableFrom() string {
-	if x != nil && x.AvailableFrom != nil {
-		return *x.AvailableFrom
+func (x *PropertyInput) GetAvailableFrom() *_type.Date {
+	if x != nil {
+		return x.AvailableFrom
 	}
-	return ""
+	return nil
 }
 
-func (x *PropertyInput) GetAvailableTo() string {
-	if x != nil && x.AvailableTo != nil {
-		return *x.AvailableTo
+func (x *PropertyInput) GetAvailableTo() *_type.Date {
+	if x != nil {
+		return x.AvailableTo
 	}
-	return ""
+	return nil
 }
 
 func (x *PropertyInput) GetTour_3DUrl() string {
@@ -606,163 +763,16 @@ func (x *PropertyInput) GetFeatured() bool {
 	return false
 }
 
-// property_units: name, capacity (default 2), active.
-type Unit struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	PropertyId    string                 `protobuf:"bytes,2,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Capacity      int32                  `protobuf:"varint,4,opt,name=capacity,proto3" json:"capacity,omitempty"`
-	Active        bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Unit) Reset() {
-	*x = Unit{}
-	mi := &file_cribspace_v1_property_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Unit) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Unit) ProtoMessage() {}
-
-func (x *Unit) ProtoReflect() protoreflect.Message {
-	mi := &file_cribspace_v1_property_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Unit.ProtoReflect.Descriptor instead.
-func (*Unit) Descriptor() ([]byte, []int) {
-	return file_cribspace_v1_property_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *Unit) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Unit) GetPropertyId() string {
-	if x != nil {
-		return x.PropertyId
-	}
-	return ""
-}
-
-func (x *Unit) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Unit) GetCapacity() int32 {
-	if x != nil {
-		return x.Capacity
-	}
-	return 0
-}
-
-func (x *Unit) GetActive() bool {
-	if x != nil {
-		return x.Active
-	}
-	return false
-}
-
-// Availability calendar entry: pending + confirmed stays only, no personal data.
-type UnitBooking struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UnitId        *string                `protobuf:"bytes,1,opt,name=unit_id,json=unitId,proto3,oneof" json:"unit_id,omitempty"`
-	CheckInDate   *string                `protobuf:"bytes,2,opt,name=check_in_date,json=checkInDate,proto3,oneof" json:"check_in_date,omitempty"`
-	CheckOutDate  *string                `protobuf:"bytes,3,opt,name=check_out_date,json=checkOutDate,proto3,oneof" json:"check_out_date,omitempty"`
-	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UnitBooking) Reset() {
-	*x = UnitBooking{}
-	mi := &file_cribspace_v1_property_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UnitBooking) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UnitBooking) ProtoMessage() {}
-
-func (x *UnitBooking) ProtoReflect() protoreflect.Message {
-	mi := &file_cribspace_v1_property_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UnitBooking.ProtoReflect.Descriptor instead.
-func (*UnitBooking) Descriptor() ([]byte, []int) {
-	return file_cribspace_v1_property_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *UnitBooking) GetUnitId() string {
-	if x != nil && x.UnitId != nil {
-		return *x.UnitId
-	}
-	return ""
-}
-
-func (x *UnitBooking) GetCheckInDate() string {
-	if x != nil && x.CheckInDate != nil {
-		return *x.CheckInDate
-	}
-	return ""
-}
-
-func (x *UnitBooking) GetCheckOutDate() string {
-	if x != nil && x.CheckOutDate != nil {
-		return *x.CheckOutDate
-	}
-	return ""
-}
-
-func (x *UnitBooking) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
 var File_cribspace_v1_property_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_property_proto_rawDesc = "" +
 	"\n" +
-	"\x1bcribspace/v1/property.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\n" +
-	"\n" +
+	"\x1bcribspace/v1/property.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/user.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x16google/type/date.proto\x1a\x18google/type/latlng.proto\"\x88\v\n" +
 	"\bProperty\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bagent_id\x18\x02 \x01(\tR\aagentId\x12\x14\n" +
-	"\x05title\x18\x03 \x01(\tR\x05title\x12\x12\n" +
-	"\x04type\x18\x04 \x01(\tR\x04type\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12.\n" +
+	"\x04type\x18\x04 \x01(\x0e2\x1a.cribspace.v1.PropertyTypeR\x04type\x12\x14\n" +
 	"\x05price\x18\x05 \x01(\x03R\x05price\x12\x1f\n" +
 	"\vprice_label\x18\x06 \x01(\tR\n" +
 	"priceLabel\x12 \n" +
@@ -777,36 +787,34 @@ const file_cribspace_v1_property_proto_rawDesc = "" +
 	"\tamenities\x18\x0e \x03(\tR\tamenities\x12\x1a\n" +
 	"\bservices\x18\x0f \x03(\tR\bservices\x12\x1f\n" +
 	"\vhouse_rules\x18\x10 \x03(\tR\n" +
-	"houseRules\x12\x1f\n" +
-	"\bcapacity\x18\x11 \x01(\tH\x02R\bcapacity\x88\x01\x01\x12\x10\n" +
-	"\x03lat\x18\x12 \x01(\x01R\x03lat\x12\x10\n" +
-	"\x03lng\x18\x13 \x01(\x01R\x03lng\x12 \n" +
-	"\timage_url\x18\x14 \x01(\tH\x03R\bimageUrl\x88\x01\x01\x12\x16\n" +
+	"houseRules\x127\n" +
+	"\bcapacity\x18\x11 \x01(\x0e2\x1b.cribspace.v1.CapacityRangeR\bcapacity\x125\n" +
+	"\vcoordinates\x18\x12 \x01(\v2\x13.google.type.LatLngR\vcoordinates\x12 \n" +
+	"\timage_url\x18\x14 \x01(\tH\x02R\bimageUrl\x88\x01\x01\x12\x16\n" +
 	"\x06images\x18\x15 \x03(\tR\x06images\x12 \n" +
-	"\tvideo_url\x18\x16 \x01(\tH\x04R\bvideoUrl\x88\x01\x01\x12\"\n" +
+	"\tvideo_url\x18\x16 \x01(\tH\x03R\bvideoUrl\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"agency_fee\x18\x17 \x01(\x03H\x05R\tagencyFee\x88\x01\x01\x12 \n" +
-	"\tlegal_fee\x18\x18 \x01(\x03H\x06R\blegalFee\x88\x01\x01\x12$\n" +
-	"\vcaution_fee\x18\x19 \x01(\x03H\aR\n" +
+	"agency_fee\x18\x17 \x01(\x03H\x04R\tagencyFee\x88\x01\x01\x12 \n" +
+	"\tlegal_fee\x18\x18 \x01(\x03H\x05R\blegalFee\x88\x01\x01\x12$\n" +
+	"\vcaution_fee\x18\x19 \x01(\x03H\x06R\n" +
 	"cautionFee\x88\x01\x01\x12$\n" +
-	"\vservice_fee\x18\x1a \x01(\x03H\bR\n" +
-	"serviceFee\x88\x01\x01\x12*\n" +
-	"\x0eavailable_from\x18\x1b \x01(\tH\tR\ravailableFrom\x88\x01\x01\x12&\n" +
-	"\favailable_to\x18\x1c \x01(\tH\n" +
-	"R\vavailableTo\x88\x01\x01\x12#\n" +
-	"\vtour_3d_url\x18\x1d \x01(\tH\vR\ttour3dUrl\x88\x01\x01\x12)\n" +
-	"\x0efloor_plan_url\x18\x1e \x01(\tH\fR\ffloorPlanUrl\x88\x01\x01\x12\x1a\n" +
+	"\vservice_fee\x18\x1a \x01(\x03H\aR\n" +
+	"serviceFee\x88\x01\x01\x128\n" +
+	"\x0eavailable_from\x18\x1b \x01(\v2\x11.google.type.DateR\ravailableFrom\x124\n" +
+	"\favailable_to\x18\x1c \x01(\v2\x11.google.type.DateR\vavailableTo\x12#\n" +
+	"\vtour_3d_url\x18\x1d \x01(\tH\bR\ttour3dUrl\x88\x01\x01\x12)\n" +
+	"\x0efloor_plan_url\x18\x1e \x01(\tH\tR\ffloorPlanUrl\x88\x01\x01\x12\x1a\n" +
 	"\bfeatured\x18\x1f \x01(\bR\bfeatured\x12\x1a\n" +
-	"\bverified\x18  \x01(\bR\bverified\x12\x16\n" +
-	"\x06status\x18! \x01(\tR\x06status\x129\n" +
+	"\bverified\x18  \x01(\bR\bverified\x124\n" +
+	"\x06status\x18! \x01(\x0e2\x1c.cribspace.v1.PropertyStatusR\x06status\x129\n" +
 	"\n" +
-	"created_at\x18\" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12<\n" +
-	"\ragent_profile\x18# \x01(\v2\x12.cribspace.v1.UserH\rR\fagentProfile\x88\x01\x01\x12$\n" +
-	"\vis_favorite\x18$ \x01(\bH\x0eR\n" +
+	"created_at\x18\" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x127\n" +
+	"\ragent_profile\x18# \x01(\v2\x12.cribspace.v1.UserR\fagentProfile\x12$\n" +
+	"\vis_favorite\x18$ \x01(\bH\n" +
+	"R\n" +
 	"isFavorite\x88\x01\x01B\a\n" +
 	"\x05_bedsB\b\n" +
-	"\x06_bathsB\v\n" +
-	"\t_capacityB\f\n" +
+	"\x06_bathsB\f\n" +
 	"\n" +
 	"_image_urlB\f\n" +
 	"\n" +
@@ -815,16 +823,13 @@ const file_cribspace_v1_property_proto_rawDesc = "" +
 	"\n" +
 	"_legal_feeB\x0e\n" +
 	"\f_caution_feeB\x0e\n" +
-	"\f_service_feeB\x11\n" +
-	"\x0f_available_fromB\x0f\n" +
-	"\r_available_toB\x0e\n" +
+	"\f_service_feeB\x0e\n" +
 	"\f_tour_3d_urlB\x11\n" +
-	"\x0f_floor_plan_urlB\x10\n" +
-	"\x0e_agent_profileB\x0e\n" +
-	"\f_is_favorite\"\x90\b\n" +
+	"\x0f_floor_plan_urlB\x0e\n" +
+	"\f_is_favoriteJ\x04\b\x13\x10\x14\"\xc8\b\n" +
 	"\rPropertyInput\x12\x14\n" +
-	"\x05title\x18\x01 \x01(\tR\x05title\x12\x12\n" +
-	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\x12.\n" +
+	"\x04type\x18\x02 \x01(\x0e2\x1a.cribspace.v1.PropertyTypeR\x04type\x12\x14\n" +
 	"\x05price\x18\x03 \x01(\x03R\x05price\x12\x1f\n" +
 	"\vprice_label\x18\x04 \x01(\tR\n" +
 	"priceLabel\x12 \n" +
@@ -839,56 +844,55 @@ const file_cribspace_v1_property_proto_rawDesc = "" +
 	"\tamenities\x18\f \x03(\tR\tamenities\x12\x1a\n" +
 	"\bservices\x18\r \x03(\tR\bservices\x12\x1f\n" +
 	"\vhouse_rules\x18\x0e \x03(\tR\n" +
-	"houseRules\x12\x1f\n" +
-	"\bcapacity\x18\x0f \x01(\tH\x02R\bcapacity\x88\x01\x01\x12\x10\n" +
-	"\x03lat\x18\x10 \x01(\x01R\x03lat\x12\x10\n" +
-	"\x03lng\x18\x11 \x01(\x01R\x03lng\x12\x16\n" +
+	"houseRules\x127\n" +
+	"\bcapacity\x18\x0f \x01(\x0e2\x1b.cribspace.v1.CapacityRangeR\bcapacity\x125\n" +
+	"\vcoordinates\x18\x10 \x01(\v2\x13.google.type.LatLngR\vcoordinates\x12\x16\n" +
 	"\x06images\x18\x12 \x03(\tR\x06images\x12 \n" +
-	"\tvideo_url\x18\x13 \x01(\tH\x03R\bvideoUrl\x88\x01\x01\x12\"\n" +
+	"\tvideo_url\x18\x13 \x01(\tH\x02R\bvideoUrl\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"agency_fee\x18\x14 \x01(\x03H\x04R\tagencyFee\x88\x01\x01\x12 \n" +
-	"\tlegal_fee\x18\x15 \x01(\x03H\x05R\blegalFee\x88\x01\x01\x12$\n" +
-	"\vcaution_fee\x18\x16 \x01(\x03H\x06R\n" +
+	"agency_fee\x18\x14 \x01(\x03H\x03R\tagencyFee\x88\x01\x01\x12 \n" +
+	"\tlegal_fee\x18\x15 \x01(\x03H\x04R\blegalFee\x88\x01\x01\x12$\n" +
+	"\vcaution_fee\x18\x16 \x01(\x03H\x05R\n" +
 	"cautionFee\x88\x01\x01\x12$\n" +
-	"\vservice_fee\x18\x17 \x01(\x03H\aR\n" +
-	"serviceFee\x88\x01\x01\x12*\n" +
-	"\x0eavailable_from\x18\x18 \x01(\tH\bR\ravailableFrom\x88\x01\x01\x12&\n" +
-	"\favailable_to\x18\x19 \x01(\tH\tR\vavailableTo\x88\x01\x01\x12#\n" +
-	"\vtour_3d_url\x18\x1a \x01(\tH\n" +
-	"R\ttour3dUrl\x88\x01\x01\x12)\n" +
-	"\x0efloor_plan_url\x18\x1b \x01(\tH\vR\ffloorPlanUrl\x88\x01\x01\x12\x1f\n" +
-	"\bfeatured\x18\x1c \x01(\bH\fR\bfeatured\x88\x01\x01B\a\n" +
+	"\vservice_fee\x18\x17 \x01(\x03H\x06R\n" +
+	"serviceFee\x88\x01\x01\x128\n" +
+	"\x0eavailable_from\x18\x18 \x01(\v2\x11.google.type.DateR\ravailableFrom\x124\n" +
+	"\favailable_to\x18\x19 \x01(\v2\x11.google.type.DateR\vavailableTo\x12#\n" +
+	"\vtour_3d_url\x18\x1a \x01(\tH\aR\ttour3dUrl\x88\x01\x01\x12)\n" +
+	"\x0efloor_plan_url\x18\x1b \x01(\tH\bR\ffloorPlanUrl\x88\x01\x01\x12\x1f\n" +
+	"\bfeatured\x18\x1c \x01(\bH\tR\bfeatured\x88\x01\x01B\a\n" +
 	"\x05_bedsB\b\n" +
-	"\x06_bathsB\v\n" +
-	"\t_capacityB\f\n" +
+	"\x06_bathsB\f\n" +
 	"\n" +
 	"_video_urlB\r\n" +
 	"\v_agency_feeB\f\n" +
 	"\n" +
 	"_legal_feeB\x0e\n" +
 	"\f_caution_feeB\x0e\n" +
-	"\f_service_feeB\x11\n" +
-	"\x0f_available_fromB\x0f\n" +
-	"\r_available_toB\x0e\n" +
+	"\f_service_feeB\x0e\n" +
 	"\f_tour_3d_urlB\x11\n" +
 	"\x0f_floor_plan_urlB\v\n" +
-	"\t_featured\"\x7f\n" +
-	"\x04Unit\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
-	"\vproperty_id\x18\x02 \x01(\tR\n" +
-	"propertyId\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x1a\n" +
-	"\bcapacity\x18\x04 \x01(\x05R\bcapacity\x12\x16\n" +
-	"\x06active\x18\x05 \x01(\bR\x06active\"\xc8\x01\n" +
-	"\vUnitBooking\x12\x1c\n" +
-	"\aunit_id\x18\x01 \x01(\tH\x00R\x06unitId\x88\x01\x01\x12'\n" +
-	"\rcheck_in_date\x18\x02 \x01(\tH\x01R\vcheckInDate\x88\x01\x01\x12)\n" +
-	"\x0echeck_out_date\x18\x03 \x01(\tH\x02R\fcheckOutDate\x88\x01\x01\x12\x16\n" +
-	"\x06status\x18\x04 \x01(\tR\x06statusB\n" +
-	"\n" +
-	"\b_unit_idB\x10\n" +
-	"\x0e_check_in_dateB\x11\n" +
-	"\x0f_check_out_dateB\xae\x01\n" +
+	"\t_featuredJ\x04\b\x11\x10\x12*\xd5\x01\n" +
+	"\fPropertyType\x12\x1d\n" +
+	"\x19PROPERTY_TYPE_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14PROPERTY_TYPE_RENTAL\x10\x01\x12\x17\n" +
+	"\x13PROPERTY_TYPE_HOTEL\x10\x02\x12#\n" +
+	"\x1fPROPERTY_TYPE_SERVICE_APARTMENT\x10\x03\x12\x16\n" +
+	"\x12PROPERTY_TYPE_SALE\x10\x04\x12\x1c\n" +
+	"\x18PROPERTY_TYPE_EVENT_HALL\x10\x05\x12\x18\n" +
+	"\x14PROPERTY_TYPE_OFFICE\x10\x06*\x88\x01\n" +
+	"\x0ePropertyStatus\x12\x1f\n" +
+	"\x1bPROPERTY_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16PROPERTY_STATUS_ACTIVE\x10\x01\x12\x1c\n" +
+	"\x18PROPERTY_STATUS_INACTIVE\x10\x02\x12\x1b\n" +
+	"\x17PROPERTY_STATUS_REMOVED\x10\x03*\xb8\x01\n" +
+	"\rCapacityRange\x12\x1e\n" +
+	"\x1aCAPACITY_RANGE_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13CAPACITY_RANGE_0_50\x10\x01\x12\x19\n" +
+	"\x15CAPACITY_RANGE_50_100\x10\x02\x12\x1a\n" +
+	"\x16CAPACITY_RANGE_100_200\x10\x03\x12\x1a\n" +
+	"\x16CAPACITY_RANGE_200_500\x10\x04\x12\x1b\n" +
+	"\x17CAPACITY_RANGE_500_PLUS\x10\x05B\xae\x01\n" +
 	"\x10com.cribspace.v1B\rPropertyProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -903,23 +907,38 @@ func file_cribspace_v1_property_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_property_proto_rawDescData
 }
 
-var file_cribspace_v1_property_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_cribspace_v1_property_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_cribspace_v1_property_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_cribspace_v1_property_proto_goTypes = []any{
-	(*Property)(nil),              // 0: cribspace.v1.Property
-	(*PropertyInput)(nil),         // 1: cribspace.v1.PropertyInput
-	(*Unit)(nil),                  // 2: cribspace.v1.Unit
-	(*UnitBooking)(nil),           // 3: cribspace.v1.UnitBooking
-	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
-	(*User)(nil),                  // 5: cribspace.v1.User
+	(PropertyType)(0),             // 0: cribspace.v1.PropertyType
+	(PropertyStatus)(0),           // 1: cribspace.v1.PropertyStatus
+	(CapacityRange)(0),            // 2: cribspace.v1.CapacityRange
+	(*Property)(nil),              // 3: cribspace.v1.Property
+	(*PropertyInput)(nil),         // 4: cribspace.v1.PropertyInput
+	(*_type.LatLng)(nil),          // 5: google.type.LatLng
+	(*_type.Date)(nil),            // 6: google.type.Date
+	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
+	(*User)(nil),                  // 8: cribspace.v1.User
 }
 var file_cribspace_v1_property_proto_depIdxs = []int32{
-	4, // 0: cribspace.v1.Property.created_at:type_name -> google.protobuf.Timestamp
-	5, // 1: cribspace.v1.Property.agent_profile:type_name -> cribspace.v1.User
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0,  // 0: cribspace.v1.Property.type:type_name -> cribspace.v1.PropertyType
+	2,  // 1: cribspace.v1.Property.capacity:type_name -> cribspace.v1.CapacityRange
+	5,  // 2: cribspace.v1.Property.coordinates:type_name -> google.type.LatLng
+	6,  // 3: cribspace.v1.Property.available_from:type_name -> google.type.Date
+	6,  // 4: cribspace.v1.Property.available_to:type_name -> google.type.Date
+	1,  // 5: cribspace.v1.Property.status:type_name -> cribspace.v1.PropertyStatus
+	7,  // 6: cribspace.v1.Property.created_at:type_name -> google.protobuf.Timestamp
+	8,  // 7: cribspace.v1.Property.agent_profile:type_name -> cribspace.v1.User
+	0,  // 8: cribspace.v1.PropertyInput.type:type_name -> cribspace.v1.PropertyType
+	2,  // 9: cribspace.v1.PropertyInput.capacity:type_name -> cribspace.v1.CapacityRange
+	5,  // 10: cribspace.v1.PropertyInput.coordinates:type_name -> google.type.LatLng
+	6,  // 11: cribspace.v1.PropertyInput.available_from:type_name -> google.type.Date
+	6,  // 12: cribspace.v1.PropertyInput.available_to:type_name -> google.type.Date
+	13, // [13:13] is the sub-list for method output_type
+	13, // [13:13] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_property_proto_init() }
@@ -930,19 +949,19 @@ func file_cribspace_v1_property_proto_init() {
 	file_cribspace_v1_user_proto_init()
 	file_cribspace_v1_property_proto_msgTypes[0].OneofWrappers = []any{}
 	file_cribspace_v1_property_proto_msgTypes[1].OneofWrappers = []any{}
-	file_cribspace_v1_property_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_property_proto_rawDesc), len(file_cribspace_v1_property_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   4,
+			NumEnums:      3,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cribspace_v1_property_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_property_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_property_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_property_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_property_proto = out.File

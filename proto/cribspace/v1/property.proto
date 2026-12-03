@@ -4,16 +4,45 @@ package cribspace.v1;
 
 import "cribspace/v1/user.proto";
 import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+import "google/type/latlng.proto";
+
+enum PropertyType {
+  PROPERTY_TYPE_UNSPECIFIED = 0;
+  PROPERTY_TYPE_RENTAL = 1;
+  PROPERTY_TYPE_HOTEL = 2;
+  PROPERTY_TYPE_SERVICE_APARTMENT = 3;
+  PROPERTY_TYPE_SALE = 4;
+  PROPERTY_TYPE_EVENT_HALL = 5;
+  PROPERTY_TYPE_OFFICE = 6;
+}
+
+enum PropertyStatus {
+  PROPERTY_STATUS_UNSPECIFIED = 0;
+  PROPERTY_STATUS_ACTIVE = 1;
+  PROPERTY_STATUS_INACTIVE = 2;
+  PROPERTY_STATUS_REMOVED = 3; // soft deleted
+}
+
+// Event-hall guest capacity bucket.
+enum CapacityRange {
+  CAPACITY_RANGE_UNSPECIFIED = 0;
+  CAPACITY_RANGE_0_50 = 1;
+  CAPACITY_RANGE_50_100 = 2;
+  CAPACITY_RANGE_100_200 = 3;
+  CAPACITY_RANGE_200_500 = 4;
+  CAPACITY_RANGE_500_PLUS = 5;
+}
 
 message Property {
   string id = 1;
   string agent_id = 2;
   string title = 3;
-  string type = 4; // rental | hotel | service-apartment | sale | event-hall | office
+  PropertyType type = 4;
   int64 price = 5;
   string price_label = 6;
   string description = 7;
-  string location = 8;
+  string location = 8; // street address / area text
   string city = 9;
   string state = 10;
   optional int32 beds = 11;
@@ -22,9 +51,9 @@ message Property {
   repeated string amenities = 14;
   repeated string services = 15;
   repeated string house_rules = 16;
-  optional string capacity = 17; // 0-50 | 50-100 | 100-200 | 200-500 | 500+
-  double lat = 18;
-  double lng = 19;
+  CapacityRange capacity = 17; // event halls only, otherwise UNSPECIFIED
+  google.type.LatLng coordinates = 18;
+  reserved 19; // was: double lng
   optional string image_url = 20;
   repeated string images = 21;
   optional string video_url = 22;
@@ -32,21 +61,21 @@ message Property {
   optional int64 legal_fee = 24;
   optional int64 caution_fee = 25;
   optional int64 service_fee = 26;
-  optional string available_from = 27;
-  optional string available_to = 28;
+  google.type.Date available_from = 27;
+  google.type.Date available_to = 28;
   optional string tour_3d_url = 29;
   optional string floor_plan_url = 30;
   bool featured = 31;
   bool verified = 32;
-  string status = 33; // active | inactive | removed
+  PropertyStatus status = 33;
   google.protobuf.Timestamp created_at = 34;
-  optional User agent_profile = 35; // embedded on get/list, replaces the profiles join
+  User agent_profile = 35; // embedded on get/list, replaces the profiles join
   optional bool is_favorite = 36;
 }
 
 message PropertyInput {
   string title = 1;
-  string type = 2;
+  PropertyType type = 2;
   int64 price = 3;
   string price_label = 4;
   string description = 5;
@@ -59,35 +88,18 @@ message PropertyInput {
   repeated string amenities = 12;
   repeated string services = 13;
   repeated string house_rules = 14;
-  optional string capacity = 15;
-  double lat = 16;
-  double lng = 17;
+  CapacityRange capacity = 15;
+  google.type.LatLng coordinates = 16;
+  reserved 17; // was: double lng
   repeated string images = 18; // max 6; keys/URLs from UploadService.PresignUpload
   optional string video_url = 19;
   optional int64 agency_fee = 20;
   optional int64 legal_fee = 21;
   optional int64 caution_fee = 22;
   optional int64 service_fee = 23;
-  optional string available_from = 24;
-  optional string available_to = 25;
+  google.type.Date available_from = 24;
+  google.type.Date available_to = 25;
   optional string tour_3d_url = 26;
   optional string floor_plan_url = 27;
   optional bool featured = 28; // admin only; ignored otherwise
-}
-
-// property_units: name, capacity (default 2), active.
-message Unit {
-  string id = 1;
-  string property_id = 2;
-  string name = 3;
-  int32 capacity = 4;
-  bool active = 5;
-}
-
-// Availability calendar entry: pending + confirmed stays only, no personal data.
-message UnitBooking {
-  optional string unit_id = 1;
-  optional string check_in_date = 2;
-  optional string check_out_date = 3;
-  string status = 4;
 }

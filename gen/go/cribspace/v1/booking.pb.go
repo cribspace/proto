@@ -7,6 +7,7 @@
 package cribspacev1
 
 import (
+	_type "github.com/cribspace/proto/gen/go/google/type"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -22,6 +23,61 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type BookingStatus int32
+
+const (
+	BookingStatus_BOOKING_STATUS_UNSPECIFIED BookingStatus = 0
+	BookingStatus_BOOKING_STATUS_PENDING     BookingStatus = 1
+	BookingStatus_BOOKING_STATUS_CONFIRMED   BookingStatus = 2
+	BookingStatus_BOOKING_STATUS_CANCELLED   BookingStatus = 3
+	BookingStatus_BOOKING_STATUS_COMPLETED   BookingStatus = 4
+)
+
+// Enum value maps for BookingStatus.
+var (
+	BookingStatus_name = map[int32]string{
+		0: "BOOKING_STATUS_UNSPECIFIED",
+		1: "BOOKING_STATUS_PENDING",
+		2: "BOOKING_STATUS_CONFIRMED",
+		3: "BOOKING_STATUS_CANCELLED",
+		4: "BOOKING_STATUS_COMPLETED",
+	}
+	BookingStatus_value = map[string]int32{
+		"BOOKING_STATUS_UNSPECIFIED": 0,
+		"BOOKING_STATUS_PENDING":     1,
+		"BOOKING_STATUS_CONFIRMED":   2,
+		"BOOKING_STATUS_CANCELLED":   3,
+		"BOOKING_STATUS_COMPLETED":   4,
+	}
+)
+
+func (x BookingStatus) Enum() *BookingStatus {
+	p := new(BookingStatus)
+	*p = x
+	return p
+}
+
+func (x BookingStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BookingStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_booking_proto_enumTypes[0].Descriptor()
+}
+
+func (BookingStatus) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_booking_proto_enumTypes[0]
+}
+
+func (x BookingStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BookingStatus.Descriptor instead.
+func (BookingStatus) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_booking_proto_rawDescGZIP(), []int{0}
+}
+
 type Booking struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -29,15 +85,15 @@ type Booking struct {
 	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	AgentId       string                 `protobuf:"bytes,4,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
 	UnitId        *string                `protobuf:"bytes,5,opt,name=unit_id,json=unitId,proto3,oneof" json:"unit_id,omitempty"`
-	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"` // pending | confirmed | cancelled | completed
-	BookingDate   string                 `protobuf:"bytes,7,opt,name=booking_date,json=bookingDate,proto3" json:"booking_date,omitempty"`
-	BookingTime   string                 `protobuf:"bytes,8,opt,name=booking_time,json=bookingTime,proto3" json:"booking_time,omitempty"`
-	CheckInDate   *string                `protobuf:"bytes,9,opt,name=check_in_date,json=checkInDate,proto3,oneof" json:"check_in_date,omitempty"`
-	CheckOutDate  *string                `protobuf:"bytes,10,opt,name=check_out_date,json=checkOutDate,proto3,oneof" json:"check_out_date,omitempty"`
+	Status        BookingStatus          `protobuf:"varint,6,opt,name=status,proto3,enum=cribspace.v1.BookingStatus" json:"status,omitempty"`
+	BookingDate   *_type.Date            `protobuf:"bytes,7,opt,name=booking_date,json=bookingDate,proto3" json:"booking_date,omitempty"`
+	BookingTime   *_type.TimeOfDay       `protobuf:"bytes,8,opt,name=booking_time,json=bookingTime,proto3" json:"booking_time,omitempty"` // Africa/Lagos wall-clock time
+	CheckInDate   *_type.Date            `protobuf:"bytes,9,opt,name=check_in_date,json=checkInDate,proto3" json:"check_in_date,omitempty"`
+	CheckOutDate  *_type.Date            `protobuf:"bytes,10,opt,name=check_out_date,json=checkOutDate,proto3" json:"check_out_date,omitempty"`
 	Note          *string                `protobuf:"bytes,11,opt,name=note,proto3,oneof" json:"note,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	Property      *Property              `protobuf:"bytes,14,opt,name=property,proto3,oneof" json:"property,omitempty"` // the Bookings page reads title, image_url, location, city
+	Property      *Property              `protobuf:"bytes,14,opt,name=property,proto3" json:"property,omitempty"` // the Bookings page reads title, image_url, location, city
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -107,39 +163,39 @@ func (x *Booking) GetUnitId() string {
 	return ""
 }
 
-func (x *Booking) GetStatus() string {
+func (x *Booking) GetStatus() BookingStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return BookingStatus_BOOKING_STATUS_UNSPECIFIED
 }
 
-func (x *Booking) GetBookingDate() string {
+func (x *Booking) GetBookingDate() *_type.Date {
 	if x != nil {
 		return x.BookingDate
 	}
-	return ""
+	return nil
 }
 
-func (x *Booking) GetBookingTime() string {
+func (x *Booking) GetBookingTime() *_type.TimeOfDay {
 	if x != nil {
 		return x.BookingTime
 	}
-	return ""
+	return nil
 }
 
-func (x *Booking) GetCheckInDate() string {
-	if x != nil && x.CheckInDate != nil {
-		return *x.CheckInDate
+func (x *Booking) GetCheckInDate() *_type.Date {
+	if x != nil {
+		return x.CheckInDate
 	}
-	return ""
+	return nil
 }
 
-func (x *Booking) GetCheckOutDate() string {
-	if x != nil && x.CheckOutDate != nil {
-		return *x.CheckOutDate
+func (x *Booking) GetCheckOutDate() *_type.Date {
+	if x != nil {
+		return x.CheckOutDate
 	}
-	return ""
+	return nil
 }
 
 func (x *Booking) GetNote() string {
@@ -174,32 +230,35 @@ var File_cribspace_v1_booking_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_booking_proto_rawDesc = "" +
 	"\n" +
-	"\x1acribspace/v1/booking.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcd\x04\n" +
+	"\x1acribspace/v1/booking.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x16google/type/date.proto\x1a\x1bgoogle/type/timeofday.proto\"\xfa\x04\n" +
 	"\aBooking\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\vproperty_id\x18\x02 \x01(\tR\n" +
 	"propertyId\x12\x17\n" +
 	"\auser_id\x18\x03 \x01(\tR\x06userId\x12\x19\n" +
 	"\bagent_id\x18\x04 \x01(\tR\aagentId\x12\x1c\n" +
-	"\aunit_id\x18\x05 \x01(\tH\x00R\x06unitId\x88\x01\x01\x12\x16\n" +
-	"\x06status\x18\x06 \x01(\tR\x06status\x12!\n" +
-	"\fbooking_date\x18\a \x01(\tR\vbookingDate\x12!\n" +
-	"\fbooking_time\x18\b \x01(\tR\vbookingTime\x12'\n" +
-	"\rcheck_in_date\x18\t \x01(\tH\x01R\vcheckInDate\x88\x01\x01\x12)\n" +
+	"\aunit_id\x18\x05 \x01(\tH\x00R\x06unitId\x88\x01\x01\x123\n" +
+	"\x06status\x18\x06 \x01(\x0e2\x1b.cribspace.v1.BookingStatusR\x06status\x124\n" +
+	"\fbooking_date\x18\a \x01(\v2\x11.google.type.DateR\vbookingDate\x129\n" +
+	"\fbooking_time\x18\b \x01(\v2\x16.google.type.TimeOfDayR\vbookingTime\x125\n" +
+	"\rcheck_in_date\x18\t \x01(\v2\x11.google.type.DateR\vcheckInDate\x127\n" +
 	"\x0echeck_out_date\x18\n" +
-	" \x01(\tH\x02R\fcheckOutDate\x88\x01\x01\x12\x17\n" +
-	"\x04note\x18\v \x01(\tH\x03R\x04note\x88\x01\x01\x129\n" +
+	" \x01(\v2\x11.google.type.DateR\fcheckOutDate\x12\x17\n" +
+	"\x04note\x18\v \x01(\tH\x01R\x04note\x88\x01\x01\x129\n" +
 	"\n" +
 	"created_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x127\n" +
-	"\bproperty\x18\x0e \x01(\v2\x16.cribspace.v1.PropertyH\x04R\bproperty\x88\x01\x01B\n" +
+	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x122\n" +
+	"\bproperty\x18\x0e \x01(\v2\x16.cribspace.v1.PropertyR\bpropertyB\n" +
 	"\n" +
-	"\b_unit_idB\x10\n" +
-	"\x0e_check_in_dateB\x11\n" +
-	"\x0f_check_out_dateB\a\n" +
-	"\x05_noteB\v\n" +
-	"\t_propertyB\xad\x01\n" +
+	"\b_unit_idB\a\n" +
+	"\x05_note*\xa5\x01\n" +
+	"\rBookingStatus\x12\x1e\n" +
+	"\x1aBOOKING_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16BOOKING_STATUS_PENDING\x10\x01\x12\x1c\n" +
+	"\x18BOOKING_STATUS_CONFIRMED\x10\x02\x12\x1c\n" +
+	"\x18BOOKING_STATUS_CANCELLED\x10\x03\x12\x1c\n" +
+	"\x18BOOKING_STATUS_COMPLETED\x10\x04B\xad\x01\n" +
 	"\x10com.cribspace.v1B\fBookingProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -214,21 +273,30 @@ func file_cribspace_v1_booking_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_booking_proto_rawDescData
 }
 
+var file_cribspace_v1_booking_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_cribspace_v1_booking_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_cribspace_v1_booking_proto_goTypes = []any{
-	(*Booking)(nil),               // 0: cribspace.v1.Booking
-	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
-	(*Property)(nil),              // 2: cribspace.v1.Property
+	(BookingStatus)(0),            // 0: cribspace.v1.BookingStatus
+	(*Booking)(nil),               // 1: cribspace.v1.Booking
+	(*_type.Date)(nil),            // 2: google.type.Date
+	(*_type.TimeOfDay)(nil),       // 3: google.type.TimeOfDay
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+	(*Property)(nil),              // 5: cribspace.v1.Property
 }
 var file_cribspace_v1_booking_proto_depIdxs = []int32{
-	1, // 0: cribspace.v1.Booking.created_at:type_name -> google.protobuf.Timestamp
-	1, // 1: cribspace.v1.Booking.updated_at:type_name -> google.protobuf.Timestamp
-	2, // 2: cribspace.v1.Booking.property:type_name -> cribspace.v1.Property
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0, // 0: cribspace.v1.Booking.status:type_name -> cribspace.v1.BookingStatus
+	2, // 1: cribspace.v1.Booking.booking_date:type_name -> google.type.Date
+	3, // 2: cribspace.v1.Booking.booking_time:type_name -> google.type.TimeOfDay
+	2, // 3: cribspace.v1.Booking.check_in_date:type_name -> google.type.Date
+	2, // 4: cribspace.v1.Booking.check_out_date:type_name -> google.type.Date
+	4, // 5: cribspace.v1.Booking.created_at:type_name -> google.protobuf.Timestamp
+	4, // 6: cribspace.v1.Booking.updated_at:type_name -> google.protobuf.Timestamp
+	5, // 7: cribspace.v1.Booking.property:type_name -> cribspace.v1.Property
+	8, // [8:8] is the sub-list for method output_type
+	8, // [8:8] is the sub-list for method input_type
+	8, // [8:8] is the sub-list for extension type_name
+	8, // [8:8] is the sub-list for extension extendee
+	0, // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_booking_proto_init() }
@@ -243,13 +311,14 @@ func file_cribspace_v1_booking_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_booking_proto_rawDesc), len(file_cribspace_v1_booking_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cribspace_v1_booking_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_booking_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_booking_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_booking_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_booking_proto = out.File

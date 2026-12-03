@@ -7,6 +7,7 @@
 package cribspacev1
 
 import (
+	_type "github.com/cribspace/proto/gen/go/google/type"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -20,6 +21,67 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type RoomStyle int32
+
+const (
+	RoomStyle_ROOM_STYLE_UNSPECIFIED  RoomStyle = 0
+	RoomStyle_ROOM_STYLE_MODERN       RoomStyle = 1
+	RoomStyle_ROOM_STYLE_SCANDINAVIAN RoomStyle = 2
+	RoomStyle_ROOM_STYLE_INDUSTRIAL   RoomStyle = 3
+	RoomStyle_ROOM_STYLE_BOHEMIAN     RoomStyle = 4
+	RoomStyle_ROOM_STYLE_LUXURY       RoomStyle = 5
+	RoomStyle_ROOM_STYLE_TRADITIONAL  RoomStyle = 6
+)
+
+// Enum value maps for RoomStyle.
+var (
+	RoomStyle_name = map[int32]string{
+		0: "ROOM_STYLE_UNSPECIFIED",
+		1: "ROOM_STYLE_MODERN",
+		2: "ROOM_STYLE_SCANDINAVIAN",
+		3: "ROOM_STYLE_INDUSTRIAL",
+		4: "ROOM_STYLE_BOHEMIAN",
+		5: "ROOM_STYLE_LUXURY",
+		6: "ROOM_STYLE_TRADITIONAL",
+	}
+	RoomStyle_value = map[string]int32{
+		"ROOM_STYLE_UNSPECIFIED":  0,
+		"ROOM_STYLE_MODERN":       1,
+		"ROOM_STYLE_SCANDINAVIAN": 2,
+		"ROOM_STYLE_INDUSTRIAL":   3,
+		"ROOM_STYLE_BOHEMIAN":     4,
+		"ROOM_STYLE_LUXURY":       5,
+		"ROOM_STYLE_TRADITIONAL":  6,
+	}
+)
+
+func (x RoomStyle) Enum() *RoomStyle {
+	p := new(RoomStyle)
+	*p = x
+	return p
+}
+
+func (x RoomStyle) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RoomStyle) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_geo_service_proto_enumTypes[0].Descriptor()
+}
+
+func (RoomStyle) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_geo_service_proto_enumTypes[0]
+}
+
+func (x RoomStyle) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RoomStyle.Descriptor instead.
+func (RoomStyle) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_geo_service_proto_rawDescGZIP(), []int{0}
+}
 
 type GeocodeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -67,8 +129,7 @@ func (x *GeocodeRequest) GetAddress() string {
 
 type GeocodeResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
-	Lat              *float64               `protobuf:"fixed64,1,opt,name=lat,proto3,oneof" json:"lat,omitempty"`
-	Lng              *float64               `protobuf:"fixed64,2,opt,name=lng,proto3,oneof" json:"lng,omitempty"`
+	Coordinates      *_type.LatLng          `protobuf:"bytes,1,opt,name=coordinates,proto3" json:"coordinates,omitempty"` // unset when the address could not be resolved
 	FormattedAddress *string                `protobuf:"bytes,3,opt,name=formatted_address,json=formattedAddress,proto3,oneof" json:"formatted_address,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
@@ -104,18 +165,11 @@ func (*GeocodeResponse) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_geo_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GeocodeResponse) GetLat() float64 {
-	if x != nil && x.Lat != nil {
-		return *x.Lat
+func (x *GeocodeResponse) GetCoordinates() *_type.LatLng {
+	if x != nil {
+		return x.Coordinates
 	}
-	return 0
-}
-
-func (x *GeocodeResponse) GetLng() float64 {
-	if x != nil && x.Lng != nil {
-		return *x.Lng
-	}
-	return 0
+	return nil
 }
 
 func (x *GeocodeResponse) GetFormattedAddress() string {
@@ -128,7 +182,7 @@ func (x *GeocodeResponse) GetFormattedAddress() string {
 type RedesignRoomRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ImageUrl      string                 `protobuf:"bytes,1,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
-	Style         string                 `protobuf:"bytes,2,opt,name=style,proto3" json:"style,omitempty"` // Modern | Scandinavian | Industrial | Bohemian | Luxury | Traditional
+	Style         RoomStyle              `protobuf:"varint,2,opt,name=style,proto3,enum=cribspace.v1.RoomStyle" json:"style,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -170,11 +224,11 @@ func (x *RedesignRoomRequest) GetImageUrl() string {
 	return ""
 }
 
-func (x *RedesignRoomRequest) GetStyle() string {
+func (x *RedesignRoomRequest) GetStyle() RoomStyle {
 	if x != nil {
 		return x.Style
 	}
-	return ""
+	return RoomStyle_ROOM_STYLE_UNSPECIFIED
 }
 
 type RedesignRoomResponse struct {
@@ -225,21 +279,26 @@ var File_cribspace_v1_geo_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_geo_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1ecribspace/v1/geo_service.proto\x12\fcribspace.v1\"*\n" +
+	"\x1ecribspace/v1/geo_service.proto\x12\fcribspace.v1\x1a\x18google/type/latlng.proto\"*\n" +
 	"\x0eGeocodeRequest\x12\x18\n" +
-	"\aaddress\x18\x01 \x01(\tR\aaddress\"\x97\x01\n" +
-	"\x0fGeocodeResponse\x12\x15\n" +
-	"\x03lat\x18\x01 \x01(\x01H\x00R\x03lat\x88\x01\x01\x12\x15\n" +
-	"\x03lng\x18\x02 \x01(\x01H\x01R\x03lng\x88\x01\x01\x120\n" +
-	"\x11formatted_address\x18\x03 \x01(\tH\x02R\x10formattedAddress\x88\x01\x01B\x06\n" +
-	"\x04_latB\x06\n" +
-	"\x04_lngB\x14\n" +
-	"\x12_formatted_address\"H\n" +
+	"\aaddress\x18\x01 \x01(\tR\aaddress\"\x96\x01\n" +
+	"\x0fGeocodeResponse\x125\n" +
+	"\vcoordinates\x18\x01 \x01(\v2\x13.google.type.LatLngR\vcoordinates\x120\n" +
+	"\x11formatted_address\x18\x03 \x01(\tH\x00R\x10formattedAddress\x88\x01\x01B\x14\n" +
+	"\x12_formatted_addressJ\x04\b\x02\x10\x03\"a\n" +
 	"\x13RedesignRoomRequest\x12\x1b\n" +
-	"\timage_url\x18\x01 \x01(\tR\bimageUrl\x12\x14\n" +
-	"\x05style\x18\x02 \x01(\tR\x05style\"3\n" +
+	"\timage_url\x18\x01 \x01(\tR\bimageUrl\x12-\n" +
+	"\x05style\x18\x02 \x01(\x0e2\x17.cribspace.v1.RoomStyleR\x05style\"3\n" +
 	"\x14RedesignRoomResponse\x12\x1b\n" +
-	"\timage_url\x18\x01 \x01(\tR\bimageUrl2\xab\x01\n" +
+	"\timage_url\x18\x01 \x01(\tR\bimageUrl*\xc2\x01\n" +
+	"\tRoomStyle\x12\x1a\n" +
+	"\x16ROOM_STYLE_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11ROOM_STYLE_MODERN\x10\x01\x12\x1b\n" +
+	"\x17ROOM_STYLE_SCANDINAVIAN\x10\x02\x12\x19\n" +
+	"\x15ROOM_STYLE_INDUSTRIAL\x10\x03\x12\x17\n" +
+	"\x13ROOM_STYLE_BOHEMIAN\x10\x04\x12\x15\n" +
+	"\x11ROOM_STYLE_LUXURY\x10\x05\x12\x1a\n" +
+	"\x16ROOM_STYLE_TRADITIONAL\x10\x062\xab\x01\n" +
 	"\n" +
 	"GeoService\x12F\n" +
 	"\aGeocode\x12\x1c.cribspace.v1.GeocodeRequest\x1a\x1d.cribspace.v1.GeocodeResponse\x12U\n" +
@@ -258,23 +317,28 @@ func file_cribspace_v1_geo_service_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_geo_service_proto_rawDescData
 }
 
+var file_cribspace_v1_geo_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_cribspace_v1_geo_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_cribspace_v1_geo_service_proto_goTypes = []any{
-	(*GeocodeRequest)(nil),       // 0: cribspace.v1.GeocodeRequest
-	(*GeocodeResponse)(nil),      // 1: cribspace.v1.GeocodeResponse
-	(*RedesignRoomRequest)(nil),  // 2: cribspace.v1.RedesignRoomRequest
-	(*RedesignRoomResponse)(nil), // 3: cribspace.v1.RedesignRoomResponse
+	(RoomStyle)(0),               // 0: cribspace.v1.RoomStyle
+	(*GeocodeRequest)(nil),       // 1: cribspace.v1.GeocodeRequest
+	(*GeocodeResponse)(nil),      // 2: cribspace.v1.GeocodeResponse
+	(*RedesignRoomRequest)(nil),  // 3: cribspace.v1.RedesignRoomRequest
+	(*RedesignRoomResponse)(nil), // 4: cribspace.v1.RedesignRoomResponse
+	(*_type.LatLng)(nil),         // 5: google.type.LatLng
 }
 var file_cribspace_v1_geo_service_proto_depIdxs = []int32{
-	0, // 0: cribspace.v1.GeoService.Geocode:input_type -> cribspace.v1.GeocodeRequest
-	2, // 1: cribspace.v1.GeoService.RedesignRoom:input_type -> cribspace.v1.RedesignRoomRequest
-	1, // 2: cribspace.v1.GeoService.Geocode:output_type -> cribspace.v1.GeocodeResponse
-	3, // 3: cribspace.v1.GeoService.RedesignRoom:output_type -> cribspace.v1.RedesignRoomResponse
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: cribspace.v1.GeocodeResponse.coordinates:type_name -> google.type.LatLng
+	0, // 1: cribspace.v1.RedesignRoomRequest.style:type_name -> cribspace.v1.RoomStyle
+	1, // 2: cribspace.v1.GeoService.Geocode:input_type -> cribspace.v1.GeocodeRequest
+	3, // 3: cribspace.v1.GeoService.RedesignRoom:input_type -> cribspace.v1.RedesignRoomRequest
+	2, // 4: cribspace.v1.GeoService.Geocode:output_type -> cribspace.v1.GeocodeResponse
+	4, // 5: cribspace.v1.GeoService.RedesignRoom:output_type -> cribspace.v1.RedesignRoomResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_geo_service_proto_init() }
@@ -288,13 +352,14 @@ func file_cribspace_v1_geo_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_geo_service_proto_rawDesc), len(file_cribspace_v1_geo_service_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_cribspace_v1_geo_service_proto_goTypes,
 		DependencyIndexes: file_cribspace_v1_geo_service_proto_depIdxs,
+		EnumInfos:         file_cribspace_v1_geo_service_proto_enumTypes,
 		MessageInfos:      file_cribspace_v1_geo_service_proto_msgTypes,
 	}.Build()
 	File_cribspace_v1_geo_service_proto = out.File

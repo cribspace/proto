@@ -201,7 +201,7 @@ type CreateUnitRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PropertyId    string                 `protobuf:"bytes,1,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Capacity      *int32                 `protobuf:"varint,3,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"`
+	Capacity      *int32                 `protobuf:"varint,3,opt,name=capacity,proto3,oneof" json:"capacity,omitempty"` // default 2
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -385,7 +385,7 @@ var File_cribspace_v1_unit_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_unit_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fcribspace/v1/unit_service.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/property.proto\"3\n" +
+	"\x1fcribspace/v1/unit_service.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/unit.proto\"3\n" +
 	"\x10ListUnitsRequest\x12\x1f\n" +
 	"\vproperty_id\x18\x01 \x01(\tR\n" +
 	"propertyId\"=\n" +
@@ -465,7 +465,7 @@ func file_cribspace_v1_unit_service_proto_init() {
 	if File_cribspace_v1_unit_service_proto != nil {
 		return
 	}
-	file_cribspace_v1_property_proto_init()
+	file_cribspace_v1_unit_proto_init()
 	file_cribspace_v1_unit_service_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

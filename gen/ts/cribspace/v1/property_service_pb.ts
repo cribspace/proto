@@ -2,17 +2,19 @@
 // @generated from file cribspace/v1/property_service.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Property, PropertyInput } from "./property_pb";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { CapacityRange, Property, PropertyInput, PropertyType } from "./property_pb";
 import { file_cribspace_v1_property } from "./property_pb";
+import type { LatLng } from "../../google/type/latlng_pb";
+import { file_google_type_latlng } from "../../google/type/latlng_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/property_service.proto.
  */
 export const file_cribspace_v1_property_service: GenFile = /*@__PURE__*/
-  fileDesc("CiNjcmlic3BhY2UvdjEvcHJvcGVydHlfc2VydmljZS5wcm90bxIMY3JpYnNwYWNlLnYxIqoCChVMaXN0UHJvcGVydGllc1JlcXVlc3QSCQoBcRgBIAEoCRIMCgR0eXBlGAIgASgJEg0KBXN0YXRlGAMgASgJEgwKBGNpdHkYBCABKAkSEAoIY2FwYWNpdHkYBSABKAkSFgoJbWluX3ByaWNlGAYgASgDSACIAQESFgoJbWF4X3ByaWNlGAcgASgDSAGIAQESEQoEYmVkcxgIIAEoBUgCiAEBEhAKCGFnZW50X2lkGAkgASgJEhUKCGZlYXR1cmVkGAogASgISAOIAQESDAoEc29ydBgLIAEoCRIOCgZjdXJzb3IYDCABKAkSDQoFbGltaXQYDSABKAVCDAoKX21pbl9wcmljZUIMCgpfbWF4X3ByaWNlQgcKBV9iZWRzQgsKCV9mZWF0dXJlZCJUChZMaXN0UHJvcGVydGllc1Jlc3BvbnNlEiUKBWl0ZW1zGAEgAygLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5EhMKC25leHRfY3Vyc29yGAIgASgJIk4KEUxpc3ROZWFyYnlSZXF1ZXN0EgsKA2xhdBgBIAEoARILCgNsbmcYAiABKAESEQoJcmFkaXVzX2ttGAMgASgBEgwKBHR5cGUYBCABKAkiOwoSTGlzdE5lYXJieVJlc3BvbnNlEiUKBWl0ZW1zGAEgAygLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5IiAKEkdldFByb3BlcnR5UmVxdWVzdBIKCgJpZBgBIAEoCSI/ChNHZXRQcm9wZXJ0eVJlc3BvbnNlEigKCHByb3BlcnR5GAEgASgLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5IicKGENvbXBhcmVQcm9wZXJ0aWVzUmVxdWVzdBILCgNpZHMYASADKAkiQgoZQ29tcGFyZVByb3BlcnRpZXNSZXNwb25zZRIlCgVpdGVtcxgBIAMoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eSJDChVDcmVhdGVQcm9wZXJ0eVJlcXVlc3QSKgoFaW5wdXQYASABKAsyGy5jcmlic3BhY2UudjEuUHJvcGVydHlJbnB1dCJCChZDcmVhdGVQcm9wZXJ0eVJlc3BvbnNlEigKCHByb3BlcnR5GAEgASgLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5Ik8KFVVwZGF0ZVByb3BlcnR5UmVxdWVzdBIKCgJpZBgBIAEoCRIqCgVpbnB1dBgCIAEoCzIbLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eUlucHV0IkIKFlVwZGF0ZVByb3BlcnR5UmVzcG9uc2USKAoIcHJvcGVydHkYASABKAsyFi5jcmlic3BhY2UudjEuUHJvcGVydHkiIwoVRGVsZXRlUHJvcGVydHlSZXF1ZXN0EgoKAmlkGAEgASgJIhgKFkRlbGV0ZVByb3BlcnR5UmVzcG9uc2UiGQoXTGlzdE15UHJvcGVydGllc1JlcXVlc3QiQQoYTGlzdE15UHJvcGVydGllc1Jlc3BvbnNlEiUKBWl0ZW1zGAEgAygLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5Ik0KFVJlcG9ydFByb3BlcnR5UmVxdWVzdBITCgtwcm9wZXJ0eV9pZBgBIAEoCRIOCgZyZWFzb24YAiABKAkSDwoHZGV0YWlscxgDIAEoCSIYChZSZXBvcnRQcm9wZXJ0eVJlc3BvbnNlMtAGCg9Qcm9wZXJ0eVNlcnZpY2USWwoOTGlzdFByb3BlcnRpZXMSIy5jcmlic3BhY2UudjEuTGlzdFByb3BlcnRpZXNSZXF1ZXN0GiQuY3JpYnNwYWNlLnYxLkxpc3RQcm9wZXJ0aWVzUmVzcG9uc2USTwoKTGlzdE5lYXJieRIfLmNyaWJzcGFjZS52MS5MaXN0TmVhcmJ5UmVxdWVzdBogLmNyaWJzcGFjZS52MS5MaXN0TmVhcmJ5UmVzcG9uc2USUgoLR2V0UHJvcGVydHkSIC5jcmlic3BhY2UudjEuR2V0UHJvcGVydHlSZXF1ZXN0GiEuY3JpYnNwYWNlLnYxLkdldFByb3BlcnR5UmVzcG9uc2USZAoRQ29tcGFyZVByb3BlcnRpZXMSJi5jcmlic3BhY2UudjEuQ29tcGFyZVByb3BlcnRpZXNSZXF1ZXN0GicuY3JpYnNwYWNlLnYxLkNvbXBhcmVQcm9wZXJ0aWVzUmVzcG9uc2USWwoOQ3JlYXRlUHJvcGVydHkSIy5jcmlic3BhY2UudjEuQ3JlYXRlUHJvcGVydHlSZXF1ZXN0GiQuY3JpYnNwYWNlLnYxLkNyZWF0ZVByb3BlcnR5UmVzcG9uc2USWwoOVXBkYXRlUHJvcGVydHkSIy5jcmlic3BhY2UudjEuVXBkYXRlUHJvcGVydHlSZXF1ZXN0GiQuY3JpYnNwYWNlLnYxLlVwZGF0ZVByb3BlcnR5UmVzcG9uc2USWwoORGVsZXRlUHJvcGVydHkSIy5jcmlic3BhY2UudjEuRGVsZXRlUHJvcGVydHlSZXF1ZXN0GiQuY3JpYnNwYWNlLnYxLkRlbGV0ZVByb3BlcnR5UmVzcG9uc2USYQoQTGlzdE15UHJvcGVydGllcxIlLmNyaWJzcGFjZS52MS5MaXN0TXlQcm9wZXJ0aWVzUmVxdWVzdBomLmNyaWJzcGFjZS52MS5MaXN0TXlQcm9wZXJ0aWVzUmVzcG9uc2USWwoOUmVwb3J0UHJvcGVydHkSIy5jcmlic3BhY2UudjEuUmVwb3J0UHJvcGVydHlSZXF1ZXN0GiQuY3JpYnNwYWNlLnYxLlJlcG9ydFByb3BlcnR5UmVzcG9uc2VCtQEKEGNvbS5jcmlic3BhY2UudjFCFFByb3BlcnR5U2VydmljZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_cribspace_v1_property]);
+  fileDesc("CiNjcmlic3BhY2UvdjEvcHJvcGVydHlfc2VydmljZS5wcm90bxIMY3JpYnNwYWNlLnYxIv8CChVMaXN0UHJvcGVydGllc1JlcXVlc3QSCQoBcRgBIAEoCRIoCgR0eXBlGAIgASgOMhouY3JpYnNwYWNlLnYxLlByb3BlcnR5VHlwZRINCgVzdGF0ZRgDIAEoCRIMCgRjaXR5GAQgASgJEi0KCGNhcGFjaXR5GAUgASgOMhsuY3JpYnNwYWNlLnYxLkNhcGFjaXR5UmFuZ2USFgoJbWluX3ByaWNlGAYgASgDSACIAQESFgoJbWF4X3ByaWNlGAcgASgDSAGIAQESEQoEYmVkcxgIIAEoBUgCiAEBEhAKCGFnZW50X2lkGAkgASgJEhUKCGZlYXR1cmVkGAogASgISAOIAQESKAoEc29ydBgLIAEoDjIaLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eVNvcnQSDgoGY3Vyc29yGAwgASgJEg0KBWxpbWl0GA0gASgFQgwKCl9taW5fcHJpY2VCDAoKX21heF9wcmljZUIHCgVfYmVkc0ILCglfZmVhdHVyZWQiVAoWTGlzdFByb3BlcnRpZXNSZXNwb25zZRIlCgVpdGVtcxgBIAMoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eRITCgtuZXh0X2N1cnNvchgCIAEoCSJ7ChFMaXN0TmVhcmJ5UmVxdWVzdBIjCgZjZW50ZXIYASABKAsyEy5nb29nbGUudHlwZS5MYXRMbmcSEQoJcmFkaXVzX2ttGAMgASgBEigKBHR5cGUYBCABKA4yGi5jcmlic3BhY2UudjEuUHJvcGVydHlUeXBlSgQIAhADIjsKEkxpc3ROZWFyYnlSZXNwb25zZRIlCgVpdGVtcxgBIAMoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eSIgChJHZXRQcm9wZXJ0eVJlcXVlc3QSCgoCaWQYASABKAkiPwoTR2V0UHJvcGVydHlSZXNwb25zZRIoCghwcm9wZXJ0eRgBIAEoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eSInChhDb21wYXJlUHJvcGVydGllc1JlcXVlc3QSCwoDaWRzGAEgAygJIkIKGUNvbXBhcmVQcm9wZXJ0aWVzUmVzcG9uc2USJQoFaXRlbXMYASADKAsyFi5jcmlic3BhY2UudjEuUHJvcGVydHkiQwoVQ3JlYXRlUHJvcGVydHlSZXF1ZXN0EioKBWlucHV0GAEgASgLMhsuY3JpYnNwYWNlLnYxLlByb3BlcnR5SW5wdXQiQgoWQ3JlYXRlUHJvcGVydHlSZXNwb25zZRIoCghwcm9wZXJ0eRgBIAEoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eSJPChVVcGRhdGVQcm9wZXJ0eVJlcXVlc3QSCgoCaWQYASABKAkSKgoFaW5wdXQYAiABKAsyGy5jcmlic3BhY2UudjEuUHJvcGVydHlJbnB1dCJCChZVcGRhdGVQcm9wZXJ0eVJlc3BvbnNlEigKCHByb3BlcnR5GAEgASgLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5IiMKFURlbGV0ZVByb3BlcnR5UmVxdWVzdBIKCgJpZBgBIAEoCSIYChZEZWxldGVQcm9wZXJ0eVJlc3BvbnNlIhkKF0xpc3RNeVByb3BlcnRpZXNSZXF1ZXN0IkEKGExpc3RNeVByb3BlcnRpZXNSZXNwb25zZRIlCgVpdGVtcxgBIAMoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eSJeChVSZXBvcnRQcm9wZXJ0eVJlcXVlc3QSEwoLcHJvcGVydHlfaWQYASABKAkSDgoGcmVhc29uGAIgASgJEhQKB2RldGFpbHMYAyABKAlIAIgBAUIKCghfZGV0YWlscyIYChZSZXBvcnRQcm9wZXJ0eVJlc3BvbnNlKr4BCgxQcm9wZXJ0eVNvcnQSHQoZUFJPUEVSVFlfU09SVF9VTlNQRUNJRklFRBAAEhgKFFBST1BFUlRZX1NPUlRfTkVXRVNUEAESGwoXUFJPUEVSVFlfU09SVF9QUklDRV9MT1cQAhIcChhQUk9QRVJUWV9TT1JUX1BSSUNFX0hJR0gQAxIcChhQUk9QRVJUWV9TT1JUX1NJWkVfTEFSR0UQBBIcChhQUk9QRVJUWV9TT1JUX1NJWkVfU01BTEwQBTLQBgoPUHJvcGVydHlTZXJ2aWNlElsKDkxpc3RQcm9wZXJ0aWVzEiMuY3JpYnNwYWNlLnYxLkxpc3RQcm9wZXJ0aWVzUmVxdWVzdBokLmNyaWJzcGFjZS52MS5MaXN0UHJvcGVydGllc1Jlc3BvbnNlEk8KCkxpc3ROZWFyYnkSHy5jcmlic3BhY2UudjEuTGlzdE5lYXJieVJlcXVlc3QaIC5jcmlic3BhY2UudjEuTGlzdE5lYXJieVJlc3BvbnNlElIKC0dldFByb3BlcnR5EiAuY3JpYnNwYWNlLnYxLkdldFByb3BlcnR5UmVxdWVzdBohLmNyaWJzcGFjZS52MS5HZXRQcm9wZXJ0eVJlc3BvbnNlEmQKEUNvbXBhcmVQcm9wZXJ0aWVzEiYuY3JpYnNwYWNlLnYxLkNvbXBhcmVQcm9wZXJ0aWVzUmVxdWVzdBonLmNyaWJzcGFjZS52MS5Db21wYXJlUHJvcGVydGllc1Jlc3BvbnNlElsKDkNyZWF0ZVByb3BlcnR5EiMuY3JpYnNwYWNlLnYxLkNyZWF0ZVByb3BlcnR5UmVxdWVzdBokLmNyaWJzcGFjZS52MS5DcmVhdGVQcm9wZXJ0eVJlc3BvbnNlElsKDlVwZGF0ZVByb3BlcnR5EiMuY3JpYnNwYWNlLnYxLlVwZGF0ZVByb3BlcnR5UmVxdWVzdBokLmNyaWJzcGFjZS52MS5VcGRhdGVQcm9wZXJ0eVJlc3BvbnNlElsKDkRlbGV0ZVByb3BlcnR5EiMuY3JpYnNwYWNlLnYxLkRlbGV0ZVByb3BlcnR5UmVxdWVzdBokLmNyaWJzcGFjZS52MS5EZWxldGVQcm9wZXJ0eVJlc3BvbnNlEmEKEExpc3RNeVByb3BlcnRpZXMSJS5jcmlic3BhY2UudjEuTGlzdE15UHJvcGVydGllc1JlcXVlc3QaJi5jcmlic3BhY2UudjEuTGlzdE15UHJvcGVydGllc1Jlc3BvbnNlElsKDlJlcG9ydFByb3BlcnR5EiMuY3JpYnNwYWNlLnYxLlJlcG9ydFByb3BlcnR5UmVxdWVzdBokLmNyaWJzcGFjZS52MS5SZXBvcnRQcm9wZXJ0eVJlc3BvbnNlQrUBChBjb20uY3JpYnNwYWNlLnYxQhRQcm9wZXJ0eVNlcnZpY2VQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_cribspace_v1_property, file_google_type_latlng]);
 
 /**
  * @generated from message cribspace.v1.ListPropertiesRequest
@@ -24,9 +26,11 @@ export type ListPropertiesRequest = Message<"cribspace.v1.ListPropertiesRequest"
   q: string;
 
   /**
-   * @generated from field: string type = 2;
+   * UNSPECIFIED = any
+   *
+   * @generated from field: cribspace.v1.PropertyType type = 2;
    */
-  type: string;
+  type: PropertyType;
 
   /**
    * @generated from field: string state = 3;
@@ -39,9 +43,11 @@ export type ListPropertiesRequest = Message<"cribspace.v1.ListPropertiesRequest"
   city: string;
 
   /**
-   * @generated from field: string capacity = 5;
+   * UNSPECIFIED = any
+   *
+   * @generated from field: cribspace.v1.CapacityRange capacity = 5;
    */
-  capacity: string;
+  capacity: CapacityRange;
 
   /**
    * @generated from field: optional int64 min_price = 6;
@@ -69,11 +75,9 @@ export type ListPropertiesRequest = Message<"cribspace.v1.ListPropertiesRequest"
   featured?: boolean;
 
   /**
-   * newest | price_low | price_high | size_large | size_small
-   *
-   * @generated from field: string sort = 11;
+   * @generated from field: cribspace.v1.PropertySort sort = 11;
    */
-  sort: string;
+  sort: PropertySort;
 
   /**
    * @generated from field: string cursor = 12;
@@ -122,14 +126,9 @@ export const ListPropertiesResponseSchema: GenMessage<ListPropertiesResponse> = 
  */
 export type ListNearbyRequest = Message<"cribspace.v1.ListNearbyRequest"> & {
   /**
-   * @generated from field: double lat = 1;
+   * @generated from field: google.type.LatLng center = 1;
    */
-  lat: number;
-
-  /**
-   * @generated from field: double lng = 2;
-   */
-  lng: number;
+  center?: LatLng;
 
   /**
    * default 10
@@ -139,9 +138,11 @@ export type ListNearbyRequest = Message<"cribspace.v1.ListNearbyRequest"> & {
   radiusKm: number;
 
   /**
-   * @generated from field: string type = 4;
+   * UNSPECIFIED = any
+   *
+   * @generated from field: cribspace.v1.PropertyType type = 4;
    */
-  type: string;
+  type: PropertyType;
 };
 
 /**
@@ -384,9 +385,9 @@ export type ReportPropertyRequest = Message<"cribspace.v1.ReportPropertyRequest"
   reason: string;
 
   /**
-   * @generated from field: string details = 3;
+   * @generated from field: optional string details = 3;
    */
-  details: string;
+  details?: string;
 };
 
 /**
@@ -408,6 +409,49 @@ export type ReportPropertyResponse = Message<"cribspace.v1.ReportPropertyRespons
  */
 export const ReportPropertyResponseSchema: GenMessage<ReportPropertyResponse> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_property_service, 17);
+
+/**
+ * @generated from enum cribspace.v1.PropertySort
+ */
+export enum PropertySort {
+  /**
+   * same as NEWEST
+   *
+   * @generated from enum value: PROPERTY_SORT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PROPERTY_SORT_NEWEST = 1;
+   */
+  NEWEST = 1,
+
+  /**
+   * @generated from enum value: PROPERTY_SORT_PRICE_LOW = 2;
+   */
+  PRICE_LOW = 2,
+
+  /**
+   * @generated from enum value: PROPERTY_SORT_PRICE_HIGH = 3;
+   */
+  PRICE_HIGH = 3,
+
+  /**
+   * @generated from enum value: PROPERTY_SORT_SIZE_LARGE = 4;
+   */
+  SIZE_LARGE = 4,
+
+  /**
+   * @generated from enum value: PROPERTY_SORT_SIZE_SMALL = 5;
+   */
+  SIZE_SMALL = 5,
+}
+
+/**
+ * Describes the enum cribspace.v1.PropertySort.
+ */
+export const PropertySortSchema: GenEnum<PropertySort> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_property_service, 0);
 
 /**
  * @generated from service cribspace.v1.PropertyService

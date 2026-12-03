@@ -26,7 +26,7 @@ type SignUpRequest struct {
 	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
 	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"` // min 8
 	DisplayName   string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	Role          string                 `protobuf:"bytes,4,opt,name=role,proto3" json:"role,omitempty"` // "user" | "agent" only. "admin" is rejected (closes the old signup-as-admin hole).
+	Role          Role                   `protobuf:"varint,4,opt,name=role,proto3,enum=cribspace.v1.Role" json:"role,omitempty"` // USER or AGENT only. ADMIN and UNSPECIFIED are rejected.
 	Phone         *string                `protobuf:"bytes,5,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -83,11 +83,11 @@ func (x *SignUpRequest) GetDisplayName() string {
 	return ""
 }
 
-func (x *SignUpRequest) GetRole() string {
+func (x *SignUpRequest) GetRole() Role {
 	if x != nil {
 		return x.Role
 	}
-	return ""
+	return Role_ROLE_UNSPECIFIED
 }
 
 func (x *SignUpRequest) GetPhone() string {
@@ -497,12 +497,12 @@ var File_cribspace_v1_auth_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_auth_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fcribspace/v1/auth_service.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/user.proto\"\x9d\x01\n" +
+	"\x1fcribspace/v1/auth_service.proto\x12\fcribspace.v1\x1a\x17cribspace/v1/user.proto\"\xb1\x01\n" +
 	"\rSignUpRequest\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12!\n" +
-	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12\x12\n" +
-	"\x04role\x18\x04 \x01(\tR\x04role\x12\x19\n" +
+	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12&\n" +
+	"\x04role\x18\x04 \x01(\x0e2\x12.cribspace.v1.RoleR\x04role\x12\x19\n" +
 	"\x05phone\x18\x05 \x01(\tH\x00R\x05phone\x88\x01\x01B\b\n" +
 	"\x06_phone\"E\n" +
 	"\x0eSignUpResponse\x123\n" +
@@ -555,28 +555,30 @@ var file_cribspace_v1_auth_service_proto_goTypes = []any{
 	(*RefreshResponse)(nil),     // 7: cribspace.v1.RefreshResponse
 	(*LogoutRequest)(nil),       // 8: cribspace.v1.LogoutRequest
 	(*LogoutResponse)(nil),      // 9: cribspace.v1.LogoutResponse
-	(*AuthSession)(nil),         // 10: cribspace.v1.AuthSession
+	(Role)(0),                   // 10: cribspace.v1.Role
+	(*AuthSession)(nil),         // 11: cribspace.v1.AuthSession
 }
 var file_cribspace_v1_auth_service_proto_depIdxs = []int32{
-	10, // 0: cribspace.v1.SignUpResponse.session:type_name -> cribspace.v1.AuthSession
-	10, // 1: cribspace.v1.LoginResponse.session:type_name -> cribspace.v1.AuthSession
-	10, // 2: cribspace.v1.GoogleLoginResponse.session:type_name -> cribspace.v1.AuthSession
-	10, // 3: cribspace.v1.RefreshResponse.session:type_name -> cribspace.v1.AuthSession
-	0,  // 4: cribspace.v1.AuthService.SignUp:input_type -> cribspace.v1.SignUpRequest
-	2,  // 5: cribspace.v1.AuthService.Login:input_type -> cribspace.v1.LoginRequest
-	4,  // 6: cribspace.v1.AuthService.GoogleLogin:input_type -> cribspace.v1.GoogleLoginRequest
-	6,  // 7: cribspace.v1.AuthService.Refresh:input_type -> cribspace.v1.RefreshRequest
-	8,  // 8: cribspace.v1.AuthService.Logout:input_type -> cribspace.v1.LogoutRequest
-	1,  // 9: cribspace.v1.AuthService.SignUp:output_type -> cribspace.v1.SignUpResponse
-	3,  // 10: cribspace.v1.AuthService.Login:output_type -> cribspace.v1.LoginResponse
-	5,  // 11: cribspace.v1.AuthService.GoogleLogin:output_type -> cribspace.v1.GoogleLoginResponse
-	7,  // 12: cribspace.v1.AuthService.Refresh:output_type -> cribspace.v1.RefreshResponse
-	9,  // 13: cribspace.v1.AuthService.Logout:output_type -> cribspace.v1.LogoutResponse
-	9,  // [9:14] is the sub-list for method output_type
-	4,  // [4:9] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	10, // 0: cribspace.v1.SignUpRequest.role:type_name -> cribspace.v1.Role
+	11, // 1: cribspace.v1.SignUpResponse.session:type_name -> cribspace.v1.AuthSession
+	11, // 2: cribspace.v1.LoginResponse.session:type_name -> cribspace.v1.AuthSession
+	11, // 3: cribspace.v1.GoogleLoginResponse.session:type_name -> cribspace.v1.AuthSession
+	11, // 4: cribspace.v1.RefreshResponse.session:type_name -> cribspace.v1.AuthSession
+	0,  // 5: cribspace.v1.AuthService.SignUp:input_type -> cribspace.v1.SignUpRequest
+	2,  // 6: cribspace.v1.AuthService.Login:input_type -> cribspace.v1.LoginRequest
+	4,  // 7: cribspace.v1.AuthService.GoogleLogin:input_type -> cribspace.v1.GoogleLoginRequest
+	6,  // 8: cribspace.v1.AuthService.Refresh:input_type -> cribspace.v1.RefreshRequest
+	8,  // 9: cribspace.v1.AuthService.Logout:input_type -> cribspace.v1.LogoutRequest
+	1,  // 10: cribspace.v1.AuthService.SignUp:output_type -> cribspace.v1.SignUpResponse
+	3,  // 11: cribspace.v1.AuthService.Login:output_type -> cribspace.v1.LoginResponse
+	5,  // 12: cribspace.v1.AuthService.GoogleLogin:output_type -> cribspace.v1.GoogleLoginResponse
+	7,  // 13: cribspace.v1.AuthService.Refresh:output_type -> cribspace.v1.RefreshResponse
+	9,  // 14: cribspace.v1.AuthService.Logout:output_type -> cribspace.v1.LogoutResponse
+	10, // [10:15] is the sub-list for method output_type
+	5,  // [5:10] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_auth_service_proto_init() }

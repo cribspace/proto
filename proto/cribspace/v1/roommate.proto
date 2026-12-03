@@ -2,9 +2,59 @@ syntax = "proto3";
 
 package cribspace.v1;
 
+import "google/type/date.proto";
+
+enum RoommateGoal {
+  ROOMMATE_GOAL_UNSPECIFIED = 0;
+  ROOMMATE_GOAL_NEED_ROOM = 1;
+  ROOMMATE_GOAL_HAVE_ROOM = 2;
+}
+
+enum Smoking {
+  SMOKING_UNSPECIFIED = 0;
+  SMOKING_NO = 1;
+  SMOKING_OUTSIDE = 2;
+  SMOKING_YES = 3;
+}
+
+enum Pets {
+  PETS_UNSPECIFIED = 0;
+  PETS_NO = 1;
+  PETS_HAVE = 2;
+  PETS_OK = 3;
+}
+
+enum NoiseLevel {
+  NOISE_LEVEL_UNSPECIFIED = 0;
+  NOISE_LEVEL_QUIET = 1;
+  NOISE_LEVEL_MODERATE = 2;
+  NOISE_LEVEL_LOUD = 3;
+}
+
+enum SleepSchedule {
+  SLEEP_SCHEDULE_UNSPECIFIED = 0;
+  SLEEP_SCHEDULE_EARLY = 1;
+  SLEEP_SCHEDULE_NORMAL = 2;
+  SLEEP_SCHEDULE_LATE = 3;
+}
+
+enum Cleanliness {
+  CLEANLINESS_UNSPECIFIED = 0;
+  CLEANLINESS_VERY = 1;
+  CLEANLINESS_MODERATE = 2;
+  CLEANLINESS_RELAXED = 3;
+}
+
+enum Partying {
+  PARTYING_UNSPECIFIED = 0;
+  PARTYING_NO = 1;
+  PARTYING_SOMETIMES = 2;
+  PARTYING_YES = 3;
+}
+
 // Compatibility scoring stays client-side (computeCompatibility in useRoommates), so it is not modelled here.
 message RoommateInput {
-  string goal = 1; // need_room | have_room
+  RoommateGoal goal = 1;
   string title = 2;
   string bio = 3;
   string location = 4;
@@ -12,20 +62,20 @@ message RoommateInput {
   string state = 6;
   optional int64 budget_min = 7;
   optional int64 budget_max = 8;
-  optional string move_in_date = 9;
-  optional string gender = 10;
-  optional string gender_preference = 11;
-  string age_range = 12;
+  google.type.Date move_in_date = 9;
+  optional string gender = 10; // TODO: enum, values not specified
+  optional string gender_preference = 11; // TODO: enum, values not specified
+  string age_range = 12; // TODO: enum or min/max ints, values not specified
   string occupation = 13;
-  string smoking = 14; // no | outside | yes
-  string pets = 15; // no | have | ok
-  string noise_level = 16; // quiet | moderate | loud
-  string sleep_schedule = 17; // early | normal | late
-  string cleanliness = 18; // very | moderate | relaxed
-  optional string social_type = 19;
-  optional string visitors_policy = 20;
-  string partying = 21; // no | sometimes | yes
-  string diet = 22;
+  Smoking smoking = 14;
+  Pets pets = 15;
+  NoiseLevel noise_level = 16;
+  SleepSchedule sleep_schedule = 17;
+  Cleanliness cleanliness = 18;
+  optional string social_type = 19; // TODO: enum, values not specified
+  optional string visitors_policy = 20; // TODO: enum, values not specified
+  Partying partying = 21;
+  string diet = 22; // TODO: enum, values not specified
   string religion = 23;
   string whatsapp_number = 24;
   optional bool active = 25;
@@ -40,5 +90,5 @@ message RoommateProfile {
   string id = 1;
   string user_id = 2;
   RoommateInput input = 3;
-  optional Owner profile = 4;
+  Owner profile = 4;
 }

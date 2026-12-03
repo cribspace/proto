@@ -4,7 +4,11 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { AdminStats, Report, Verification } from "./verification_pb";
+import type { AdminStats } from "./admin_pb";
+import { file_cribspace_v1_admin } from "./admin_pb";
+import type { Report, ReportStatus } from "./report_pb";
+import { file_cribspace_v1_report } from "./report_pb";
+import type { Verification, VerificationStatus } from "./verification_pb";
 import { file_cribspace_v1_verification } from "./verification_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -12,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cribspace/v1/admin_service.proto.
  */
 export const file_cribspace_v1_admin_service: GenFile = /*@__PURE__*/
-  fileDesc("CiBjcmlic3BhY2UvdjEvYWRtaW5fc2VydmljZS5wcm90bxIMY3JpYnNwYWNlLnYxIhEKD0dldFN0YXRzUmVxdWVzdCI7ChBHZXRTdGF0c1Jlc3BvbnNlEicKBXN0YXRzGAEgASgLMhguY3JpYnNwYWNlLnYxLkFkbWluU3RhdHMiKgoYTGlzdFZlcmlmaWNhdGlvbnNSZXF1ZXN0Eg4KBnN0YXR1cxgBIAEoCSJGChlMaXN0VmVyaWZpY2F0aW9uc1Jlc3BvbnNlEikKBWl0ZW1zGAEgAygLMhouY3JpYnNwYWNlLnYxLlZlcmlmaWNhdGlvbiJGChlSZXZpZXdWZXJpZmljYXRpb25SZXF1ZXN0EgoKAmlkGAEgASgJEg4KBnN0YXR1cxgCIAEoCRINCgVub3RlcxgDIAEoCSJOChpSZXZpZXdWZXJpZmljYXRpb25SZXNwb25zZRIwCgx2ZXJpZmljYXRpb24YASABKAsyGi5jcmlic3BhY2UudjEuVmVyaWZpY2F0aW9uIiQKEkxpc3RSZXBvcnRzUmVxdWVzdBIOCgZzdGF0dXMYASABKAkiOgoTTGlzdFJlcG9ydHNSZXNwb25zZRIjCgVpdGVtcxgBIAMoCzIULmNyaWJzcGFjZS52MS5SZXBvcnQiMQoTVXBkYXRlUmVwb3J0UmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZzdGF0dXMYAiABKAkiFgoUVXBkYXRlUmVwb3J0UmVzcG9uc2Uy0wMKDEFkbWluU2VydmljZRJJCghHZXRTdGF0cxIdLmNyaWJzcGFjZS52MS5HZXRTdGF0c1JlcXVlc3QaHi5jcmlic3BhY2UudjEuR2V0U3RhdHNSZXNwb25zZRJkChFMaXN0VmVyaWZpY2F0aW9ucxImLmNyaWJzcGFjZS52MS5MaXN0VmVyaWZpY2F0aW9uc1JlcXVlc3QaJy5jcmlic3BhY2UudjEuTGlzdFZlcmlmaWNhdGlvbnNSZXNwb25zZRJnChJSZXZpZXdWZXJpZmljYXRpb24SJy5jcmlic3BhY2UudjEuUmV2aWV3VmVyaWZpY2F0aW9uUmVxdWVzdBooLmNyaWJzcGFjZS52MS5SZXZpZXdWZXJpZmljYXRpb25SZXNwb25zZRJSCgtMaXN0UmVwb3J0cxIgLmNyaWJzcGFjZS52MS5MaXN0UmVwb3J0c1JlcXVlc3QaIS5jcmlic3BhY2UudjEuTGlzdFJlcG9ydHNSZXNwb25zZRJVCgxVcGRhdGVSZXBvcnQSIS5jcmlic3BhY2UudjEuVXBkYXRlUmVwb3J0UmVxdWVzdBoiLmNyaWJzcGFjZS52MS5VcGRhdGVSZXBvcnRSZXNwb25zZUKyAQoQY29tLmNyaWJzcGFjZS52MUIRQWRtaW5TZXJ2aWNlUHJvdG9QAVo6Z2l0aHViLmNvbS9jcmlic3BhY2UvcHJvdG8vZ2VuL2dvL2NyaWJzcGFjZS92MTtjcmlic3BhY2V2MaICA0NYWKoCDENyaWJzcGFjZS5WMcoCDENyaWJzcGFjZVxWMeICGENyaWJzcGFjZVxWMVxHUEJNZXRhZGF0YeoCDUNyaWJzcGFjZTo6VjFiBnByb3RvMw", [file_cribspace_v1_verification]);
+  fileDesc("CiBjcmlic3BhY2UvdjEvYWRtaW5fc2VydmljZS5wcm90bxIMY3JpYnNwYWNlLnYxIhEKD0dldFN0YXRzUmVxdWVzdCI7ChBHZXRTdGF0c1Jlc3BvbnNlEicKBXN0YXRzGAEgASgLMhguY3JpYnNwYWNlLnYxLkFkbWluU3RhdHMiawoYTGlzdFZlcmlmaWNhdGlvbnNSZXF1ZXN0EjAKBnN0YXR1cxgBIAEoDjIgLmNyaWJzcGFjZS52MS5WZXJpZmljYXRpb25TdGF0dXMSDgoGY3Vyc29yGAIgASgJEg0KBWxpbWl0GAMgASgFIlsKGUxpc3RWZXJpZmljYXRpb25zUmVzcG9uc2USKQoFaXRlbXMYASADKAsyGi5jcmlic3BhY2UudjEuVmVyaWZpY2F0aW9uEhMKC25leHRfY3Vyc29yGAIgASgJIoMBChlSZXZpZXdWZXJpZmljYXRpb25SZXF1ZXN0EgoKAmlkGAEgASgJEjAKBnN0YXR1cxgCIAEoDjIgLmNyaWJzcGFjZS52MS5WZXJpZmljYXRpb25TdGF0dXMSGAoLYWRtaW5fbm90ZXMYAyABKAlIAIgBAUIOCgxfYWRtaW5fbm90ZXMiTgoaUmV2aWV3VmVyaWZpY2F0aW9uUmVzcG9uc2USMAoMdmVyaWZpY2F0aW9uGAEgASgLMhouY3JpYnNwYWNlLnYxLlZlcmlmaWNhdGlvbiJfChJMaXN0UmVwb3J0c1JlcXVlc3QSKgoGc3RhdHVzGAEgASgOMhouY3JpYnNwYWNlLnYxLlJlcG9ydFN0YXR1cxIOCgZjdXJzb3IYAiABKAkSDQoFbGltaXQYAyABKAUiTwoTTGlzdFJlcG9ydHNSZXNwb25zZRIjCgVpdGVtcxgBIAMoCzIULmNyaWJzcGFjZS52MS5SZXBvcnQSEwoLbmV4dF9jdXJzb3IYAiABKAkiTQoTVXBkYXRlUmVwb3J0UmVxdWVzdBIKCgJpZBgBIAEoCRIqCgZzdGF0dXMYAiABKA4yGi5jcmlic3BhY2UudjEuUmVwb3J0U3RhdHVzIjwKFFVwZGF0ZVJlcG9ydFJlc3BvbnNlEiQKBnJlcG9ydBgBIAEoCzIULmNyaWJzcGFjZS52MS5SZXBvcnQy0wMKDEFkbWluU2VydmljZRJJCghHZXRTdGF0cxIdLmNyaWJzcGFjZS52MS5HZXRTdGF0c1JlcXVlc3QaHi5jcmlic3BhY2UudjEuR2V0U3RhdHNSZXNwb25zZRJkChFMaXN0VmVyaWZpY2F0aW9ucxImLmNyaWJzcGFjZS52MS5MaXN0VmVyaWZpY2F0aW9uc1JlcXVlc3QaJy5jcmlic3BhY2UudjEuTGlzdFZlcmlmaWNhdGlvbnNSZXNwb25zZRJnChJSZXZpZXdWZXJpZmljYXRpb24SJy5jcmlic3BhY2UudjEuUmV2aWV3VmVyaWZpY2F0aW9uUmVxdWVzdBooLmNyaWJzcGFjZS52MS5SZXZpZXdWZXJpZmljYXRpb25SZXNwb25zZRJSCgtMaXN0UmVwb3J0cxIgLmNyaWJzcGFjZS52MS5MaXN0UmVwb3J0c1JlcXVlc3QaIS5jcmlic3BhY2UudjEuTGlzdFJlcG9ydHNSZXNwb25zZRJVCgxVcGRhdGVSZXBvcnQSIS5jcmlic3BhY2UudjEuVXBkYXRlUmVwb3J0UmVxdWVzdBoiLmNyaWJzcGFjZS52MS5VcGRhdGVSZXBvcnRSZXNwb25zZUKyAQoQY29tLmNyaWJzcGFjZS52MUIRQWRtaW5TZXJ2aWNlUHJvdG9QAVo6Z2l0aHViLmNvbS9jcmlic3BhY2UvcHJvdG8vZ2VuL2dvL2NyaWJzcGFjZS92MTtjcmlic3BhY2V2MaICA0NYWKoCDENyaWJzcGFjZS5WMcoCDENyaWJzcGFjZVxWMeICGENyaWJzcGFjZVxWMVxHUEJNZXRhZGF0YeoCDUNyaWJzcGFjZTo6VjFiBnByb3RvMw", [file_cribspace_v1_admin, file_cribspace_v1_report, file_cribspace_v1_verification]);
 
 /**
  * @generated from message cribspace.v1.GetStatsRequest
@@ -49,11 +53,21 @@ export const GetStatsResponseSchema: GenMessage<GetStatsResponse> = /*@__PURE__*
  */
 export type ListVerificationsRequest = Message<"cribspace.v1.ListVerificationsRequest"> & {
   /**
-   * empty = all
+   * UNSPECIFIED = all
    *
-   * @generated from field: string status = 1;
+   * @generated from field: cribspace.v1.VerificationStatus status = 1;
    */
-  status: string;
+  status: VerificationStatus;
+
+  /**
+   * @generated from field: string cursor = 2;
+   */
+  cursor: string;
+
+  /**
+   * @generated from field: int32 limit = 3;
+   */
+  limit: number;
 };
 
 /**
@@ -71,6 +85,11 @@ export type ListVerificationsResponse = Message<"cribspace.v1.ListVerificationsR
    * @generated from field: repeated cribspace.v1.Verification items = 1;
    */
   items: Verification[];
+
+  /**
+   * @generated from field: string next_cursor = 2;
+   */
+  nextCursor: string;
 };
 
 /**
@@ -90,18 +109,18 @@ export type ReviewVerificationRequest = Message<"cribspace.v1.ReviewVerification
   id: string;
 
   /**
-   * approved | rejected
+   * APPROVED or REJECTED only
    *
-   * @generated from field: string status = 2;
+   * @generated from field: cribspace.v1.VerificationStatus status = 2;
    */
-  status: string;
+  status: VerificationStatus;
 
   /**
-   * required when rejected
+   * required when REJECTED
    *
-   * @generated from field: string notes = 3;
+   * @generated from field: optional string admin_notes = 3;
    */
-  notes: string;
+  adminNotes?: string;
 };
 
 /**
@@ -133,11 +152,21 @@ export const ReviewVerificationResponseSchema: GenMessage<ReviewVerificationResp
  */
 export type ListReportsRequest = Message<"cribspace.v1.ListReportsRequest"> & {
   /**
-   * empty = all
+   * UNSPECIFIED = all
    *
-   * @generated from field: string status = 1;
+   * @generated from field: cribspace.v1.ReportStatus status = 1;
    */
-  status: string;
+  status: ReportStatus;
+
+  /**
+   * @generated from field: string cursor = 2;
+   */
+  cursor: string;
+
+  /**
+   * @generated from field: int32 limit = 3;
+   */
+  limit: number;
 };
 
 /**
@@ -155,6 +184,11 @@ export type ListReportsResponse = Message<"cribspace.v1.ListReportsResponse"> & 
    * @generated from field: repeated cribspace.v1.Report items = 1;
    */
   items: Report[];
+
+  /**
+   * @generated from field: string next_cursor = 2;
+   */
+  nextCursor: string;
 };
 
 /**
@@ -174,11 +208,11 @@ export type UpdateReportRequest = Message<"cribspace.v1.UpdateReportRequest"> & 
   id: string;
 
   /**
-   * resolved | dismissed
+   * RESOLVED or DISMISSED only
    *
-   * @generated from field: string status = 2;
+   * @generated from field: cribspace.v1.ReportStatus status = 2;
    */
-  status: string;
+  status: ReportStatus;
 };
 
 /**
@@ -192,6 +226,10 @@ export const UpdateReportRequestSchema: GenMessage<UpdateReportRequest> = /*@__P
  * @generated from message cribspace.v1.UpdateReportResponse
  */
 export type UpdateReportResponse = Message<"cribspace.v1.UpdateReportResponse"> & {
+  /**
+   * @generated from field: cribspace.v1.Report report = 1;
+   */
+  report?: Report;
 };
 
 /**

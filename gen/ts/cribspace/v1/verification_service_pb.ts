@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Verification } from "./verification_pb";
+import type { IdDocumentType, Verification } from "./verification_pb";
 import { file_cribspace_v1_verification } from "./verification_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -12,21 +12,19 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cribspace/v1/verification_service.proto.
  */
 export const file_cribspace_v1_verification_service: GenFile = /*@__PURE__*/
-  fileDesc("Cidjcmlic3BhY2UvdjEvdmVyaWZpY2F0aW9uX3NlcnZpY2UucHJvdG8SDGNyaWJzcGFjZS52MSJCChlTdWJtaXRWZXJpZmljYXRpb25SZXF1ZXN0Eg8KB2lkX3R5cGUYASABKAkSFAoMZG9jdW1lbnRfa2V5GAIgASgJIk4KGlN1Ym1pdFZlcmlmaWNhdGlvblJlc3BvbnNlEjAKDHZlcmlmaWNhdGlvbhgBIAEoCzIaLmNyaWJzcGFjZS52MS5WZXJpZmljYXRpb24iGgoYR2V0TXlWZXJpZmljYXRpb25SZXF1ZXN0Ik0KGUdldE15VmVyaWZpY2F0aW9uUmVzcG9uc2USMAoMdmVyaWZpY2F0aW9uGAEgASgLMhouY3JpYnNwYWNlLnYxLlZlcmlmaWNhdGlvbjLkAQoTVmVyaWZpY2F0aW9uU2VydmljZRJnChJTdWJtaXRWZXJpZmljYXRpb24SJy5jcmlic3BhY2UudjEuU3VibWl0VmVyaWZpY2F0aW9uUmVxdWVzdBooLmNyaWJzcGFjZS52MS5TdWJtaXRWZXJpZmljYXRpb25SZXNwb25zZRJkChFHZXRNeVZlcmlmaWNhdGlvbhImLmNyaWJzcGFjZS52MS5HZXRNeVZlcmlmaWNhdGlvblJlcXVlc3QaJy5jcmlic3BhY2UudjEuR2V0TXlWZXJpZmljYXRpb25SZXNwb25zZUK5AQoQY29tLmNyaWJzcGFjZS52MUIYVmVyaWZpY2F0aW9uU2VydmljZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_cribspace_v1_verification]);
+  fileDesc("Cidjcmlic3BhY2UvdjEvdmVyaWZpY2F0aW9uX3NlcnZpY2UucHJvdG8SDGNyaWJzcGFjZS52MSJgChlTdWJtaXRWZXJpZmljYXRpb25SZXF1ZXN0Ei0KB2lkX3R5cGUYASABKA4yHC5jcmlic3BhY2UudjEuSWREb2N1bWVudFR5cGUSFAoMZG9jdW1lbnRfa2V5GAIgASgJIk4KGlN1Ym1pdFZlcmlmaWNhdGlvblJlc3BvbnNlEjAKDHZlcmlmaWNhdGlvbhgBIAEoCzIaLmNyaWJzcGFjZS52MS5WZXJpZmljYXRpb24iGgoYR2V0TXlWZXJpZmljYXRpb25SZXF1ZXN0Ik0KGUdldE15VmVyaWZpY2F0aW9uUmVzcG9uc2USMAoMdmVyaWZpY2F0aW9uGAEgASgLMhouY3JpYnNwYWNlLnYxLlZlcmlmaWNhdGlvbjLkAQoTVmVyaWZpY2F0aW9uU2VydmljZRJnChJTdWJtaXRWZXJpZmljYXRpb24SJy5jcmlic3BhY2UudjEuU3VibWl0VmVyaWZpY2F0aW9uUmVxdWVzdBooLmNyaWJzcGFjZS52MS5TdWJtaXRWZXJpZmljYXRpb25SZXNwb25zZRJkChFHZXRNeVZlcmlmaWNhdGlvbhImLmNyaWJzcGFjZS52MS5HZXRNeVZlcmlmaWNhdGlvblJlcXVlc3QaJy5jcmlic3BhY2UudjEuR2V0TXlWZXJpZmljYXRpb25SZXNwb25zZUK5AQoQY29tLmNyaWJzcGFjZS52MUIYVmVyaWZpY2F0aW9uU2VydmljZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_cribspace_v1_verification]);
 
 /**
  * @generated from message cribspace.v1.SubmitVerificationRequest
  */
 export type SubmitVerificationRequest = Message<"cribspace.v1.SubmitVerificationRequest"> & {
   /**
-   * nin | international_passport
-   *
-   * @generated from field: string id_type = 1;
+   * @generated from field: cribspace.v1.IdDocumentType id_type = 1;
    */
-  idType: string;
+  idType: IdDocumentType;
 
   /**
-   * key from PresignUpload(purpose=verification_doc)
+   * key from PresignUpload(purpose=UPLOAD_PURPOSE_VERIFICATION_DOC)
    *
    * @generated from field: string document_key = 2;
    */

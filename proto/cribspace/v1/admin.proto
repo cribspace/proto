@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+message AdminStats {
+  int32 users = 1;
+  int32 properties = 2;
+  int32 agents = 3;
+  int32 pending_verifications = 4;
+  int32 pending_reports = 5;
+}

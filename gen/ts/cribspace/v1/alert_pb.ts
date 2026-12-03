@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Property } from "./property_pb";
+import type { Property, PropertyType } from "./property_pb";
 import { file_cribspace_v1_property } from "./property_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
@@ -14,12 +14,12 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cribspace/v1/alert.proto.
  */
 export const file_cribspace_v1_alert: GenFile = /*@__PURE__*/
-  fileDesc("Chhjcmlic3BhY2UvdjEvYWxlcnQucHJvdG8SDGNyaWJzcGFjZS52MSLqAQoKQWxlcnRJbnB1dBIVCghsb2NhdGlvbhgBIAEoCUgAiAEBEhcKCm1pbl9idWRnZXQYAiABKANIAYgBARIXCgptYXhfYnVkZ2V0GAMgASgDSAKIAQESGgoNcHJvcGVydHlfdHlwZRgEIAEoCUgDiAEBEhEKBGJlZHMYBSABKAVIBIgBARITCgZhY3RpdmUYBiABKAhIBYgBAUILCglfbG9jYXRpb25CDQoLX21pbl9idWRnZXRCDQoLX21heF9idWRnZXRCEAoOX3Byb3BlcnR5X3R5cGVCBwoFX2JlZHNCCQoHX2FjdGl2ZSLhAQoFQWxlcnQSCgoCaWQYASABKAkSFQoIbG9jYXRpb24YAiABKAlIAIgBARIXCgptaW5fYnVkZ2V0GAMgASgDSAGIAQESFwoKbWF4X2J1ZGdldBgEIAEoA0gCiAEBEhoKDXByb3BlcnR5X3R5cGUYBSABKAlIA4gBARIRCgRiZWRzGAYgASgFSASIAQESDgoGYWN0aXZlGAcgASgIQgsKCV9sb2NhdGlvbkINCgtfbWluX2J1ZGdldEINCgtfbWF4X2J1ZGdldEIQCg5fcHJvcGVydHlfdHlwZUIHCgVfYmVkcyLRAQoRQWxlcnROb3RpZmljYXRpb24SCgoCaWQYASABKAkSEAoIYWxlcnRfaWQYAiABKAkSDwoHdXNlcl9pZBgDIAEoCRITCgtwcm9wZXJ0eV9pZBgEIAEoCRIMCgRyZWFkGAUgASgIEi4KCmNyZWF0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi0KCHByb3BlcnR5GAcgASgLMhYuY3JpYnNwYWNlLnYxLlByb3BlcnR5SACIAQFCCwoJX3Byb3BlcnR5QqsBChBjb20uY3JpYnNwYWNlLnYxQgpBbGVydFByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_cribspace_v1_property, file_google_protobuf_timestamp]);
+  fileDesc("Chhjcmlic3BhY2UvdjEvYWxlcnQucHJvdG8SDGNyaWJzcGFjZS52MSLvAQoKQWxlcnRJbnB1dBIVCghsb2NhdGlvbhgBIAEoCUgAiAEBEhcKCm1pbl9idWRnZXQYAiABKANIAYgBARIXCgptYXhfYnVkZ2V0GAMgASgDSAKIAQESMQoNcHJvcGVydHlfdHlwZRgEIAEoDjIaLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eVR5cGUSEQoEYmVkcxgFIAEoBUgDiAEBEhMKBmFjdGl2ZRgGIAEoCEgEiAEBQgsKCV9sb2NhdGlvbkINCgtfbWluX2J1ZGdldEINCgtfbWF4X2J1ZGdldEIHCgVfYmVkc0IJCgdfYWN0aXZlIuYBCgVBbGVydBIKCgJpZBgBIAEoCRIVCghsb2NhdGlvbhgCIAEoCUgAiAEBEhcKCm1pbl9idWRnZXQYAyABKANIAYgBARIXCgptYXhfYnVkZ2V0GAQgASgDSAKIAQESMQoNcHJvcGVydHlfdHlwZRgFIAEoDjIaLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eVR5cGUSEQoEYmVkcxgGIAEoBUgDiAEBEg4KBmFjdGl2ZRgHIAEoCEILCglfbG9jYXRpb25CDQoLX21pbl9idWRnZXRCDQoLX21heF9idWRnZXRCBwoFX2JlZHMivwEKEUFsZXJ0Tm90aWZpY2F0aW9uEgoKAmlkGAEgASgJEhAKCGFsZXJ0X2lkGAIgASgJEg8KB3VzZXJfaWQYAyABKAkSEwoLcHJvcGVydHlfaWQYBCABKAkSDAoEcmVhZBgFIAEoCBIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIoCghwcm9wZXJ0eRgHIAEoCzIWLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eUKrAQoQY29tLmNyaWJzcGFjZS52MUIKQWxlcnRQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_cribspace_v1_property, file_google_protobuf_timestamp]);
 
 /**
  * Matching runs inside PropertyService.CreateProperty with the exact rules of the old
  * match_property_alerts trigger: location substring (location/city/state), budget range on the
- * integer price, type equal (case-insensitive), beds EQUAL when both set, never the lister, insert-only.
+ * integer price, type equal, beds EQUAL when both set, never the lister, insert-only.
  *
  * @generated from message cribspace.v1.AlertInput
  */
@@ -40,9 +40,11 @@ export type AlertInput = Message<"cribspace.v1.AlertInput"> & {
   maxBudget?: bigint;
 
   /**
-   * @generated from field: optional string property_type = 4;
+   * UNSPECIFIED = any type
+   *
+   * @generated from field: cribspace.v1.PropertyType property_type = 4;
    */
-  propertyType?: string;
+  propertyType: PropertyType;
 
   /**
    * @generated from field: optional int32 beds = 5;
@@ -87,9 +89,11 @@ export type Alert = Message<"cribspace.v1.Alert"> & {
   maxBudget?: bigint;
 
   /**
-   * @generated from field: optional string property_type = 5;
+   * UNSPECIFIED = any type
+   *
+   * @generated from field: cribspace.v1.PropertyType property_type = 5;
    */
-  propertyType?: string;
+  propertyType: PropertyType;
 
   /**
    * @generated from field: optional int32 beds = 6;
@@ -144,7 +148,7 @@ export type AlertNotification = Message<"cribspace.v1.AlertNotification"> & {
   createdAt?: Timestamp;
 
   /**
-   * @generated from field: optional cribspace.v1.Property property = 7;
+   * @generated from field: cribspace.v1.Property property = 7;
    */
   property?: Property;
 };

@@ -2,15 +2,17 @@
 // @generated from file cribspace/v1/user.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Duration } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_duration } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/user.proto.
  */
 export const file_cribspace_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("Chdjcmlic3BhY2UvdjEvdXNlci5wcm90bxIMY3JpYnNwYWNlLnYxIvQBCgRVc2VyEgoKAmlkGAEgASgJEhIKBWVtYWlsGAIgASgJSACIAQESFAoMZGlzcGxheV9uYW1lGAMgASgJEhcKCmF2YXRhcl91cmwYBCABKAlIAYgBARIXCgpyb2xlX2xhYmVsGAUgASgJSAKIAQESEgoFcGhvbmUYBiABKAlIA4gBARIQCgNiaW8YByABKAlIBIgBARIMCgRyb2xlGAggASgJEhYKDnZlcmlmaWVkX2FnZW50GAkgASgIQggKBl9lbWFpbEINCgtfYXZhdGFyX3VybEINCgtfcm9sZV9sYWJlbEIICgZfcGhvbmVCBgoEX2JpbyKOAQoMQWdlbnRQcm9maWxlEiAKBHVzZXIYASABKAsyEi5jcmlic3BhY2UudjEuVXNlchIWCg5wcm9wZXJ0eV9jb3VudBgCIAEoBRIUCgxyZXZpZXdfY291bnQYAyABKAUSEgoKYXZnX3JhdGluZxgEIAEoARIaChJjb252ZXJzYXRpb25fY291bnQYBSABKAUicAoLQXV0aFNlc3Npb24SFAoMYWNjZXNzX3Rva2VuGAEgASgJEhUKDXJlZnJlc2hfdG9rZW4YAiABKAkSEgoKZXhwaXJlc19pbhgDIAEoBRIgCgR1c2VyGAQgASgLMhIuY3JpYnNwYWNlLnYxLlVzZXJCqgEKEGNvbS5jcmlic3BhY2UudjFCCVVzZXJQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z");
+  fileDesc("Chdjcmlic3BhY2UvdjEvdXNlci5wcm90bxIMY3JpYnNwYWNlLnYxIogCCgRVc2VyEgoKAmlkGAEgASgJEhIKBWVtYWlsGAIgASgJSACIAQESFAoMZGlzcGxheV9uYW1lGAMgASgJEhcKCmF2YXRhcl91cmwYBCABKAlIAYgBARIXCgpyb2xlX2xhYmVsGAUgASgJSAKIAQESEgoFcGhvbmUYBiABKAlIA4gBARIQCgNiaW8YByABKAlIBIgBARIgCgRyb2xlGAggASgOMhIuY3JpYnNwYWNlLnYxLlJvbGUSFgoOdmVyaWZpZWRfYWdlbnQYCSABKAhCCAoGX2VtYWlsQg0KC19hdmF0YXJfdXJsQg0KC19yb2xlX2xhYmVsQggKBl9waG9uZUIGCgRfYmlvIo4BCgxBZ2VudFByb2ZpbGUSIAoEdXNlchgBIAEoCzISLmNyaWJzcGFjZS52MS5Vc2VyEhYKDnByb3BlcnR5X2NvdW50GAIgASgFEhQKDHJldmlld19jb3VudBgDIAEoBRISCgphdmdfcmF0aW5nGAQgASgBEhoKEmNvbnZlcnNhdGlvbl9jb3VudBgFIAEoBSKLAQoLQXV0aFNlc3Npb24SFAoMYWNjZXNzX3Rva2VuGAEgASgJEhUKDXJlZnJlc2hfdG9rZW4YAiABKAkSLQoKZXhwaXJlc19pbhgDIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhIgCgR1c2VyGAQgASgLMhIuY3JpYnNwYWNlLnYxLlVzZXIqSwoEUm9sZRIUChBST0xFX1VOU1BFQ0lGSUVEEAASDQoJUk9MRV9VU0VSEAESDgoKUk9MRV9BR0VOVBACEg4KClJPTEVfQURNSU4QA0KqAQoQY29tLmNyaWJzcGFjZS52MUIJVXNlclByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_google_protobuf_duration]);
 
 /**
  * @generated from message cribspace.v1.User
@@ -39,6 +41,8 @@ export type User = Message<"cribspace.v1.User"> & {
   avatarUrl?: string;
 
   /**
+   * free-text title shown on the profile, not the permission role
+   *
    * @generated from field: optional string role_label = 5;
    */
   roleLabel?: string;
@@ -56,11 +60,9 @@ export type User = Message<"cribspace.v1.User"> & {
   bio?: string;
 
   /**
-   * user | agent | admin
-   *
-   * @generated from field: string role = 8;
+   * @generated from field: cribspace.v1.Role role = 8;
    */
-  role: string;
+  role: Role;
 
   /**
    * @generated from field: bool verified_agent = 9;
@@ -127,9 +129,11 @@ export type AuthSession = Message<"cribspace.v1.AuthSession"> & {
   refreshToken: string;
 
   /**
-   * @generated from field: int32 expires_in = 3;
+   * lifetime of access_token
+   *
+   * @generated from field: google.protobuf.Duration expires_in = 3;
    */
-  expiresIn: number;
+  expiresIn?: Duration;
 
   /**
    * @generated from field: cribspace.v1.User user = 4;
@@ -143,4 +147,35 @@ export type AuthSession = Message<"cribspace.v1.AuthSession"> & {
  */
 export const AuthSessionSchema: GenMessage<AuthSession> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_user, 2);
+
+/**
+ * @generated from enum cribspace.v1.Role
+ */
+export enum Role {
+  /**
+   * @generated from enum value: ROLE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ROLE_USER = 1;
+   */
+  USER = 1,
+
+  /**
+   * @generated from enum value: ROLE_AGENT = 2;
+   */
+  AGENT = 2,
+
+  /**
+   * @generated from enum value: ROLE_ADMIN = 3;
+   */
+  ADMIN = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.Role.
+ */
+export const RoleSchema: GenEnum<Role> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_user, 0);
 

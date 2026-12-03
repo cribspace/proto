@@ -4,15 +4,19 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Booking } from "./booking_pb";
+import type { Booking, BookingStatus } from "./booking_pb";
 import { file_cribspace_v1_booking } from "./booking_pb";
+import type { Date } from "../../google/type/date_pb";
+import { file_google_type_date } from "../../google/type/date_pb";
+import type { TimeOfDay } from "../../google/type/timeofday_pb";
+import { file_google_type_timeofday } from "../../google/type/timeofday_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/booking_service.proto.
  */
 export const file_cribspace_v1_booking_service: GenFile = /*@__PURE__*/
-  fileDesc("CiJjcmlic3BhY2UvdjEvYm9va2luZ19zZXJ2aWNlLnByb3RvEgxjcmlic3BhY2UudjEi8wEKFENyZWF0ZUJvb2tpbmdSZXF1ZXN0EhMKC3Byb3BlcnR5X2lkGAEgASgJEhQKB3VuaXRfaWQYAiABKAlIAIgBARIUCgxib29raW5nX2RhdGUYAyABKAkSFAoMYm9va2luZ190aW1lGAQgASgJEhoKDWNoZWNrX2luX2RhdGUYBSABKAlIAYgBARIbCg5jaGVja19vdXRfZGF0ZRgGIAEoCUgCiAEBEhEKBG5vdGUYByABKAlIA4gBAUIKCghfdW5pdF9pZEIQCg5fY2hlY2tfaW5fZGF0ZUIRCg9fY2hlY2tfb3V0X2RhdGVCBwoFX25vdGUiPwoVQ3JlYXRlQm9va2luZ1Jlc3BvbnNlEiYKB2Jvb2tpbmcYASABKAsyFS5jcmlic3BhY2UudjEuQm9va2luZyIXChVMaXN0TXlCb29raW5nc1JlcXVlc3QiPgoWTGlzdE15Qm9va2luZ3NSZXNwb25zZRIkCgVpdGVtcxgBIAMoCzIVLmNyaWJzcGFjZS52MS5Cb29raW5nIhoKGExpc3RBZ2VudEJvb2tpbmdzUmVxdWVzdCJBChlMaXN0QWdlbnRCb29raW5nc1Jlc3BvbnNlEiQKBWl0ZW1zGAEgAygLMhUuY3JpYnNwYWNlLnYxLkJvb2tpbmciIgoUQ2FuY2VsQm9va2luZ1JlcXVlc3QSCgoCaWQYASABKAkiFwoVQ2FuY2VsQm9va2luZ1Jlc3BvbnNlIjgKGlVwZGF0ZUJvb2tpbmdTdGF0dXNSZXF1ZXN0EgoKAmlkGAEgASgJEg4KBnN0YXR1cxgCIAEoCSJFChtVcGRhdGVCb29raW5nU3RhdHVzUmVzcG9uc2USJgoHYm9va2luZxgBIAEoCzIVLmNyaWJzcGFjZS52MS5Cb29raW5nMvMDCg5Cb29raW5nU2VydmljZRJYCg1DcmVhdGVCb29raW5nEiIuY3JpYnNwYWNlLnYxLkNyZWF0ZUJvb2tpbmdSZXF1ZXN0GiMuY3JpYnNwYWNlLnYxLkNyZWF0ZUJvb2tpbmdSZXNwb25zZRJbCg5MaXN0TXlCb29raW5ncxIjLmNyaWJzcGFjZS52MS5MaXN0TXlCb29raW5nc1JlcXVlc3QaJC5jcmlic3BhY2UudjEuTGlzdE15Qm9va2luZ3NSZXNwb25zZRJkChFMaXN0QWdlbnRCb29raW5ncxImLmNyaWJzcGFjZS52MS5MaXN0QWdlbnRCb29raW5nc1JlcXVlc3QaJy5jcmlic3BhY2UudjEuTGlzdEFnZW50Qm9va2luZ3NSZXNwb25zZRJYCg1DYW5jZWxCb29raW5nEiIuY3JpYnNwYWNlLnYxLkNhbmNlbEJvb2tpbmdSZXF1ZXN0GiMuY3JpYnNwYWNlLnYxLkNhbmNlbEJvb2tpbmdSZXNwb25zZRJqChNVcGRhdGVCb29raW5nU3RhdHVzEiguY3JpYnNwYWNlLnYxLlVwZGF0ZUJvb2tpbmdTdGF0dXNSZXF1ZXN0GikuY3JpYnNwYWNlLnYxLlVwZGF0ZUJvb2tpbmdTdGF0dXNSZXNwb25zZUK0AQoQY29tLmNyaWJzcGFjZS52MUITQm9va2luZ1NlcnZpY2VQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_cribspace_v1_booking]);
+  fileDesc("CiJjcmlic3BhY2UvdjEvYm9va2luZ19zZXJ2aWNlLnByb3RvEgxjcmlic3BhY2UudjEilQIKFENyZWF0ZUJvb2tpbmdSZXF1ZXN0EhMKC3Byb3BlcnR5X2lkGAEgASgJEhQKB3VuaXRfaWQYAiABKAlIAIgBARInCgxib29raW5nX2RhdGUYAyABKAsyES5nb29nbGUudHlwZS5EYXRlEiwKDGJvb2tpbmdfdGltZRgEIAEoCzIWLmdvb2dsZS50eXBlLlRpbWVPZkRheRIoCg1jaGVja19pbl9kYXRlGAUgASgLMhEuZ29vZ2xlLnR5cGUuRGF0ZRIpCg5jaGVja19vdXRfZGF0ZRgGIAEoCzIRLmdvb2dsZS50eXBlLkRhdGUSEQoEbm90ZRgHIAEoCUgBiAEBQgoKCF91bml0X2lkQgcKBV9ub3RlIj8KFUNyZWF0ZUJvb2tpbmdSZXNwb25zZRImCgdib29raW5nGAEgASgLMhUuY3JpYnNwYWNlLnYxLkJvb2tpbmciFwoVTGlzdE15Qm9va2luZ3NSZXF1ZXN0Ij4KFkxpc3RNeUJvb2tpbmdzUmVzcG9uc2USJAoFaXRlbXMYASADKAsyFS5jcmlic3BhY2UudjEuQm9va2luZyIaChhMaXN0QWdlbnRCb29raW5nc1JlcXVlc3QiQQoZTGlzdEFnZW50Qm9va2luZ3NSZXNwb25zZRIkCgVpdGVtcxgBIAMoCzIVLmNyaWJzcGFjZS52MS5Cb29raW5nIiIKFENhbmNlbEJvb2tpbmdSZXF1ZXN0EgoKAmlkGAEgASgJIhcKFUNhbmNlbEJvb2tpbmdSZXNwb25zZSJVChpVcGRhdGVCb29raW5nU3RhdHVzUmVxdWVzdBIKCgJpZBgBIAEoCRIrCgZzdGF0dXMYAiABKA4yGy5jcmlic3BhY2UudjEuQm9va2luZ1N0YXR1cyJFChtVcGRhdGVCb29raW5nU3RhdHVzUmVzcG9uc2USJgoHYm9va2luZxgBIAEoCzIVLmNyaWJzcGFjZS52MS5Cb29raW5nMvMDCg5Cb29raW5nU2VydmljZRJYCg1DcmVhdGVCb29raW5nEiIuY3JpYnNwYWNlLnYxLkNyZWF0ZUJvb2tpbmdSZXF1ZXN0GiMuY3JpYnNwYWNlLnYxLkNyZWF0ZUJvb2tpbmdSZXNwb25zZRJbCg5MaXN0TXlCb29raW5ncxIjLmNyaWJzcGFjZS52MS5MaXN0TXlCb29raW5nc1JlcXVlc3QaJC5jcmlic3BhY2UudjEuTGlzdE15Qm9va2luZ3NSZXNwb25zZRJkChFMaXN0QWdlbnRCb29raW5ncxImLmNyaWJzcGFjZS52MS5MaXN0QWdlbnRCb29raW5nc1JlcXVlc3QaJy5jcmlic3BhY2UudjEuTGlzdEFnZW50Qm9va2luZ3NSZXNwb25zZRJYCg1DYW5jZWxCb29raW5nEiIuY3JpYnNwYWNlLnYxLkNhbmNlbEJvb2tpbmdSZXF1ZXN0GiMuY3JpYnNwYWNlLnYxLkNhbmNlbEJvb2tpbmdSZXNwb25zZRJqChNVcGRhdGVCb29raW5nU3RhdHVzEiguY3JpYnNwYWNlLnYxLlVwZGF0ZUJvb2tpbmdTdGF0dXNSZXF1ZXN0GikuY3JpYnNwYWNlLnYxLlVwZGF0ZUJvb2tpbmdTdGF0dXNSZXNwb25zZUK0AQoQY29tLmNyaWJzcGFjZS52MUITQm9va2luZ1NlcnZpY2VQcm90b1ABWjpnaXRodWIuY29tL2NyaWJzcGFjZS9wcm90by9nZW4vZ28vY3JpYnNwYWNlL3YxO2NyaWJzcGFjZXYxogIDQ1hYqgIMQ3JpYnNwYWNlLlYxygIMQ3JpYnNwYWNlXFYx4gIYQ3JpYnNwYWNlXFYxXEdQQk1ldGFkYXRh6gINQ3JpYnNwYWNlOjpWMWIGcHJvdG8z", [file_cribspace_v1_booking, file_google_type_date, file_google_type_timeofday]);
 
 /**
  * @generated from message cribspace.v1.CreateBookingRequest
@@ -31,30 +35,28 @@ export type CreateBookingRequest = Message<"cribspace.v1.CreateBookingRequest"> 
   unitId?: string;
 
   /**
-   * YYYY-MM-DD (always sent today, stays included)
+   * always sent today, stays included
    *
-   * @generated from field: string booking_date = 3;
+   * @generated from field: google.type.Date booking_date = 3;
    */
-  bookingDate: string;
+  bookingDate?: Date;
 
   /**
-   * HH:MM
-   *
-   * @generated from field: string booking_time = 4;
+   * @generated from field: google.type.TimeOfDay booking_time = 4;
    */
-  bookingTime: string;
+  bookingTime?: TimeOfDay;
 
   /**
-   * @generated from field: optional string check_in_date = 5;
+   * @generated from field: google.type.Date check_in_date = 5;
    */
-  checkInDate?: string;
+  checkInDate?: Date;
 
   /**
-   * must be after check_in_date
+   * must be after check_in_date; both or neither
    *
-   * @generated from field: optional string check_out_date = 6;
+   * @generated from field: google.type.Date check_out_date = 6;
    */
-  checkOutDate?: string;
+  checkOutDate?: Date;
 
   /**
    * @generated from field: optional string note = 7;
@@ -186,11 +188,11 @@ export type UpdateBookingStatusRequest = Message<"cribspace.v1.UpdateBookingStat
   id: string;
 
   /**
-   * confirmed | cancelled | completed
+   * CONFIRMED, CANCELLED or COMPLETED only
    *
-   * @generated from field: string status = 2;
+   * @generated from field: cribspace.v1.BookingStatus status = 2;
    */
-  status: string;
+  status: BookingStatus;
 };
 
 /**

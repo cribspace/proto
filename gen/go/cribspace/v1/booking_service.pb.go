@@ -7,6 +7,7 @@
 package cribspacev1
 
 import (
+	_type "github.com/cribspace/proto/gen/go/google/type"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -25,10 +26,10 @@ type CreateBookingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PropertyId    string                 `protobuf:"bytes,1,opt,name=property_id,json=propertyId,proto3" json:"property_id,omitempty"` // user_id and agent_id are derived server-side, never accepted
 	UnitId        *string                `protobuf:"bytes,2,opt,name=unit_id,json=unitId,proto3,oneof" json:"unit_id,omitempty"`
-	BookingDate   string                 `protobuf:"bytes,3,opt,name=booking_date,json=bookingDate,proto3" json:"booking_date,omitempty"` // YYYY-MM-DD (always sent today, stays included)
-	BookingTime   string                 `protobuf:"bytes,4,opt,name=booking_time,json=bookingTime,proto3" json:"booking_time,omitempty"` // HH:MM
-	CheckInDate   *string                `protobuf:"bytes,5,opt,name=check_in_date,json=checkInDate,proto3,oneof" json:"check_in_date,omitempty"`
-	CheckOutDate  *string                `protobuf:"bytes,6,opt,name=check_out_date,json=checkOutDate,proto3,oneof" json:"check_out_date,omitempty"` // must be after check_in_date
+	BookingDate   *_type.Date            `protobuf:"bytes,3,opt,name=booking_date,json=bookingDate,proto3" json:"booking_date,omitempty"` // always sent today, stays included
+	BookingTime   *_type.TimeOfDay       `protobuf:"bytes,4,opt,name=booking_time,json=bookingTime,proto3" json:"booking_time,omitempty"`
+	CheckInDate   *_type.Date            `protobuf:"bytes,5,opt,name=check_in_date,json=checkInDate,proto3" json:"check_in_date,omitempty"`
+	CheckOutDate  *_type.Date            `protobuf:"bytes,6,opt,name=check_out_date,json=checkOutDate,proto3" json:"check_out_date,omitempty"` // must be after check_in_date; both or neither
 	Note          *string                `protobuf:"bytes,7,opt,name=note,proto3,oneof" json:"note,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -78,32 +79,32 @@ func (x *CreateBookingRequest) GetUnitId() string {
 	return ""
 }
 
-func (x *CreateBookingRequest) GetBookingDate() string {
+func (x *CreateBookingRequest) GetBookingDate() *_type.Date {
 	if x != nil {
 		return x.BookingDate
 	}
-	return ""
+	return nil
 }
 
-func (x *CreateBookingRequest) GetBookingTime() string {
+func (x *CreateBookingRequest) GetBookingTime() *_type.TimeOfDay {
 	if x != nil {
 		return x.BookingTime
 	}
-	return ""
+	return nil
 }
 
-func (x *CreateBookingRequest) GetCheckInDate() string {
-	if x != nil && x.CheckInDate != nil {
-		return *x.CheckInDate
+func (x *CreateBookingRequest) GetCheckInDate() *_type.Date {
+	if x != nil {
+		return x.CheckInDate
 	}
-	return ""
+	return nil
 }
 
-func (x *CreateBookingRequest) GetCheckOutDate() string {
-	if x != nil && x.CheckOutDate != nil {
-		return *x.CheckOutDate
+func (x *CreateBookingRequest) GetCheckOutDate() *_type.Date {
+	if x != nil {
+		return x.CheckOutDate
 	}
-	return ""
+	return nil
 }
 
 func (x *CreateBookingRequest) GetNote() string {
@@ -400,7 +401,7 @@ func (*CancelBookingResponse) Descriptor() ([]byte, []int) {
 type UpdateBookingStatusRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"` // confirmed | cancelled | completed
+	Status        BookingStatus          `protobuf:"varint,2,opt,name=status,proto3,enum=cribspace.v1.BookingStatus" json:"status,omitempty"` // CONFIRMED, CANCELLED or COMPLETED only
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -442,11 +443,11 @@ func (x *UpdateBookingStatusRequest) GetId() string {
 	return ""
 }
 
-func (x *UpdateBookingStatusRequest) GetStatus() string {
+func (x *UpdateBookingStatusRequest) GetStatus() BookingStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return BookingStatus_BOOKING_STATUS_UNSPECIFIED
 }
 
 type UpdateBookingStatusResponse struct {
@@ -497,20 +498,18 @@ var File_cribspace_v1_booking_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_booking_service_proto_rawDesc = "" +
 	"\n" +
-	"\"cribspace/v1/booking_service.proto\x12\fcribspace.v1\x1a\x1acribspace/v1/booking.proto\"\xc2\x02\n" +
+	"\"cribspace/v1/booking_service.proto\x12\fcribspace.v1\x1a\x1acribspace/v1/booking.proto\x1a\x16google/type/date.proto\x1a\x1bgoogle/type/timeofday.proto\"\xe4\x02\n" +
 	"\x14CreateBookingRequest\x12\x1f\n" +
 	"\vproperty_id\x18\x01 \x01(\tR\n" +
 	"propertyId\x12\x1c\n" +
-	"\aunit_id\x18\x02 \x01(\tH\x00R\x06unitId\x88\x01\x01\x12!\n" +
-	"\fbooking_date\x18\x03 \x01(\tR\vbookingDate\x12!\n" +
-	"\fbooking_time\x18\x04 \x01(\tR\vbookingTime\x12'\n" +
-	"\rcheck_in_date\x18\x05 \x01(\tH\x01R\vcheckInDate\x88\x01\x01\x12)\n" +
-	"\x0echeck_out_date\x18\x06 \x01(\tH\x02R\fcheckOutDate\x88\x01\x01\x12\x17\n" +
-	"\x04note\x18\a \x01(\tH\x03R\x04note\x88\x01\x01B\n" +
+	"\aunit_id\x18\x02 \x01(\tH\x00R\x06unitId\x88\x01\x01\x124\n" +
+	"\fbooking_date\x18\x03 \x01(\v2\x11.google.type.DateR\vbookingDate\x129\n" +
+	"\fbooking_time\x18\x04 \x01(\v2\x16.google.type.TimeOfDayR\vbookingTime\x125\n" +
+	"\rcheck_in_date\x18\x05 \x01(\v2\x11.google.type.DateR\vcheckInDate\x127\n" +
+	"\x0echeck_out_date\x18\x06 \x01(\v2\x11.google.type.DateR\fcheckOutDate\x12\x17\n" +
+	"\x04note\x18\a \x01(\tH\x01R\x04note\x88\x01\x01B\n" +
 	"\n" +
-	"\b_unit_idB\x10\n" +
-	"\x0e_check_in_dateB\x11\n" +
-	"\x0f_check_out_dateB\a\n" +
+	"\b_unit_idB\a\n" +
 	"\x05_note\"H\n" +
 	"\x15CreateBookingResponse\x12/\n" +
 	"\abooking\x18\x01 \x01(\v2\x15.cribspace.v1.BookingR\abooking\"\x17\n" +
@@ -522,10 +521,10 @@ const file_cribspace_v1_booking_service_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v2\x15.cribspace.v1.BookingR\x05items\"&\n" +
 	"\x14CancelBookingRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x17\n" +
-	"\x15CancelBookingResponse\"D\n" +
+	"\x15CancelBookingResponse\"a\n" +
 	"\x1aUpdateBookingStatusRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status\"N\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x123\n" +
+	"\x06status\x18\x02 \x01(\x0e2\x1b.cribspace.v1.BookingStatusR\x06status\"N\n" +
 	"\x1bUpdateBookingStatusResponse\x12/\n" +
 	"\abooking\x18\x01 \x01(\v2\x15.cribspace.v1.BookingR\abooking2\xf3\x03\n" +
 	"\x0eBookingService\x12X\n" +
@@ -560,28 +559,36 @@ var file_cribspace_v1_booking_service_proto_goTypes = []any{
 	(*CancelBookingResponse)(nil),       // 7: cribspace.v1.CancelBookingResponse
 	(*UpdateBookingStatusRequest)(nil),  // 8: cribspace.v1.UpdateBookingStatusRequest
 	(*UpdateBookingStatusResponse)(nil), // 9: cribspace.v1.UpdateBookingStatusResponse
-	(*Booking)(nil),                     // 10: cribspace.v1.Booking
+	(*_type.Date)(nil),                  // 10: google.type.Date
+	(*_type.TimeOfDay)(nil),             // 11: google.type.TimeOfDay
+	(*Booking)(nil),                     // 12: cribspace.v1.Booking
+	(BookingStatus)(0),                  // 13: cribspace.v1.BookingStatus
 }
 var file_cribspace_v1_booking_service_proto_depIdxs = []int32{
-	10, // 0: cribspace.v1.CreateBookingResponse.booking:type_name -> cribspace.v1.Booking
-	10, // 1: cribspace.v1.ListMyBookingsResponse.items:type_name -> cribspace.v1.Booking
-	10, // 2: cribspace.v1.ListAgentBookingsResponse.items:type_name -> cribspace.v1.Booking
-	10, // 3: cribspace.v1.UpdateBookingStatusResponse.booking:type_name -> cribspace.v1.Booking
-	0,  // 4: cribspace.v1.BookingService.CreateBooking:input_type -> cribspace.v1.CreateBookingRequest
-	2,  // 5: cribspace.v1.BookingService.ListMyBookings:input_type -> cribspace.v1.ListMyBookingsRequest
-	4,  // 6: cribspace.v1.BookingService.ListAgentBookings:input_type -> cribspace.v1.ListAgentBookingsRequest
-	6,  // 7: cribspace.v1.BookingService.CancelBooking:input_type -> cribspace.v1.CancelBookingRequest
-	8,  // 8: cribspace.v1.BookingService.UpdateBookingStatus:input_type -> cribspace.v1.UpdateBookingStatusRequest
-	1,  // 9: cribspace.v1.BookingService.CreateBooking:output_type -> cribspace.v1.CreateBookingResponse
-	3,  // 10: cribspace.v1.BookingService.ListMyBookings:output_type -> cribspace.v1.ListMyBookingsResponse
-	5,  // 11: cribspace.v1.BookingService.ListAgentBookings:output_type -> cribspace.v1.ListAgentBookingsResponse
-	7,  // 12: cribspace.v1.BookingService.CancelBooking:output_type -> cribspace.v1.CancelBookingResponse
-	9,  // 13: cribspace.v1.BookingService.UpdateBookingStatus:output_type -> cribspace.v1.UpdateBookingStatusResponse
-	9,  // [9:14] is the sub-list for method output_type
-	4,  // [4:9] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	10, // 0: cribspace.v1.CreateBookingRequest.booking_date:type_name -> google.type.Date
+	11, // 1: cribspace.v1.CreateBookingRequest.booking_time:type_name -> google.type.TimeOfDay
+	10, // 2: cribspace.v1.CreateBookingRequest.check_in_date:type_name -> google.type.Date
+	10, // 3: cribspace.v1.CreateBookingRequest.check_out_date:type_name -> google.type.Date
+	12, // 4: cribspace.v1.CreateBookingResponse.booking:type_name -> cribspace.v1.Booking
+	12, // 5: cribspace.v1.ListMyBookingsResponse.items:type_name -> cribspace.v1.Booking
+	12, // 6: cribspace.v1.ListAgentBookingsResponse.items:type_name -> cribspace.v1.Booking
+	13, // 7: cribspace.v1.UpdateBookingStatusRequest.status:type_name -> cribspace.v1.BookingStatus
+	12, // 8: cribspace.v1.UpdateBookingStatusResponse.booking:type_name -> cribspace.v1.Booking
+	0,  // 9: cribspace.v1.BookingService.CreateBooking:input_type -> cribspace.v1.CreateBookingRequest
+	2,  // 10: cribspace.v1.BookingService.ListMyBookings:input_type -> cribspace.v1.ListMyBookingsRequest
+	4,  // 11: cribspace.v1.BookingService.ListAgentBookings:input_type -> cribspace.v1.ListAgentBookingsRequest
+	6,  // 12: cribspace.v1.BookingService.CancelBooking:input_type -> cribspace.v1.CancelBookingRequest
+	8,  // 13: cribspace.v1.BookingService.UpdateBookingStatus:input_type -> cribspace.v1.UpdateBookingStatusRequest
+	1,  // 14: cribspace.v1.BookingService.CreateBooking:output_type -> cribspace.v1.CreateBookingResponse
+	3,  // 15: cribspace.v1.BookingService.ListMyBookings:output_type -> cribspace.v1.ListMyBookingsResponse
+	5,  // 16: cribspace.v1.BookingService.ListAgentBookings:output_type -> cribspace.v1.ListAgentBookingsResponse
+	7,  // 17: cribspace.v1.BookingService.CancelBooking:output_type -> cribspace.v1.CancelBookingResponse
+	9,  // 18: cribspace.v1.BookingService.UpdateBookingStatus:output_type -> cribspace.v1.UpdateBookingStatusResponse
+	14, // [14:19] is the sub-list for method output_type
+	9,  // [9:14] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_booking_service_proto_init() }

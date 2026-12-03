@@ -2,19 +2,23 @@
 // @generated from file cribspace/v1/property.proto (package cribspace.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import type { User } from "./user_pb";
 import { file_cribspace_v1_user } from "./user_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
+import type { Date } from "../../google/type/date_pb";
+import { file_google_type_date } from "../../google/type/date_pb";
+import type { LatLng } from "../../google/type/latlng_pb";
+import { file_google_type_latlng } from "../../google/type/latlng_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file cribspace/v1/property.proto.
  */
 export const file_cribspace_v1_property: GenFile = /*@__PURE__*/
-  fileDesc("Chtjcmlic3BhY2UvdjEvcHJvcGVydHkucHJvdG8SDGNyaWJzcGFjZS52MSLxBwoIUHJvcGVydHkSCgoCaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSDAoEdHlwZRgEIAEoCRINCgVwcmljZRgFIAEoAxITCgtwcmljZV9sYWJlbBgGIAEoCRITCgtkZXNjcmlwdGlvbhgHIAEoCRIQCghsb2NhdGlvbhgIIAEoCRIMCgRjaXR5GAkgASgJEg0KBXN0YXRlGAogASgJEhEKBGJlZHMYCyABKAVIAIgBARISCgViYXRocxgMIAEoBUgBiAEBEgwKBHNxZnQYDSABKAUSEQoJYW1lbml0aWVzGA4gAygJEhAKCHNlcnZpY2VzGA8gAygJEhMKC2hvdXNlX3J1bGVzGBAgAygJEhUKCGNhcGFjaXR5GBEgASgJSAKIAQESCwoDbGF0GBIgASgBEgsKA2xuZxgTIAEoARIWCglpbWFnZV91cmwYFCABKAlIA4gBARIOCgZpbWFnZXMYFSADKAkSFgoJdmlkZW9fdXJsGBYgASgJSASIAQESFwoKYWdlbmN5X2ZlZRgXIAEoA0gFiAEBEhYKCWxlZ2FsX2ZlZRgYIAEoA0gGiAEBEhgKC2NhdXRpb25fZmVlGBkgASgDSAeIAQESGAoLc2VydmljZV9mZWUYGiABKANICIgBARIbCg5hdmFpbGFibGVfZnJvbRgbIAEoCUgJiAEBEhkKDGF2YWlsYWJsZV90bxgcIAEoCUgKiAEBEhgKC3RvdXJfM2RfdXJsGB0gASgJSAuIAQESGwoOZmxvb3JfcGxhbl91cmwYHiABKAlIDIgBARIQCghmZWF0dXJlZBgfIAEoCBIQCgh2ZXJpZmllZBggIAEoCBIOCgZzdGF0dXMYISABKAkSLgoKY3JlYXRlZF9hdBgiIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoNYWdlbnRfcHJvZmlsZRgjIAEoCzISLmNyaWJzcGFjZS52MS5Vc2VySA2IAQESGAoLaXNfZmF2b3JpdGUYJCABKAhIDogBAUIHCgVfYmVkc0IICgZfYmF0aHNCCwoJX2NhcGFjaXR5QgwKCl9pbWFnZV91cmxCDAoKX3ZpZGVvX3VybEINCgtfYWdlbmN5X2ZlZUIMCgpfbGVnYWxfZmVlQg4KDF9jYXV0aW9uX2ZlZUIOCgxfc2VydmljZV9mZWVCEQoPX2F2YWlsYWJsZV9mcm9tQg8KDV9hdmFpbGFibGVfdG9CDgoMX3RvdXJfM2RfdXJsQhEKD19mbG9vcl9wbGFuX3VybEIQCg5fYWdlbnRfcHJvZmlsZUIOCgxfaXNfZmF2b3JpdGUihgYKDVByb3BlcnR5SW5wdXQSDQoFdGl0bGUYASABKAkSDAoEdHlwZRgCIAEoCRINCgVwcmljZRgDIAEoAxITCgtwcmljZV9sYWJlbBgEIAEoCRITCgtkZXNjcmlwdGlvbhgFIAEoCRIQCghsb2NhdGlvbhgGIAEoCRIMCgRjaXR5GAcgASgJEg0KBXN0YXRlGAggASgJEhEKBGJlZHMYCSABKAVIAIgBARISCgViYXRocxgKIAEoBUgBiAEBEgwKBHNxZnQYCyABKAUSEQoJYW1lbml0aWVzGAwgAygJEhAKCHNlcnZpY2VzGA0gAygJEhMKC2hvdXNlX3J1bGVzGA4gAygJEhUKCGNhcGFjaXR5GA8gASgJSAKIAQESCwoDbGF0GBAgASgBEgsKA2xuZxgRIAEoARIOCgZpbWFnZXMYEiADKAkSFgoJdmlkZW9fdXJsGBMgASgJSAOIAQESFwoKYWdlbmN5X2ZlZRgUIAEoA0gEiAEBEhYKCWxlZ2FsX2ZlZRgVIAEoA0gFiAEBEhgKC2NhdXRpb25fZmVlGBYgASgDSAaIAQESGAoLc2VydmljZV9mZWUYFyABKANIB4gBARIbCg5hdmFpbGFibGVfZnJvbRgYIAEoCUgIiAEBEhkKDGF2YWlsYWJsZV90bxgZIAEoCUgJiAEBEhgKC3RvdXJfM2RfdXJsGBogASgJSAqIAQESGwoOZmxvb3JfcGxhbl91cmwYGyABKAlIC4gBARIVCghmZWF0dXJlZBgcIAEoCEgMiAEBQgcKBV9iZWRzQggKBl9iYXRoc0ILCglfY2FwYWNpdHlCDAoKX3ZpZGVvX3VybEINCgtfYWdlbmN5X2ZlZUIMCgpfbGVnYWxfZmVlQg4KDF9jYXV0aW9uX2ZlZUIOCgxfc2VydmljZV9mZWVCEQoPX2F2YWlsYWJsZV9mcm9tQg8KDV9hdmFpbGFibGVfdG9CDgoMX3RvdXJfM2RfdXJsQhEKD19mbG9vcl9wbGFuX3VybEILCglfZmVhdHVyZWQiVwoEVW5pdBIKCgJpZBgBIAEoCRITCgtwcm9wZXJ0eV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEhAKCGNhcGFjaXR5GAQgASgFEg4KBmFjdGl2ZRgFIAEoCCKdAQoLVW5pdEJvb2tpbmcSFAoHdW5pdF9pZBgBIAEoCUgAiAEBEhoKDWNoZWNrX2luX2RhdGUYAiABKAlIAYgBARIbCg5jaGVja19vdXRfZGF0ZRgDIAEoCUgCiAEBEg4KBnN0YXR1cxgEIAEoCUIKCghfdW5pdF9pZEIQCg5fY2hlY2tfaW5fZGF0ZUIRCg9fY2hlY2tfb3V0X2RhdGVCrgEKEGNvbS5jcmlic3BhY2UudjFCDVByb3BlcnR5UHJvdG9QAVo6Z2l0aHViLmNvbS9jcmlic3BhY2UvcHJvdG8vZ2VuL2dvL2NyaWJzcGFjZS92MTtjcmlic3BhY2V2MaICA0NYWKoCDENyaWJzcGFjZS5WMcoCDENyaWJzcGFjZVxWMeICGENyaWJzcGFjZVxWMVxHUEJNZXRhZGF0YeoCDUNyaWJzcGFjZTo6VjFiBnByb3RvMw", [file_cribspace_v1_user, file_google_protobuf_timestamp]);
+  fileDesc("Chtjcmlic3BhY2UvdjEvcHJvcGVydHkucHJvdG8SDGNyaWJzcGFjZS52MSKtCAoIUHJvcGVydHkSCgoCaWQYASABKAkSEAoIYWdlbnRfaWQYAiABKAkSDQoFdGl0bGUYAyABKAkSKAoEdHlwZRgEIAEoDjIaLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eVR5cGUSDQoFcHJpY2UYBSABKAMSEwoLcHJpY2VfbGFiZWwYBiABKAkSEwoLZGVzY3JpcHRpb24YByABKAkSEAoIbG9jYXRpb24YCCABKAkSDAoEY2l0eRgJIAEoCRINCgVzdGF0ZRgKIAEoCRIRCgRiZWRzGAsgASgFSACIAQESEgoFYmF0aHMYDCABKAVIAYgBARIMCgRzcWZ0GA0gASgFEhEKCWFtZW5pdGllcxgOIAMoCRIQCghzZXJ2aWNlcxgPIAMoCRITCgtob3VzZV9ydWxlcxgQIAMoCRItCghjYXBhY2l0eRgRIAEoDjIbLmNyaWJzcGFjZS52MS5DYXBhY2l0eVJhbmdlEigKC2Nvb3JkaW5hdGVzGBIgASgLMhMuZ29vZ2xlLnR5cGUuTGF0TG5nEhYKCWltYWdlX3VybBgUIAEoCUgCiAEBEg4KBmltYWdlcxgVIAMoCRIWCgl2aWRlb191cmwYFiABKAlIA4gBARIXCgphZ2VuY3lfZmVlGBcgASgDSASIAQESFgoJbGVnYWxfZmVlGBggASgDSAWIAQESGAoLY2F1dGlvbl9mZWUYGSABKANIBogBARIYCgtzZXJ2aWNlX2ZlZRgaIAEoA0gHiAEBEikKDmF2YWlsYWJsZV9mcm9tGBsgASgLMhEuZ29vZ2xlLnR5cGUuRGF0ZRInCgxhdmFpbGFibGVfdG8YHCABKAsyES5nb29nbGUudHlwZS5EYXRlEhgKC3RvdXJfM2RfdXJsGB0gASgJSAiIAQESGwoOZmxvb3JfcGxhbl91cmwYHiABKAlICYgBARIQCghmZWF0dXJlZBgfIAEoCBIQCgh2ZXJpZmllZBggIAEoCBIsCgZzdGF0dXMYISABKA4yHC5jcmlic3BhY2UudjEuUHJvcGVydHlTdGF0dXMSLgoKY3JlYXRlZF9hdBgiIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKQoNYWdlbnRfcHJvZmlsZRgjIAEoCzISLmNyaWJzcGFjZS52MS5Vc2VyEhgKC2lzX2Zhdm9yaXRlGCQgASgISAqIAQFCBwoFX2JlZHNCCAoGX2JhdGhzQgwKCl9pbWFnZV91cmxCDAoKX3ZpZGVvX3VybEINCgtfYWdlbmN5X2ZlZUIMCgpfbGVnYWxfZmVlQg4KDF9jYXV0aW9uX2ZlZUIOCgxfc2VydmljZV9mZWVCDgoMX3RvdXJfM2RfdXJsQhEKD19mbG9vcl9wbGFuX3VybEIOCgxfaXNfZmF2b3JpdGVKBAgTEBQiuwYKDVByb3BlcnR5SW5wdXQSDQoFdGl0bGUYASABKAkSKAoEdHlwZRgCIAEoDjIaLmNyaWJzcGFjZS52MS5Qcm9wZXJ0eVR5cGUSDQoFcHJpY2UYAyABKAMSEwoLcHJpY2VfbGFiZWwYBCABKAkSEwoLZGVzY3JpcHRpb24YBSABKAkSEAoIbG9jYXRpb24YBiABKAkSDAoEY2l0eRgHIAEoCRINCgVzdGF0ZRgIIAEoCRIRCgRiZWRzGAkgASgFSACIAQESEgoFYmF0aHMYCiABKAVIAYgBARIMCgRzcWZ0GAsgASgFEhEKCWFtZW5pdGllcxgMIAMoCRIQCghzZXJ2aWNlcxgNIAMoCRITCgtob3VzZV9ydWxlcxgOIAMoCRItCghjYXBhY2l0eRgPIAEoDjIbLmNyaWJzcGFjZS52MS5DYXBhY2l0eVJhbmdlEigKC2Nvb3JkaW5hdGVzGBAgASgLMhMuZ29vZ2xlLnR5cGUuTGF0TG5nEg4KBmltYWdlcxgSIAMoCRIWCgl2aWRlb191cmwYEyABKAlIAogBARIXCgphZ2VuY3lfZmVlGBQgASgDSAOIAQESFgoJbGVnYWxfZmVlGBUgASgDSASIAQESGAoLY2F1dGlvbl9mZWUYFiABKANIBYgBARIYCgtzZXJ2aWNlX2ZlZRgXIAEoA0gGiAEBEikKDmF2YWlsYWJsZV9mcm9tGBggASgLMhEuZ29vZ2xlLnR5cGUuRGF0ZRInCgxhdmFpbGFibGVfdG8YGSABKAsyES5nb29nbGUudHlwZS5EYXRlEhgKC3RvdXJfM2RfdXJsGBogASgJSAeIAQESGwoOZmxvb3JfcGxhbl91cmwYGyABKAlICIgBARIVCghmZWF0dXJlZBgcIAEoCEgJiAEBQgcKBV9iZWRzQggKBl9iYXRoc0IMCgpfdmlkZW9fdXJsQg0KC19hZ2VuY3lfZmVlQgwKCl9sZWdhbF9mZWVCDgoMX2NhdXRpb25fZmVlQg4KDF9zZXJ2aWNlX2ZlZUIOCgxfdG91cl8zZF91cmxCEQoPX2Zsb29yX3BsYW5fdXJsQgsKCV9mZWF0dXJlZEoECBEQEirVAQoMUHJvcGVydHlUeXBlEh0KGVBST1BFUlRZX1RZUEVfVU5TUEVDSUZJRUQQABIYChRQUk9QRVJUWV9UWVBFX1JFTlRBTBABEhcKE1BST1BFUlRZX1RZUEVfSE9URUwQAhIjCh9QUk9QRVJUWV9UWVBFX1NFUlZJQ0VfQVBBUlRNRU5UEAMSFgoSUFJPUEVSVFlfVFlQRV9TQUxFEAQSHAoYUFJPUEVSVFlfVFlQRV9FVkVOVF9IQUxMEAUSGAoUUFJPUEVSVFlfVFlQRV9PRkZJQ0UQBiqIAQoOUHJvcGVydHlTdGF0dXMSHwobUFJPUEVSVFlfU1RBVFVTX1VOU1BFQ0lGSUVEEAASGgoWUFJPUEVSVFlfU1RBVFVTX0FDVElWRRABEhwKGFBST1BFUlRZX1NUQVRVU19JTkFDVElWRRACEhsKF1BST1BFUlRZX1NUQVRVU19SRU1PVkVEEAMquAEKDUNhcGFjaXR5UmFuZ2USHgoaQ0FQQUNJVFlfUkFOR0VfVU5TUEVDSUZJRUQQABIXChNDQVBBQ0lUWV9SQU5HRV8wXzUwEAESGQoVQ0FQQUNJVFlfUkFOR0VfNTBfMTAwEAISGgoWQ0FQQUNJVFlfUkFOR0VfMTAwXzIwMBADEhoKFkNBUEFDSVRZX1JBTkdFXzIwMF81MDAQBBIbChdDQVBBQ0lUWV9SQU5HRV81MDBfUExVUxAFQq4BChBjb20uY3JpYnNwYWNlLnYxQg1Qcm9wZXJ0eVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_cribspace_v1_user, file_google_protobuf_timestamp, file_google_type_date, file_google_type_latlng]);
 
 /**
  * @generated from message cribspace.v1.Property
@@ -36,11 +40,9 @@ export type Property = Message<"cribspace.v1.Property"> & {
   title: string;
 
   /**
-   * rental | hotel | service-apartment | sale | event-hall | office
-   *
-   * @generated from field: string type = 4;
+   * @generated from field: cribspace.v1.PropertyType type = 4;
    */
-  type: string;
+  type: PropertyType;
 
   /**
    * @generated from field: int64 price = 5;
@@ -58,6 +60,8 @@ export type Property = Message<"cribspace.v1.Property"> & {
   description: string;
 
   /**
+   * street address / area text
+   *
    * @generated from field: string location = 8;
    */
   location: string;
@@ -103,21 +107,16 @@ export type Property = Message<"cribspace.v1.Property"> & {
   houseRules: string[];
 
   /**
-   * 0-50 | 50-100 | 100-200 | 200-500 | 500+
+   * event halls only, otherwise UNSPECIFIED
    *
-   * @generated from field: optional string capacity = 17;
+   * @generated from field: cribspace.v1.CapacityRange capacity = 17;
    */
-  capacity?: string;
+  capacity: CapacityRange;
 
   /**
-   * @generated from field: double lat = 18;
+   * @generated from field: google.type.LatLng coordinates = 18;
    */
-  lat: number;
-
-  /**
-   * @generated from field: double lng = 19;
-   */
-  lng: number;
+  coordinates?: LatLng;
 
   /**
    * @generated from field: optional string image_url = 20;
@@ -155,14 +154,14 @@ export type Property = Message<"cribspace.v1.Property"> & {
   serviceFee?: bigint;
 
   /**
-   * @generated from field: optional string available_from = 27;
+   * @generated from field: google.type.Date available_from = 27;
    */
-  availableFrom?: string;
+  availableFrom?: Date;
 
   /**
-   * @generated from field: optional string available_to = 28;
+   * @generated from field: google.type.Date available_to = 28;
    */
-  availableTo?: string;
+  availableTo?: Date;
 
   /**
    * @generated from field: optional string tour_3d_url = 29;
@@ -185,11 +184,9 @@ export type Property = Message<"cribspace.v1.Property"> & {
   verified: boolean;
 
   /**
-   * active | inactive | removed
-   *
-   * @generated from field: string status = 33;
+   * @generated from field: cribspace.v1.PropertyStatus status = 33;
    */
-  status: string;
+  status: PropertyStatus;
 
   /**
    * @generated from field: google.protobuf.Timestamp created_at = 34;
@@ -199,7 +196,7 @@ export type Property = Message<"cribspace.v1.Property"> & {
   /**
    * embedded on get/list, replaces the profiles join
    *
-   * @generated from field: optional cribspace.v1.User agent_profile = 35;
+   * @generated from field: cribspace.v1.User agent_profile = 35;
    */
   agentProfile?: User;
 
@@ -226,9 +223,9 @@ export type PropertyInput = Message<"cribspace.v1.PropertyInput"> & {
   title: string;
 
   /**
-   * @generated from field: string type = 2;
+   * @generated from field: cribspace.v1.PropertyType type = 2;
    */
-  type: string;
+  type: PropertyType;
 
   /**
    * @generated from field: int64 price = 3;
@@ -291,19 +288,14 @@ export type PropertyInput = Message<"cribspace.v1.PropertyInput"> & {
   houseRules: string[];
 
   /**
-   * @generated from field: optional string capacity = 15;
+   * @generated from field: cribspace.v1.CapacityRange capacity = 15;
    */
-  capacity?: string;
+  capacity: CapacityRange;
 
   /**
-   * @generated from field: double lat = 16;
+   * @generated from field: google.type.LatLng coordinates = 16;
    */
-  lat: number;
-
-  /**
-   * @generated from field: double lng = 17;
-   */
-  lng: number;
+  coordinates?: LatLng;
 
   /**
    * max 6; keys/URLs from UploadService.PresignUpload
@@ -338,14 +330,14 @@ export type PropertyInput = Message<"cribspace.v1.PropertyInput"> & {
   serviceFee?: bigint;
 
   /**
-   * @generated from field: optional string available_from = 24;
+   * @generated from field: google.type.Date available_from = 24;
    */
-  availableFrom?: string;
+  availableFrom?: Date;
 
   /**
-   * @generated from field: optional string available_to = 25;
+   * @generated from field: google.type.Date available_to = 25;
    */
-  availableTo?: string;
+  availableTo?: Date;
 
   /**
    * @generated from field: optional string tour_3d_url = 26;
@@ -373,75 +365,124 @@ export const PropertyInputSchema: GenMessage<PropertyInput> = /*@__PURE__*/
   messageDesc(file_cribspace_v1_property, 1);
 
 /**
- * property_units: name, capacity (default 2), active.
+ * @generated from enum cribspace.v1.PropertyType
+ */
+export enum PropertyType {
+  /**
+   * @generated from enum value: PROPERTY_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PROPERTY_TYPE_RENTAL = 1;
+   */
+  RENTAL = 1,
+
+  /**
+   * @generated from enum value: PROPERTY_TYPE_HOTEL = 2;
+   */
+  HOTEL = 2,
+
+  /**
+   * @generated from enum value: PROPERTY_TYPE_SERVICE_APARTMENT = 3;
+   */
+  SERVICE_APARTMENT = 3,
+
+  /**
+   * @generated from enum value: PROPERTY_TYPE_SALE = 4;
+   */
+  SALE = 4,
+
+  /**
+   * @generated from enum value: PROPERTY_TYPE_EVENT_HALL = 5;
+   */
+  EVENT_HALL = 5,
+
+  /**
+   * @generated from enum value: PROPERTY_TYPE_OFFICE = 6;
+   */
+  OFFICE = 6,
+}
+
+/**
+ * Describes the enum cribspace.v1.PropertyType.
+ */
+export const PropertyTypeSchema: GenEnum<PropertyType> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_property, 0);
+
+/**
+ * @generated from enum cribspace.v1.PropertyStatus
+ */
+export enum PropertyStatus {
+  /**
+   * @generated from enum value: PROPERTY_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PROPERTY_STATUS_ACTIVE = 1;
+   */
+  ACTIVE = 1,
+
+  /**
+   * @generated from enum value: PROPERTY_STATUS_INACTIVE = 2;
+   */
+  INACTIVE = 2,
+
+  /**
+   * soft deleted
+   *
+   * @generated from enum value: PROPERTY_STATUS_REMOVED = 3;
+   */
+  REMOVED = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.PropertyStatus.
+ */
+export const PropertyStatusSchema: GenEnum<PropertyStatus> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_property, 1);
+
+/**
+ * Event-hall guest capacity bucket.
  *
- * @generated from message cribspace.v1.Unit
+ * @generated from enum cribspace.v1.CapacityRange
  */
-export type Unit = Message<"cribspace.v1.Unit"> & {
+export enum CapacityRange {
   /**
-   * @generated from field: string id = 1;
+   * @generated from enum value: CAPACITY_RANGE_UNSPECIFIED = 0;
    */
-  id: string;
+  CAPACITY_RANGE_UNSPECIFIED = 0,
 
   /**
-   * @generated from field: string property_id = 2;
+   * @generated from enum value: CAPACITY_RANGE_0_50 = 1;
    */
-  propertyId: string;
+  CAPACITY_RANGE_0_50 = 1,
 
   /**
-   * @generated from field: string name = 3;
+   * @generated from enum value: CAPACITY_RANGE_50_100 = 2;
    */
-  name: string;
+  CAPACITY_RANGE_50_100 = 2,
 
   /**
-   * @generated from field: int32 capacity = 4;
+   * @generated from enum value: CAPACITY_RANGE_100_200 = 3;
    */
-  capacity: number;
+  CAPACITY_RANGE_100_200 = 3,
 
   /**
-   * @generated from field: bool active = 5;
+   * @generated from enum value: CAPACITY_RANGE_200_500 = 4;
    */
-  active: boolean;
-};
+  CAPACITY_RANGE_200_500 = 4,
+
+  /**
+   * @generated from enum value: CAPACITY_RANGE_500_PLUS = 5;
+   */
+  CAPACITY_RANGE_500_PLUS = 5,
+}
 
 /**
- * Describes the message cribspace.v1.Unit.
- * Use `create(UnitSchema)` to create a new message.
+ * Describes the enum cribspace.v1.CapacityRange.
  */
-export const UnitSchema: GenMessage<Unit> = /*@__PURE__*/
-  messageDesc(file_cribspace_v1_property, 2);
-
-/**
- * Availability calendar entry: pending + confirmed stays only, no personal data.
- *
- * @generated from message cribspace.v1.UnitBooking
- */
-export type UnitBooking = Message<"cribspace.v1.UnitBooking"> & {
-  /**
-   * @generated from field: optional string unit_id = 1;
-   */
-  unitId?: string;
-
-  /**
-   * @generated from field: optional string check_in_date = 2;
-   */
-  checkInDate?: string;
-
-  /**
-   * @generated from field: optional string check_out_date = 3;
-   */
-  checkOutDate?: string;
-
-  /**
-   * @generated from field: string status = 4;
-   */
-  status: string;
-};
-
-/**
- * Describes the message cribspace.v1.UnitBooking.
- * Use `create(UnitBookingSchema)` to create a new message.
- */
-export const UnitBookingSchema: GenMessage<UnitBooking> = /*@__PURE__*/
-  messageDesc(file_cribspace_v1_property, 3);
+export const CapacityRangeSchema: GenEnum<CapacityRange> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_property, 2);
 
