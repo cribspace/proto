@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "google/protobuf/duration.proto";
+
+// Reason identifies a specific failure a client can branch on. Values map
+// 1:1 to fault.Code constants (see reasons in proto.go).
+enum Reason {
+  REASON_UNSPECIFIED = 0;
+  REASON_INVALID_CREDENTIALS = 1;
+  REASON_USER_BANNED = 2;
+  REASON_NO_PROFILE = 3;
+  REASON_NOT_ALLOWED = 4;
+}
+
+// Rule is the validation rule a field failed. Values map 1:1 to fault.Rule.
+enum Rule {
+  RULE_UNSPECIFIED = 0;
+  RULE_UUID = 1;
+  RULE_REQUIRED = 2;
+  RULE_EMAIL = 3;
+  RULE_MAX_AGE = 4;
+  RULE_MIN_AGE = 5;
+  RULE_EXISTS = 6;
+  RULE_NOT_SELF = 7;
+  RULE_ENABLED = 8;
+  RULE_INVALID = 9;
+  RULE_RANGE = 10;
+  RULE_MIN_LENGTH = 11;
+  RULE_MAX_LENGTH = 12;
+  RULE_ALREADY_FRIENDS = 13;
+  RULE_NOT_PENDING = 14;
+  RULE_NOT_RECIPIENT = 15;
+  RULE_NOT_SENDER = 16;
+}
+
+message FieldViolation {
+  string field = 1;
+  Rule rule = 2;
+  string arg = 3; // the rule's argument, e.g. "18" for MIN_AGE
+}
+
+message RetryInfo {
+  google.protobuf.Duration retry_after = 1;
+}
+
+message Detail {
+  oneof detail {
+    FieldViolation violation = 1;
+    RetryInfo retry_info = 2;
+  }
+}
+
+message Error {
+  Reason reason = 1; // the client translates from this
+  repeated Detail details = 3;
+  reserved 2; // was: string message
+}
