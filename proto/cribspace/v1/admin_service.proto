@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/verification.proto";
+
+// Every procedure requires role=admin, enforced by an interceptor, not the UI.
+service AdminService {
+  rpc GetStats(GetStatsRequest) returns (GetStatsResponse);
+  rpc ListVerifications(ListVerificationsRequest) returns (ListVerificationsResponse);
+  rpc ReviewVerification(ReviewVerificationRequest) returns (ReviewVerificationResponse); // approve sets users.verified_agent in the same tx
+  rpc ListReports(ListReportsRequest) returns (ListReportsResponse);
+  rpc UpdateReport(UpdateReportRequest) returns (UpdateReportResponse);
+}
+
+message GetStatsRequest {}
+message GetStatsResponse {
+  AdminStats stats = 1;
+}
+
+message ListVerificationsRequest {
+  string status = 1; // empty = all
+}
+message ListVerificationsResponse {
+  repeated Verification items = 1;
+}
+
+message ReviewVerificationRequest {
+  string id = 1;
+  string status = 2; // approved | rejected
+  string notes = 3; // required when rejected
+}
+message ReviewVerificationResponse {
+  Verification verification = 1;
+}
+
+message ListReportsRequest {
+  string status = 1; // empty = all
+}
+message ListReportsResponse {
+  repeated Report items = 1;
+}
+
+message UpdateReportRequest {
+  string id = 1;
+  string status = 2; // resolved | dismissed
+}
+message UpdateReportResponse {}

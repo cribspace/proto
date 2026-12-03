@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+// Conventions for every file in this package:
+//  * Money is int64 NAIRA. Never strings like "₦350,000".
+//  * Dates are strings "YYYY-MM-DD", times are "HH:MM", instants are Timestamp.
+//  * Enum-like fields are plain strings (values in comments) so JSON keeps the old Supabase values,
+//    e.g. "service-apartment". Validate in handlers.
+//  * `optional` = nullable column.
+//  * Entities live in <name>.proto; each service has its own <name>_service.proto.
+//  * Every RPC has its own <Rpc>Request and <Rpc>Response (buf STANDARD lint).
+
+message User {
+  string id = 1;
+  optional string email = 2; // only returned to self and admins
+  string display_name = 3;
+  optional string avatar_url = 4;
+  optional string role_label = 5;
+  optional string phone = 6; // only to self, or to a conversation partner
+  optional string bio = 7;
+  string role = 8; // user | agent | admin
+  bool verified_agent = 9;
+}
+
+message AgentProfile {
+  User user = 1;
+  int32 property_count = 2;
+  int32 review_count = 3;
+  double avg_rating = 4;
+  int32 conversation_count = 5;
+}
+
+message AuthSession {
+  string access_token = 1;
+  string refresh_token = 2;
+  int32 expires_in = 3;
+  User user = 4;
+}

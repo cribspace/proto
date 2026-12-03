@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/property.proto";
+
+// All procedures require sign-in. Add and remove are idempotent.
+service FavoriteService {
+  rpc ListFavorites(ListFavoritesRequest) returns (ListFavoritesResponse);
+  rpc AddFavorite(AddFavoriteRequest) returns (AddFavoriteResponse);
+  rpc RemoveFavorite(RemoveFavoriteRequest) returns (RemoveFavoriteResponse);
+}
+
+message ListFavoritesRequest {}
+message ListFavoritesResponse {
+  repeated Property items = 1;
+}
+
+message AddFavoriteRequest {
+  string property_id = 1;
+}
+message AddFavoriteResponse {}
+
+message RemoveFavoriteRequest {
+  string property_id = 1;
+}
+message RemoveFavoriteResponse {}

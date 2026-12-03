@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/property.proto";
+import "google/protobuf/timestamp.proto";
+
+message Booking {
+  string id = 1;
+  string property_id = 2;
+  string user_id = 3;
+  string agent_id = 4;
+  optional string unit_id = 5;
+  string status = 6; // pending | confirmed | cancelled | completed
+  string booking_date = 7;
+  string booking_time = 8;
+  optional string check_in_date = 9;
+  optional string check_out_date = 10;
+  optional string note = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  optional Property property = 14; // the Bookings page reads title, image_url, location, city
+}

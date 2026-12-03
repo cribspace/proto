@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/property.proto";
+import "google/protobuf/timestamp.proto";
+
+// Matching runs inside PropertyService.CreateProperty with the exact rules of the old
+// match_property_alerts trigger: location substring (location/city/state), budget range on the
+// integer price, type equal (case-insensitive), beds EQUAL when both set, never the lister, insert-only.
+message AlertInput {
+  optional string location = 1;
+  optional int64 min_budget = 2;
+  optional int64 max_budget = 3;
+  optional string property_type = 4;
+  optional int32 beds = 5;
+  optional bool active = 6;
+}
+
+message Alert {
+  string id = 1;
+  optional string location = 2;
+  optional int64 min_budget = 3;
+  optional int64 max_budget = 4;
+  optional string property_type = 5;
+  optional int32 beds = 6;
+  bool active = 7;
+}
+
+message AlertNotification {
+  string id = 1;
+  string alert_id = 2;
+  string user_id = 3;
+  string property_id = 4;
+  bool read = 5;
+  google.protobuf.Timestamp created_at = 6;
+  optional Property property = 7;
+}

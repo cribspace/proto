@@ -1,0 +1,25 @@
+version: v2
+clean: true
+
+managed:
+  enabled: true
+  disable:
+    - module: buf.build/bufbuild/protovalidate
+      file_option: go_package_prefix
+  override:
+    - file_option: go_package_prefix
+      value: github.com/cribspace/proto/gen/go
+
+inputs:
+  - directory: .
+
+plugins:
+  - local: [go, tool, protoc-gen-go]
+    out: gen/go
+    opt: [paths=source_relative]
+  - local: [go, tool, protoc-gen-connect-go]
+    out: gen/go
+    opt: [paths=source_relative]
+  - local: [bunx, protoc-gen-es]
+    out: gen/ts
+    opt: [target=ts, import_extension=none]

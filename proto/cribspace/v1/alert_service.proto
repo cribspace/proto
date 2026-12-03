@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/alert.proto";
+
+// All procedures require sign-in and act only on the caller's own rows.
+service AlertService {
+  rpc ListAlerts(ListAlertsRequest) returns (ListAlertsResponse);
+  rpc CreateAlert(CreateAlertRequest) returns (CreateAlertResponse);
+  rpc UpdateAlert(UpdateAlertRequest) returns (UpdateAlertResponse);
+  rpc DeleteAlert(DeleteAlertRequest) returns (DeleteAlertResponse);
+  rpc ListNotifications(ListNotificationsRequest) returns (ListNotificationsResponse);
+  rpc MarkNotificationRead(MarkNotificationReadRequest) returns (MarkNotificationReadResponse);
+  rpc MarkAllNotificationsRead(MarkAllNotificationsReadRequest) returns (MarkAllNotificationsReadResponse);
+}
+
+message ListAlertsRequest {}
+message ListAlertsResponse {
+  repeated Alert items = 1;
+}
+
+message CreateAlertRequest {
+  AlertInput input = 1;
+}
+message CreateAlertResponse {
+  Alert alert = 1;
+}
+
+message UpdateAlertRequest {
+  string id = 1;
+  AlertInput input = 2;
+}
+message UpdateAlertResponse {
+  Alert alert = 1;
+}
+
+message DeleteAlertRequest {
+  string id = 1;
+}
+message DeleteAlertResponse {}
+
+message ListNotificationsRequest {}
+message ListNotificationsResponse {
+  repeated AlertNotification items = 1;
+}
+
+message MarkNotificationReadRequest {
+  string id = 1;
+}
+message MarkNotificationReadResponse {}
+
+message MarkAllNotificationsReadRequest {}
+message MarkAllNotificationsReadResponse {}

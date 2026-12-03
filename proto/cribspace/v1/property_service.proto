@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/property.proto";
+
+service PropertyService {
+  // Public
+  rpc ListProperties(ListPropertiesRequest) returns (ListPropertiesResponse);
+  rpc ListNearby(ListNearbyRequest) returns (ListNearbyResponse);
+  rpc GetProperty(GetPropertyRequest) returns (GetPropertyResponse);
+  rpc CompareProperties(ComparePropertiesRequest) returns (ComparePropertiesResponse); // max 4 ids
+
+  // Agent, owner only. agent_id always comes from the token, never the request.
+  rpc CreateProperty(CreatePropertyRequest) returns (CreatePropertyResponse); // also runs alert matching
+  rpc UpdateProperty(UpdatePropertyRequest) returns (UpdatePropertyResponse);
+  rpc DeleteProperty(DeletePropertyRequest) returns (DeletePropertyResponse); // soft delete
+  rpc ListMyProperties(ListMyPropertiesRequest) returns (ListMyPropertiesResponse);
+
+  // Any signed-in user
+  rpc ReportProperty(ReportPropertyRequest) returns (ReportPropertyResponse);
+}
+
+message ListPropertiesRequest {
+  string q = 1;
+  string type = 2;
+  string state = 3;
+  string city = 4;
+  string capacity = 5;
+  optional int64 min_price = 6;
+  optional int64 max_price = 7;
+  optional int32 beds = 8;
+  string agent_id = 9;
+  optional bool featured = 10;
+  string sort = 11; // newest | price_low | price_high | size_large | size_small
+  string cursor = 12;
+  int32 limit = 13; // 0 = return all (what the app does today); add paging after launch
+}
+message ListPropertiesResponse {
+  repeated Property items = 1;
+  string next_cursor = 2;
+}
+
+message ListNearbyRequest {
+  double lat = 1;
+  double lng = 2;
+  double radius_km = 3; // default 10
+  string type = 4;
+}
+message ListNearbyResponse {
+  repeated Property items = 1;
+}
+
+message GetPropertyRequest {
+  string id = 1;
+}
+message GetPropertyResponse {
+  Property property = 1;
+}
+
+message ComparePropertiesRequest {
+  repeated string ids = 1;
+}
+message ComparePropertiesResponse {
+  repeated Property items = 1;
+}
+
+message CreatePropertyRequest {
+  PropertyInput input = 1;
+}
+message CreatePropertyResponse {
+  Property property = 1;
+}
+
+message UpdatePropertyRequest {
+  string id = 1;
+  PropertyInput input = 2;
+}
+message UpdatePropertyResponse {
+  Property property = 1;
+}
+
+message DeletePropertyRequest {
+  string id = 1;
+}
+message DeletePropertyResponse {}
+
+message ListMyPropertiesRequest {}
+message ListMyPropertiesResponse {
+  repeated Property items = 1;
+}
+
+message ReportPropertyRequest {
+  string property_id = 1;
+  string reason = 2;
+  string details = 3;
+}
+message ReportPropertyResponse {}

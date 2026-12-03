@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/user.proto";
+import "google/protobuf/timestamp.proto";
+
+message Property {
+  string id = 1;
+  string agent_id = 2;
+  string title = 3;
+  string type = 4; // rental | hotel | service-apartment | sale | event-hall | office
+  int64 price = 5;
+  string price_label = 6;
+  string description = 7;
+  string location = 8;
+  string city = 9;
+  string state = 10;
+  optional int32 beds = 11;
+  optional int32 baths = 12;
+  int32 sqft = 13;
+  repeated string amenities = 14;
+  repeated string services = 15;
+  repeated string house_rules = 16;
+  optional string capacity = 17; // 0-50 | 50-100 | 100-200 | 200-500 | 500+
+  double lat = 18;
+  double lng = 19;
+  optional string image_url = 20;
+  repeated string images = 21;
+  optional string video_url = 22;
+  optional int64 agency_fee = 23;
+  optional int64 legal_fee = 24;
+  optional int64 caution_fee = 25;
+  optional int64 service_fee = 26;
+  optional string available_from = 27;
+  optional string available_to = 28;
+  optional string tour_3d_url = 29;
+  optional string floor_plan_url = 30;
+  bool featured = 31;
+  bool verified = 32;
+  string status = 33; // active | inactive | removed
+  google.protobuf.Timestamp created_at = 34;
+  optional User agent_profile = 35; // embedded on get/list, replaces the profiles join
+  optional bool is_favorite = 36;
+}
+
+message PropertyInput {
+  string title = 1;
+  string type = 2;
+  int64 price = 3;
+  string price_label = 4;
+  string description = 5;
+  string location = 6;
+  string city = 7;
+  string state = 8;
+  optional int32 beds = 9;
+  optional int32 baths = 10;
+  int32 sqft = 11;
+  repeated string amenities = 12;
+  repeated string services = 13;
+  repeated string house_rules = 14;
+  optional string capacity = 15;
+  double lat = 16;
+  double lng = 17;
+  repeated string images = 18; // max 6; keys/URLs from UploadService.PresignUpload
+  optional string video_url = 19;
+  optional int64 agency_fee = 20;
+  optional int64 legal_fee = 21;
+  optional int64 caution_fee = 22;
+  optional int64 service_fee = 23;
+  optional string available_from = 24;
+  optional string available_to = 25;
+  optional string tour_3d_url = 26;
+  optional string floor_plan_url = 27;
+  optional bool featured = 28; // admin only; ignored otherwise
+}
+
+// property_units: name, capacity (default 2), active.
+message Unit {
+  string id = 1;
+  string property_id = 2;
+  string name = 3;
+  int32 capacity = 4;
+  bool active = 5;
+}
+
+// Availability calendar entry: pending + confirmed stays only, no personal data.
+message UnitBooking {
+  optional string unit_id = 1;
+  optional string check_in_date = 2;
+  optional string check_out_date = 3;
+  string status = 4;
+}

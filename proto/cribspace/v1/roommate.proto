@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+// Compatibility scoring stays client-side (computeCompatibility in useRoommates), so it is not modelled here.
+message RoommateInput {
+  string goal = 1; // need_room | have_room
+  string title = 2;
+  string bio = 3;
+  string location = 4;
+  string city = 5;
+  string state = 6;
+  optional int64 budget_min = 7;
+  optional int64 budget_max = 8;
+  optional string move_in_date = 9;
+  optional string gender = 10;
+  optional string gender_preference = 11;
+  string age_range = 12;
+  string occupation = 13;
+  string smoking = 14; // no | outside | yes
+  string pets = 15; // no | have | ok
+  string noise_level = 16; // quiet | moderate | loud
+  string sleep_schedule = 17; // early | normal | late
+  string cleanliness = 18; // very | moderate | relaxed
+  optional string social_type = 19;
+  optional string visitors_policy = 20;
+  string partying = 21; // no | sometimes | yes
+  string diet = 22;
+  string religion = 23;
+  string whatsapp_number = 24;
+  optional bool active = 25;
+}
+
+message RoommateProfile {
+  message Owner {
+    optional string display_name = 1;
+    optional string avatar_url = 2;
+  }
+
+  string id = 1;
+  string user_id = 2;
+  RoommateInput input = 3;
+  optional Owner profile = 4;
+}

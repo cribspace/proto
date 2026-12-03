@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/user.proto";
+
+// Public procedures: SignUp, Login, GoogleLogin, Refresh. Everything else needs
+// `Authorization: Bearer <access_token>` (auth interceptor).
+service AuthService {
+  rpc SignUp(SignUpRequest) returns (SignUpResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc GoogleLogin(GoogleLoginRequest) returns (GoogleLoginResponse);
+  rpc Refresh(RefreshRequest) returns (RefreshResponse);
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+}
+
+message SignUpRequest {
+  string email = 1;
+  string password = 2; // min 8
+  string display_name = 3;
+  string role = 4; // "user" | "agent" only. "admin" is rejected (closes the old signup-as-admin hole).
+  optional string phone = 5;
+}
+message SignUpResponse {
+  AuthSession session = 1;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+message LoginResponse {
+  AuthSession session = 1;
+}
+
+message GoogleLoginRequest {
+  string id_token = 1; // verified server-side against Google
+}
+message GoogleLoginResponse {
+  AuthSession session = 1;
+}
+
+message RefreshRequest {
+  string refresh_token = 1;
+}
+message RefreshResponse {
+  AuthSession session = 1;
+}
+
+message LogoutRequest {
+  string refresh_token = 1;
+}
+message LogoutResponse {}

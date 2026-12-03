@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/roommate.proto";
+
+service RoommateService {
+  rpc ListRoommates(ListRoommatesRequest) returns (ListRoommatesResponse); // public, active profiles only
+  rpc GetMyProfile(GetMyProfileRequest) returns (GetMyProfileResponse); // NOT_FOUND if none
+  rpc UpsertMyProfile(UpsertMyProfileRequest) returns (UpsertMyProfileResponse); // one per user
+  rpc DeleteMyProfile(DeleteMyProfileRequest) returns (DeleteMyProfileResponse);
+}
+
+message ListRoommatesRequest {
+  string location = 1; // ilike on location, city or state
+  optional int64 budget_max = 2; // matches profiles whose budget_min <= this
+  string gender = 3;
+  string occupation = 4;
+}
+message ListRoommatesResponse {
+  repeated RoommateProfile items = 1;
+}
+
+message GetMyProfileRequest {}
+message GetMyProfileResponse {
+  RoommateProfile profile = 1;
+}
+
+message UpsertMyProfileRequest {
+  RoommateInput input = 1;
+}
+message UpsertMyProfileResponse {
+  RoommateProfile profile = 1;
+}
+
+message DeleteMyProfileRequest {}
+message DeleteMyProfileResponse {}

@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/user.proto";
+import "google/protobuf/timestamp.proto";
+
+message Verification {
+  string id = 1;
+  string user_id = 2;
+  string id_type = 3; // nin | international_passport
+  string status = 4; // pending | approved | rejected
+  optional string admin_notes = 5;
+  google.protobuf.Timestamp submitted_at = 6;
+  optional google.protobuf.Timestamp reviewed_at = 7;
+  optional string reviewed_by = 8;
+  string document_url = 9; // admin only: short-lived signed URL, never the raw key
+  optional User profile = 10;
+}
+
+message Report {
+  string id = 1;
+  string property_id = 2;
+  string user_id = 3;
+  string reason = 4;
+  optional string details = 5;
+  string status = 6; // pending | resolved | dismissed
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message AdminStats {
+  int32 users = 1;
+  int32 properties = 2;
+  int32 agents = 3;
+  int32 pending_verifications = 4;
+  int32 pending_reports = 5;
+}

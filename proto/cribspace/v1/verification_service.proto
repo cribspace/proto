@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/verification.proto";
+
+// Agents only.
+service VerificationService {
+  rpc SubmitVerification(SubmitVerificationRequest) returns (SubmitVerificationResponse); // one pending at a time
+  rpc GetMyVerification(GetMyVerificationRequest) returns (GetMyVerificationResponse); // NOT_FOUND if none
+}
+
+message SubmitVerificationRequest {
+  string id_type = 1; // nin | international_passport
+  string document_key = 2; // key from PresignUpload(purpose=verification_doc)
+}
+message SubmitVerificationResponse {
+  Verification verification = 1;
+}
+
+message GetMyVerificationRequest {}
+message GetMyVerificationResponse {
+  Verification verification = 1;
+}

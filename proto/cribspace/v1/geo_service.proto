@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+service GeoService {
+  // Replaces edge function geocode-address (it went through Lovable's gateway).
+  // Call Google Geocoding directly with region=ng.
+  rpc Geocode(GeocodeRequest) returns (GeocodeResponse);
+  // OPTIONAL. Replaces edge function redesign-room. Confirm with the client first. Needs your own Gemini key.
+  rpc RedesignRoom(RedesignRoomRequest) returns (RedesignRoomResponse);
+}
+
+message GeocodeRequest {
+  string address = 1; // 3-200 chars
+}
+message GeocodeResponse {
+  optional double lat = 1;
+  optional double lng = 2;
+  optional string formatted_address = 3;
+}
+
+message RedesignRoomRequest {
+  string image_url = 1;
+  string style = 2; // Modern | Scandinavian | Industrial | Bohemian | Luxury | Traditional
+}
+message RedesignRoomResponse {
+  string image_url = 1;
+}

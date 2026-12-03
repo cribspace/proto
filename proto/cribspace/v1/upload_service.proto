@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+// The client PUTs the file straight to object storage (S3/R2) using the presigned URL.
+service UploadService {
+  rpc PresignUpload(PresignUploadRequest) returns (PresignUploadResponse);
+  rpc GetSignedUrl(GetSignedUrlRequest) returns (GetSignedUrlResponse); // private objects, owner or admin, 5 min
+}
+
+message PresignUploadRequest {
+  string purpose = 1; // property_image | property_video | chat_image | verification_doc | avatar
+  string content_type = 2;
+  int64 size_bytes = 3; // limits: images 5MB, video 50MB, enforced here
+  string filename = 4;
+}
+message PresignUploadResponse {
+  string upload_url = 1;
+  string key = 2;
+  string public_url = 3; // empty for private purposes
+}
+
+message GetSignedUrlRequest {
+  string key = 1;
+}
+message GetSignedUrlResponse {
+  string url = 1;
+}

@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/conversation.proto";
+
+// All procedures require sign-in and a participant check.
+service MessagingService {
+  rpc StartConversation(StartConversationRequest) returns (StartConversationResponse); // get-or-create, then posts the first message
+  rpc ListConversations(ListConversationsRequest) returns (ListConversationsResponse); // newest activity first
+  rpc GetConversation(GetConversationRequest) returns (GetConversationResponse);
+  rpc ListMessages(ListMessagesRequest) returns (ListMessagesResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse); // also sets conversation.last_message_text/at
+  rpc MarkRead(MarkReadRequest) returns (MarkReadResponse); // marks the OTHER side's messages read
+  rpc GetUnreadCount(GetUnreadCountRequest) returns (GetUnreadCountResponse);
+  // Replaces Supabase realtime (postgres_changes). Client invalidates queries on each event.
+  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+}
+
+message StartConversationRequest {
+  string property_id = 1;
+  string agent_id = 2;
+  string initial_message = 3;
+}
+message StartConversationResponse {
+  string conversation_id = 1;
+}
+
+message ListConversationsRequest {}
+message ListConversationsResponse {
+  repeated Conversation items = 1;
+}
+
+message GetConversationRequest {
+  string id = 1;
+}
+message GetConversationResponse {
+  Conversation conversation = 1;
+}
+
+message ListMessagesRequest {
+  string conversation_id = 1;
+  string before = 2; // cursor; empty = latest
+  int32 limit = 3;
+}
+message ListMessagesResponse {
+  repeated Message items = 1;
+}
+
+message SendMessageRequest {
+  string conversation_id = 1;
+  string content = 2;
+  optional string image_url = 3; // content or image required
+}
+message SendMessageResponse {
+  Message message = 1;
+}
+
+message MarkReadRequest {
+  string conversation_id = 1;
+}
+message MarkReadResponse {}
+
+message GetUnreadCountRequest {}
+message GetUnreadCountResponse {
+  int32 count = 1;
+}
+
+message SubscribeRequest {}
+message SubscribeResponse {
+  Event event = 1;
+}

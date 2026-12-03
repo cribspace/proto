@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/booking.proto";
+
+service BookingService {
+  rpc CreateBooking(CreateBookingRequest) returns (CreateBookingResponse);
+  rpc ListMyBookings(ListMyBookingsRequest) returns (ListMyBookingsResponse);
+  rpc ListAgentBookings(ListAgentBookingsRequest) returns (ListAgentBookingsResponse); // bookings on the agent's properties
+  rpc CancelBooking(CancelBookingRequest) returns (CancelBookingResponse); // owner; hard delete, as the app does today
+  rpc UpdateBookingStatus(UpdateBookingStatusRequest) returns (UpdateBookingStatusResponse); // agent of that property; no UI yet, build last
+}
+
+message CreateBookingRequest {
+  string property_id = 1; // user_id and agent_id are derived server-side, never accepted
+  optional string unit_id = 2;
+  string booking_date = 3; // YYYY-MM-DD (always sent today, stays included)
+  string booking_time = 4; // HH:MM
+  optional string check_in_date = 5;
+  optional string check_out_date = 6; // must be after check_in_date
+  optional string note = 7;
+}
+message CreateBookingResponse {
+  Booking booking = 1;
+}
+
+message ListMyBookingsRequest {}
+message ListMyBookingsResponse {
+  repeated Booking items = 1;
+}
+
+message ListAgentBookingsRequest {}
+message ListAgentBookingsResponse {
+  repeated Booking items = 1;
+}
+
+message CancelBookingRequest {
+  string id = 1;
+}
+message CancelBookingResponse {}
+
+message UpdateBookingStatusRequest {
+  string id = 1;
+  string status = 2; // confirmed | cancelled | completed
+}
+message UpdateBookingStatusResponse {
+  Booking booking = 1;
+}

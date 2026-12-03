@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package cribspace.v1;
+
+import "cribspace/v1/review.proto";
+
+service ReviewService {
+  rpc ListAgentReviews(ListAgentReviewsRequest) returns (ListAgentReviewsResponse); // public
+  rpc UpsertReview(UpsertReviewRequest) returns (UpsertReviewResponse); // one per (reviewer, agent, property)
+  rpc DeleteReview(DeleteReviewRequest) returns (DeleteReviewResponse); // own review only
+}
+
+message ListAgentReviewsRequest {
+  string agent_id = 1;
+}
+message ListAgentReviewsResponse {
+  repeated Review items = 1;
+  double average_rating = 2;
+  int32 total_reviews = 3;
+}
+
+message UpsertReviewRequest {
+  string agent_id = 1; // cannot be yourself
+  optional string property_id = 2;
+  int32 rating = 3;
+  optional string comment = 4;
+}
+message UpsertReviewResponse {
+  Review review = 1;
+}
+
+message DeleteReviewRequest {
+  string id = 1;
+}
+message DeleteReviewResponse {}
