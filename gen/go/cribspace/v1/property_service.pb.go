@@ -7,7 +7,7 @@
 package cribspacev1
 
 import (
-	_type "github.com/cribspace/proto/gen/go/google/type"
+	latlng "google.golang.org/genproto/googleapis/type/latlng"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -274,7 +274,7 @@ func (x *ListPropertiesResponse) GetNextCursor() string {
 
 type ListNearbyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Center        *_type.LatLng          `protobuf:"bytes,1,opt,name=center,proto3" json:"center,omitempty"`
+	Center        *latlng.LatLng         `protobuf:"bytes,1,opt,name=center,proto3" json:"center,omitempty"`
 	RadiusKm      float64                `protobuf:"fixed64,3,opt,name=radius_km,json=radiusKm,proto3" json:"radius_km,omitempty"`       // default 10
 	Type          PropertyType           `protobuf:"varint,4,opt,name=type,proto3,enum=cribspace.v1.PropertyType" json:"type,omitempty"` // UNSPECIFIED = any
 	unknownFields protoimpl.UnknownFields
@@ -311,7 +311,7 @@ func (*ListNearbyRequest) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_property_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *ListNearbyRequest) GetCenter() *_type.LatLng {
+func (x *ListNearbyRequest) GetCenter() *latlng.LatLng {
 	if x != nil {
 		return x.Center
 	}
@@ -1116,7 +1116,7 @@ var file_cribspace_v1_property_service_proto_goTypes = []any{
 	(PropertyType)(0),                 // 19: cribspace.v1.PropertyType
 	(CapacityRange)(0),                // 20: cribspace.v1.CapacityRange
 	(*Property)(nil),                  // 21: cribspace.v1.Property
-	(*_type.LatLng)(nil),              // 22: google.type.LatLng
+	(*latlng.LatLng)(nil),             // 22: google.type.LatLng
 	(*PropertyInput)(nil),             // 23: cribspace.v1.PropertyInput
 }
 var file_cribspace_v1_property_service_proto_depIdxs = []int32{

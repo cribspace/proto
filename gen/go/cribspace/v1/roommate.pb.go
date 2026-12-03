@@ -7,7 +7,7 @@
 package cribspacev1
 
 import (
-	_type "github.com/cribspace/proto/gen/go/google/type"
+	date "google.golang.org/genproto/googleapis/type/date"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -394,7 +394,7 @@ type RoommateInput struct {
 	State            string                 `protobuf:"bytes,6,opt,name=state,proto3" json:"state,omitempty"`
 	BudgetMin        *int64                 `protobuf:"varint,7,opt,name=budget_min,json=budgetMin,proto3,oneof" json:"budget_min,omitempty"`
 	BudgetMax        *int64                 `protobuf:"varint,8,opt,name=budget_max,json=budgetMax,proto3,oneof" json:"budget_max,omitempty"`
-	MoveInDate       *_type.Date            `protobuf:"bytes,9,opt,name=move_in_date,json=moveInDate,proto3" json:"move_in_date,omitempty"`
+	MoveInDate       *date.Date             `protobuf:"bytes,9,opt,name=move_in_date,json=moveInDate,proto3" json:"move_in_date,omitempty"`
 	Gender           *string                `protobuf:"bytes,10,opt,name=gender,proto3,oneof" json:"gender,omitempty"`                                             // TODO: enum, values not specified
 	GenderPreference *string                `protobuf:"bytes,11,opt,name=gender_preference,json=genderPreference,proto3,oneof" json:"gender_preference,omitempty"` // TODO: enum, values not specified
 	AgeRange         string                 `protobuf:"bytes,12,opt,name=age_range,json=ageRange,proto3" json:"age_range,omitempty"`                               // TODO: enum or min/max ints, values not specified
@@ -501,7 +501,7 @@ func (x *RoommateInput) GetBudgetMax() int64 {
 	return 0
 }
 
-func (x *RoommateInput) GetMoveInDate() *_type.Date {
+func (x *RoommateInput) GetMoveInDate() *date.Date {
 	if x != nil {
 		return x.MoveInDate
 	}
@@ -860,7 +860,7 @@ var file_cribspace_v1_roommate_proto_goTypes = []any{
 	(*RoommateInput)(nil),         // 7: cribspace.v1.RoommateInput
 	(*RoommateProfile)(nil),       // 8: cribspace.v1.RoommateProfile
 	(*RoommateProfile_Owner)(nil), // 9: cribspace.v1.RoommateProfile.Owner
-	(*_type.Date)(nil),            // 10: google.type.Date
+	(*date.Date)(nil),             // 10: google.type.Date
 }
 var file_cribspace_v1_roommate_proto_depIdxs = []int32{
 	0,  // 0: cribspace.v1.RoommateInput.goal:type_name -> cribspace.v1.RoommateGoal

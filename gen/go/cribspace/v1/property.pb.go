@@ -7,7 +7,8 @@
 package cribspacev1
 
 import (
-	_type "github.com/cribspace/proto/gen/go/google/type"
+	date "google.golang.org/genproto/googleapis/type/date"
+	latlng "google.golang.org/genproto/googleapis/type/latlng"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -214,7 +215,7 @@ type Property struct {
 	Services      []string               `protobuf:"bytes,15,rep,name=services,proto3" json:"services,omitempty"`
 	HouseRules    []string               `protobuf:"bytes,16,rep,name=house_rules,json=houseRules,proto3" json:"house_rules,omitempty"`
 	Capacity      CapacityRange          `protobuf:"varint,17,opt,name=capacity,proto3,enum=cribspace.v1.CapacityRange" json:"capacity,omitempty"` // event halls only, otherwise UNSPECIFIED
-	Coordinates   *_type.LatLng          `protobuf:"bytes,18,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
+	Coordinates   *latlng.LatLng         `protobuf:"bytes,18,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
 	ImageUrl      *string                `protobuf:"bytes,20,opt,name=image_url,json=imageUrl,proto3,oneof" json:"image_url,omitempty"`
 	Images        []string               `protobuf:"bytes,21,rep,name=images,proto3" json:"images,omitempty"`
 	VideoUrl      *string                `protobuf:"bytes,22,opt,name=video_url,json=videoUrl,proto3,oneof" json:"video_url,omitempty"`
@@ -222,8 +223,8 @@ type Property struct {
 	LegalFee      *int64                 `protobuf:"varint,24,opt,name=legal_fee,json=legalFee,proto3,oneof" json:"legal_fee,omitempty"`
 	CautionFee    *int64                 `protobuf:"varint,25,opt,name=caution_fee,json=cautionFee,proto3,oneof" json:"caution_fee,omitempty"`
 	ServiceFee    *int64                 `protobuf:"varint,26,opt,name=service_fee,json=serviceFee,proto3,oneof" json:"service_fee,omitempty"`
-	AvailableFrom *_type.Date            `protobuf:"bytes,27,opt,name=available_from,json=availableFrom,proto3" json:"available_from,omitempty"`
-	AvailableTo   *_type.Date            `protobuf:"bytes,28,opt,name=available_to,json=availableTo,proto3" json:"available_to,omitempty"`
+	AvailableFrom *date.Date             `protobuf:"bytes,27,opt,name=available_from,json=availableFrom,proto3" json:"available_from,omitempty"`
+	AvailableTo   *date.Date             `protobuf:"bytes,28,opt,name=available_to,json=availableTo,proto3" json:"available_to,omitempty"`
 	Tour_3DUrl    *string                `protobuf:"bytes,29,opt,name=tour_3d_url,json=tour3dUrl,proto3,oneof" json:"tour_3d_url,omitempty"`
 	FloorPlanUrl  *string                `protobuf:"bytes,30,opt,name=floor_plan_url,json=floorPlanUrl,proto3,oneof" json:"floor_plan_url,omitempty"`
 	Featured      bool                   `protobuf:"varint,31,opt,name=featured,proto3" json:"featured,omitempty"`
@@ -385,7 +386,7 @@ func (x *Property) GetCapacity() CapacityRange {
 	return CapacityRange_CAPACITY_RANGE_UNSPECIFIED
 }
 
-func (x *Property) GetCoordinates() *_type.LatLng {
+func (x *Property) GetCoordinates() *latlng.LatLng {
 	if x != nil {
 		return x.Coordinates
 	}
@@ -441,14 +442,14 @@ func (x *Property) GetServiceFee() int64 {
 	return 0
 }
 
-func (x *Property) GetAvailableFrom() *_type.Date {
+func (x *Property) GetAvailableFrom() *date.Date {
 	if x != nil {
 		return x.AvailableFrom
 	}
 	return nil
 }
 
-func (x *Property) GetAvailableTo() *_type.Date {
+func (x *Property) GetAvailableTo() *date.Date {
 	if x != nil {
 		return x.AvailableTo
 	}
@@ -528,15 +529,15 @@ type PropertyInput struct {
 	Services      []string               `protobuf:"bytes,13,rep,name=services,proto3" json:"services,omitempty"`
 	HouseRules    []string               `protobuf:"bytes,14,rep,name=house_rules,json=houseRules,proto3" json:"house_rules,omitempty"`
 	Capacity      CapacityRange          `protobuf:"varint,15,opt,name=capacity,proto3,enum=cribspace.v1.CapacityRange" json:"capacity,omitempty"`
-	Coordinates   *_type.LatLng          `protobuf:"bytes,16,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
+	Coordinates   *latlng.LatLng         `protobuf:"bytes,16,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
 	Images        []string               `protobuf:"bytes,18,rep,name=images,proto3" json:"images,omitempty"` // max 6; keys/URLs from UploadService.PresignUpload
 	VideoUrl      *string                `protobuf:"bytes,19,opt,name=video_url,json=videoUrl,proto3,oneof" json:"video_url,omitempty"`
 	AgencyFee     *int64                 `protobuf:"varint,20,opt,name=agency_fee,json=agencyFee,proto3,oneof" json:"agency_fee,omitempty"`
 	LegalFee      *int64                 `protobuf:"varint,21,opt,name=legal_fee,json=legalFee,proto3,oneof" json:"legal_fee,omitempty"`
 	CautionFee    *int64                 `protobuf:"varint,22,opt,name=caution_fee,json=cautionFee,proto3,oneof" json:"caution_fee,omitempty"`
 	ServiceFee    *int64                 `protobuf:"varint,23,opt,name=service_fee,json=serviceFee,proto3,oneof" json:"service_fee,omitempty"`
-	AvailableFrom *_type.Date            `protobuf:"bytes,24,opt,name=available_from,json=availableFrom,proto3" json:"available_from,omitempty"`
-	AvailableTo   *_type.Date            `protobuf:"bytes,25,opt,name=available_to,json=availableTo,proto3" json:"available_to,omitempty"`
+	AvailableFrom *date.Date             `protobuf:"bytes,24,opt,name=available_from,json=availableFrom,proto3" json:"available_from,omitempty"`
+	AvailableTo   *date.Date             `protobuf:"bytes,25,opt,name=available_to,json=availableTo,proto3" json:"available_to,omitempty"`
 	Tour_3DUrl    *string                `protobuf:"bytes,26,opt,name=tour_3d_url,json=tour3dUrl,proto3,oneof" json:"tour_3d_url,omitempty"`
 	FloorPlanUrl  *string                `protobuf:"bytes,27,opt,name=floor_plan_url,json=floorPlanUrl,proto3,oneof" json:"floor_plan_url,omitempty"`
 	Featured      *bool                  `protobuf:"varint,28,opt,name=featured,proto3,oneof" json:"featured,omitempty"` // admin only; ignored otherwise
@@ -679,7 +680,7 @@ func (x *PropertyInput) GetCapacity() CapacityRange {
 	return CapacityRange_CAPACITY_RANGE_UNSPECIFIED
 }
 
-func (x *PropertyInput) GetCoordinates() *_type.LatLng {
+func (x *PropertyInput) GetCoordinates() *latlng.LatLng {
 	if x != nil {
 		return x.Coordinates
 	}
@@ -728,14 +729,14 @@ func (x *PropertyInput) GetServiceFee() int64 {
 	return 0
 }
 
-func (x *PropertyInput) GetAvailableFrom() *_type.Date {
+func (x *PropertyInput) GetAvailableFrom() *date.Date {
 	if x != nil {
 		return x.AvailableFrom
 	}
 	return nil
 }
 
-func (x *PropertyInput) GetAvailableTo() *_type.Date {
+func (x *PropertyInput) GetAvailableTo() *date.Date {
 	if x != nil {
 		return x.AvailableTo
 	}
@@ -915,8 +916,8 @@ var file_cribspace_v1_property_proto_goTypes = []any{
 	(CapacityRange)(0),            // 2: cribspace.v1.CapacityRange
 	(*Property)(nil),              // 3: cribspace.v1.Property
 	(*PropertyInput)(nil),         // 4: cribspace.v1.PropertyInput
-	(*_type.LatLng)(nil),          // 5: google.type.LatLng
-	(*_type.Date)(nil),            // 6: google.type.Date
+	(*latlng.LatLng)(nil),         // 5: google.type.LatLng
+	(*date.Date)(nil),             // 6: google.type.Date
 	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
 	(*User)(nil),                  // 8: cribspace.v1.User
 }

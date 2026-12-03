@@ -7,7 +7,7 @@
 package cribspacev1
 
 import (
-	_type "github.com/cribspace/proto/gen/go/google/type"
+	date "google.golang.org/genproto/googleapis/type/date"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -103,8 +103,8 @@ func (x *Unit) GetActive() bool {
 type UnitBooking struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UnitId        *string                `protobuf:"bytes,1,opt,name=unit_id,json=unitId,proto3,oneof" json:"unit_id,omitempty"`
-	CheckInDate   *_type.Date            `protobuf:"bytes,2,opt,name=check_in_date,json=checkInDate,proto3" json:"check_in_date,omitempty"`
-	CheckOutDate  *_type.Date            `protobuf:"bytes,3,opt,name=check_out_date,json=checkOutDate,proto3" json:"check_out_date,omitempty"`
+	CheckInDate   *date.Date             `protobuf:"bytes,2,opt,name=check_in_date,json=checkInDate,proto3" json:"check_in_date,omitempty"`
+	CheckOutDate  *date.Date             `protobuf:"bytes,3,opt,name=check_out_date,json=checkOutDate,proto3" json:"check_out_date,omitempty"`
 	Status        BookingStatus          `protobuf:"varint,4,opt,name=status,proto3,enum=cribspace.v1.BookingStatus" json:"status,omitempty"` // PENDING or CONFIRMED
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -147,14 +147,14 @@ func (x *UnitBooking) GetUnitId() string {
 	return ""
 }
 
-func (x *UnitBooking) GetCheckInDate() *_type.Date {
+func (x *UnitBooking) GetCheckInDate() *date.Date {
 	if x != nil {
 		return x.CheckInDate
 	}
 	return nil
 }
 
-func (x *UnitBooking) GetCheckOutDate() *_type.Date {
+func (x *UnitBooking) GetCheckOutDate() *date.Date {
 	if x != nil {
 		return x.CheckOutDate
 	}
@@ -205,7 +205,7 @@ var file_cribspace_v1_unit_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_cribspace_v1_unit_proto_goTypes = []any{
 	(*Unit)(nil),        // 0: cribspace.v1.Unit
 	(*UnitBooking)(nil), // 1: cribspace.v1.UnitBooking
-	(*_type.Date)(nil),  // 2: google.type.Date
+	(*date.Date)(nil),   // 2: google.type.Date
 	(BookingStatus)(0),  // 3: cribspace.v1.BookingStatus
 }
 var file_cribspace_v1_unit_proto_depIdxs = []int32{

@@ -6,6 +6,8 @@ managed:
   disable:
     - module: buf.build/bufbuild/protovalidate
       file_option: go_package_prefix
+    - module: buf.build/googleapis/googleapis
+      file_option: go_package_prefix
   override:
     - file_option: go_package_prefix
       value: github.com/cribspace/proto/gen/go

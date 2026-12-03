@@ -7,7 +7,7 @@
 package cribspacev1
 
 import (
-	_type "github.com/cribspace/proto/gen/go/google/type"
+	latlng "google.golang.org/genproto/googleapis/type/latlng"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -129,7 +129,7 @@ func (x *GeocodeRequest) GetAddress() string {
 
 type GeocodeResponse struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
-	Coordinates      *_type.LatLng          `protobuf:"bytes,1,opt,name=coordinates,proto3" json:"coordinates,omitempty"` // unset when the address could not be resolved
+	Coordinates      *latlng.LatLng         `protobuf:"bytes,1,opt,name=coordinates,proto3" json:"coordinates,omitempty"` // unset when the address could not be resolved
 	FormattedAddress *string                `protobuf:"bytes,3,opt,name=formatted_address,json=formattedAddress,proto3,oneof" json:"formatted_address,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
@@ -165,7 +165,7 @@ func (*GeocodeResponse) Descriptor() ([]byte, []int) {
 	return file_cribspace_v1_geo_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GeocodeResponse) GetCoordinates() *_type.LatLng {
+func (x *GeocodeResponse) GetCoordinates() *latlng.LatLng {
 	if x != nil {
 		return x.Coordinates
 	}
@@ -325,7 +325,7 @@ var file_cribspace_v1_geo_service_proto_goTypes = []any{
 	(*GeocodeResponse)(nil),      // 2: cribspace.v1.GeocodeResponse
 	(*RedesignRoomRequest)(nil),  // 3: cribspace.v1.RedesignRoomRequest
 	(*RedesignRoomResponse)(nil), // 4: cribspace.v1.RedesignRoomResponse
-	(*_type.LatLng)(nil),         // 5: google.type.LatLng
+	(*latlng.LatLng)(nil),        // 5: google.type.LatLng
 }
 var file_cribspace_v1_geo_service_proto_depIdxs = []int32{
 	5, // 0: cribspace.v1.GeocodeResponse.coordinates:type_name -> google.type.LatLng

@@ -7,7 +7,8 @@
 package cribspacev1
 
 import (
-	_type "github.com/cribspace/proto/gen/go/google/type"
+	date "google.golang.org/genproto/googleapis/type/date"
+	timeofday "google.golang.org/genproto/googleapis/type/timeofday"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -86,10 +87,10 @@ type Booking struct {
 	AgentId       string                 `protobuf:"bytes,4,opt,name=agent_id,json=agentId,proto3" json:"agent_id,omitempty"`
 	UnitId        *string                `protobuf:"bytes,5,opt,name=unit_id,json=unitId,proto3,oneof" json:"unit_id,omitempty"`
 	Status        BookingStatus          `protobuf:"varint,6,opt,name=status,proto3,enum=cribspace.v1.BookingStatus" json:"status,omitempty"`
-	BookingDate   *_type.Date            `protobuf:"bytes,7,opt,name=booking_date,json=bookingDate,proto3" json:"booking_date,omitempty"`
-	BookingTime   *_type.TimeOfDay       `protobuf:"bytes,8,opt,name=booking_time,json=bookingTime,proto3" json:"booking_time,omitempty"` // Africa/Lagos wall-clock time
-	CheckInDate   *_type.Date            `protobuf:"bytes,9,opt,name=check_in_date,json=checkInDate,proto3" json:"check_in_date,omitempty"`
-	CheckOutDate  *_type.Date            `protobuf:"bytes,10,opt,name=check_out_date,json=checkOutDate,proto3" json:"check_out_date,omitempty"`
+	BookingDate   *date.Date             `protobuf:"bytes,7,opt,name=booking_date,json=bookingDate,proto3" json:"booking_date,omitempty"`
+	BookingTime   *timeofday.TimeOfDay   `protobuf:"bytes,8,opt,name=booking_time,json=bookingTime,proto3" json:"booking_time,omitempty"` // Africa/Lagos wall-clock time
+	CheckInDate   *date.Date             `protobuf:"bytes,9,opt,name=check_in_date,json=checkInDate,proto3" json:"check_in_date,omitempty"`
+	CheckOutDate  *date.Date             `protobuf:"bytes,10,opt,name=check_out_date,json=checkOutDate,proto3" json:"check_out_date,omitempty"`
 	Note          *string                `protobuf:"bytes,11,opt,name=note,proto3,oneof" json:"note,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
@@ -170,28 +171,28 @@ func (x *Booking) GetStatus() BookingStatus {
 	return BookingStatus_BOOKING_STATUS_UNSPECIFIED
 }
 
-func (x *Booking) GetBookingDate() *_type.Date {
+func (x *Booking) GetBookingDate() *date.Date {
 	if x != nil {
 		return x.BookingDate
 	}
 	return nil
 }
 
-func (x *Booking) GetBookingTime() *_type.TimeOfDay {
+func (x *Booking) GetBookingTime() *timeofday.TimeOfDay {
 	if x != nil {
 		return x.BookingTime
 	}
 	return nil
 }
 
-func (x *Booking) GetCheckInDate() *_type.Date {
+func (x *Booking) GetCheckInDate() *date.Date {
 	if x != nil {
 		return x.CheckInDate
 	}
 	return nil
 }
 
-func (x *Booking) GetCheckOutDate() *_type.Date {
+func (x *Booking) GetCheckOutDate() *date.Date {
 	if x != nil {
 		return x.CheckOutDate
 	}
@@ -278,8 +279,8 @@ var file_cribspace_v1_booking_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_cribspace_v1_booking_proto_goTypes = []any{
 	(BookingStatus)(0),            // 0: cribspace.v1.BookingStatus
 	(*Booking)(nil),               // 1: cribspace.v1.Booking
-	(*_type.Date)(nil),            // 2: google.type.Date
-	(*_type.TimeOfDay)(nil),       // 3: google.type.TimeOfDay
+	(*date.Date)(nil),             // 2: google.type.Date
+	(*timeofday.TimeOfDay)(nil),   // 3: google.type.TimeOfDay
 	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
 	(*Property)(nil),              // 5: cribspace.v1.Property
 }
