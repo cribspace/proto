@@ -77,7 +77,7 @@ func (Role) EnumDescriptor() ([]byte, []int) {
 type User struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Email         *string                `protobuf:"bytes,2,opt,name=email,proto3,oneof" json:"email,omitempty"` // only returned to self and admins
+	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"` // only returned to self and admins
 	DisplayName   string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	AvatarUrl     *string                `protobuf:"bytes,4,opt,name=avatar_url,json=avatarUrl,proto3,oneof" json:"avatar_url,omitempty"`
 	RoleLabel     *string                `protobuf:"bytes,5,opt,name=role_label,json=roleLabel,proto3,oneof" json:"role_label,omitempty"` // free-text title shown on the profile, not the permission role
@@ -127,8 +127,8 @@ func (x *User) GetId() string {
 }
 
 func (x *User) GetEmail() string {
-	if x != nil && x.Email != nil {
-		return *x.Email
+	if x != nil {
+		return x.Email
 	}
 	return ""
 }
@@ -330,20 +330,19 @@ var File_cribspace_v1_user_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x17cribspace/v1/user.proto\x12\fcribspace.v1\x1a\x1egoogle/protobuf/duration.proto\"\xd7\x02\n" +
+	"\x17cribspace/v1/user.proto\x12\fcribspace.v1\x1a\x1egoogle/protobuf/duration.proto\"\xc8\x02\n" +
 	"\x04User\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
-	"\x05email\x18\x02 \x01(\tH\x00R\x05email\x88\x01\x01\x12!\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\x12!\n" +
 	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12\"\n" +
 	"\n" +
-	"avatar_url\x18\x04 \x01(\tH\x01R\tavatarUrl\x88\x01\x01\x12\"\n" +
+	"avatar_url\x18\x04 \x01(\tH\x00R\tavatarUrl\x88\x01\x01\x12\"\n" +
 	"\n" +
-	"role_label\x18\x05 \x01(\tH\x02R\troleLabel\x88\x01\x01\x12\x19\n" +
-	"\x05phone\x18\x06 \x01(\tH\x03R\x05phone\x88\x01\x01\x12\x15\n" +
-	"\x03bio\x18\a \x01(\tH\x04R\x03bio\x88\x01\x01\x12&\n" +
+	"role_label\x18\x05 \x01(\tH\x01R\troleLabel\x88\x01\x01\x12\x19\n" +
+	"\x05phone\x18\x06 \x01(\tH\x02R\x05phone\x88\x01\x01\x12\x15\n" +
+	"\x03bio\x18\a \x01(\tH\x03R\x03bio\x88\x01\x01\x12&\n" +
 	"\x04role\x18\b \x01(\x0e2\x12.cribspace.v1.RoleR\x04role\x12%\n" +
-	"\x0everified_agent\x18\t \x01(\bR\rverifiedAgentB\b\n" +
-	"\x06_emailB\r\n" +
+	"\x0everified_agent\x18\t \x01(\bR\rverifiedAgentB\r\n" +
 	"\v_avatar_urlB\r\n" +
 	"\v_role_labelB\b\n" +
 	"\x06_phoneB\x06\n" +
