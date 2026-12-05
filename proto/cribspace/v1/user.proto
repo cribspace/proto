@@ -26,7 +26,7 @@ enum Role {
 
 message User {
   string id = 1;
-  optional string email = 2; // only returned to self and admins
+  string email = 2; // only returned to self and admins
   string display_name = 3;
   optional string avatar_url = 4;
   optional string role_label = 5; // free-text title shown on the profile, not the permission role
