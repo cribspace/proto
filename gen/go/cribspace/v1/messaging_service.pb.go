@@ -661,86 +661,6 @@ func (x *GetUnreadCountResponse) GetCount() int32 {
 	return 0
 }
 
-type SubscribeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubscribeRequest) Reset() {
-	*x = SubscribeRequest{}
-	mi := &file_cribspace_v1_messaging_service_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubscribeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubscribeRequest) ProtoMessage() {}
-
-func (x *SubscribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cribspace_v1_messaging_service_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubscribeRequest.ProtoReflect.Descriptor instead.
-func (*SubscribeRequest) Descriptor() ([]byte, []int) {
-	return file_cribspace_v1_messaging_service_proto_rawDescGZIP(), []int{14}
-}
-
-type SubscribeResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Event         *Event                 `protobuf:"bytes,1,opt,name=event,proto3" json:"event,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SubscribeResponse) Reset() {
-	*x = SubscribeResponse{}
-	mi := &file_cribspace_v1_messaging_service_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SubscribeResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SubscribeResponse) ProtoMessage() {}
-
-func (x *SubscribeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cribspace_v1_messaging_service_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SubscribeResponse.ProtoReflect.Descriptor instead.
-func (*SubscribeResponse) Descriptor() ([]byte, []int) {
-	return file_cribspace_v1_messaging_service_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *SubscribeResponse) GetEvent() *Event {
-	if x != nil {
-		return x.Event
-	}
-	return nil
-}
-
 var File_cribspace_v1_messaging_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_messaging_service_proto_rawDesc = "" +
@@ -780,10 +700,7 @@ const file_cribspace_v1_messaging_service_proto_rawDesc = "" +
 	"\x10MarkReadResponse\"\x17\n" +
 	"\x15GetUnreadCountRequest\".\n" +
 	"\x16GetUnreadCountResponse\x12\x14\n" +
-	"\x05count\x18\x01 \x01(\x05R\x05count\"\x12\n" +
-	"\x10SubscribeRequest\">\n" +
-	"\x11SubscribeResponse\x12)\n" +
-	"\x05event\x18\x01 \x01(\v2\x13.cribspace.v1.EventR\x05event2\xe1\x05\n" +
+	"\x05count\x18\x01 \x01(\x05R\x05count2\x91\x05\n" +
 	"\x10MessagingService\x12d\n" +
 	"\x11StartConversation\x12&.cribspace.v1.StartConversationRequest\x1a'.cribspace.v1.StartConversationResponse\x12d\n" +
 	"\x11ListConversations\x12&.cribspace.v1.ListConversationsRequest\x1a'.cribspace.v1.ListConversationsResponse\x12^\n" +
@@ -791,8 +708,7 @@ const file_cribspace_v1_messaging_service_proto_rawDesc = "" +
 	"\fListMessages\x12!.cribspace.v1.ListMessagesRequest\x1a\".cribspace.v1.ListMessagesResponse\x12R\n" +
 	"\vSendMessage\x12 .cribspace.v1.SendMessageRequest\x1a!.cribspace.v1.SendMessageResponse\x12I\n" +
 	"\bMarkRead\x12\x1d.cribspace.v1.MarkReadRequest\x1a\x1e.cribspace.v1.MarkReadResponse\x12[\n" +
-	"\x0eGetUnreadCount\x12#.cribspace.v1.GetUnreadCountRequest\x1a$.cribspace.v1.GetUnreadCountResponse\x12N\n" +
-	"\tSubscribe\x12\x1e.cribspace.v1.SubscribeRequest\x1a\x1f.cribspace.v1.SubscribeResponse0\x01B\xb6\x01\n" +
+	"\x0eGetUnreadCount\x12#.cribspace.v1.GetUnreadCountRequest\x1a$.cribspace.v1.GetUnreadCountResponseB\xb6\x01\n" +
 	"\x10com.cribspace.v1B\x15MessagingServiceProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -807,7 +723,7 @@ func file_cribspace_v1_messaging_service_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_messaging_service_proto_rawDescData
 }
 
-var file_cribspace_v1_messaging_service_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_cribspace_v1_messaging_service_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_cribspace_v1_messaging_service_proto_goTypes = []any{
 	(*StartConversationRequest)(nil),  // 0: cribspace.v1.StartConversationRequest
 	(*StartConversationResponse)(nil), // 1: cribspace.v1.StartConversationResponse
@@ -823,39 +739,33 @@ var file_cribspace_v1_messaging_service_proto_goTypes = []any{
 	(*MarkReadResponse)(nil),          // 11: cribspace.v1.MarkReadResponse
 	(*GetUnreadCountRequest)(nil),     // 12: cribspace.v1.GetUnreadCountRequest
 	(*GetUnreadCountResponse)(nil),    // 13: cribspace.v1.GetUnreadCountResponse
-	(*SubscribeRequest)(nil),          // 14: cribspace.v1.SubscribeRequest
-	(*SubscribeResponse)(nil),         // 15: cribspace.v1.SubscribeResponse
-	(*Conversation)(nil),              // 16: cribspace.v1.Conversation
-	(*Message)(nil),                   // 17: cribspace.v1.Message
-	(*Event)(nil),                     // 18: cribspace.v1.Event
+	(*Conversation)(nil),              // 14: cribspace.v1.Conversation
+	(*Message)(nil),                   // 15: cribspace.v1.Message
 }
 var file_cribspace_v1_messaging_service_proto_depIdxs = []int32{
-	16, // 0: cribspace.v1.ListConversationsResponse.items:type_name -> cribspace.v1.Conversation
-	16, // 1: cribspace.v1.GetConversationResponse.conversation:type_name -> cribspace.v1.Conversation
-	17, // 2: cribspace.v1.ListMessagesResponse.items:type_name -> cribspace.v1.Message
-	17, // 3: cribspace.v1.SendMessageResponse.message:type_name -> cribspace.v1.Message
-	18, // 4: cribspace.v1.SubscribeResponse.event:type_name -> cribspace.v1.Event
-	0,  // 5: cribspace.v1.MessagingService.StartConversation:input_type -> cribspace.v1.StartConversationRequest
-	2,  // 6: cribspace.v1.MessagingService.ListConversations:input_type -> cribspace.v1.ListConversationsRequest
-	4,  // 7: cribspace.v1.MessagingService.GetConversation:input_type -> cribspace.v1.GetConversationRequest
-	6,  // 8: cribspace.v1.MessagingService.ListMessages:input_type -> cribspace.v1.ListMessagesRequest
-	8,  // 9: cribspace.v1.MessagingService.SendMessage:input_type -> cribspace.v1.SendMessageRequest
-	10, // 10: cribspace.v1.MessagingService.MarkRead:input_type -> cribspace.v1.MarkReadRequest
-	12, // 11: cribspace.v1.MessagingService.GetUnreadCount:input_type -> cribspace.v1.GetUnreadCountRequest
-	14, // 12: cribspace.v1.MessagingService.Subscribe:input_type -> cribspace.v1.SubscribeRequest
-	1,  // 13: cribspace.v1.MessagingService.StartConversation:output_type -> cribspace.v1.StartConversationResponse
-	3,  // 14: cribspace.v1.MessagingService.ListConversations:output_type -> cribspace.v1.ListConversationsResponse
-	5,  // 15: cribspace.v1.MessagingService.GetConversation:output_type -> cribspace.v1.GetConversationResponse
-	7,  // 16: cribspace.v1.MessagingService.ListMessages:output_type -> cribspace.v1.ListMessagesResponse
-	9,  // 17: cribspace.v1.MessagingService.SendMessage:output_type -> cribspace.v1.SendMessageResponse
-	11, // 18: cribspace.v1.MessagingService.MarkRead:output_type -> cribspace.v1.MarkReadResponse
-	13, // 19: cribspace.v1.MessagingService.GetUnreadCount:output_type -> cribspace.v1.GetUnreadCountResponse
-	15, // 20: cribspace.v1.MessagingService.Subscribe:output_type -> cribspace.v1.SubscribeResponse
-	13, // [13:21] is the sub-list for method output_type
-	5,  // [5:13] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	14, // 0: cribspace.v1.ListConversationsResponse.items:type_name -> cribspace.v1.Conversation
+	14, // 1: cribspace.v1.GetConversationResponse.conversation:type_name -> cribspace.v1.Conversation
+	15, // 2: cribspace.v1.ListMessagesResponse.items:type_name -> cribspace.v1.Message
+	15, // 3: cribspace.v1.SendMessageResponse.message:type_name -> cribspace.v1.Message
+	0,  // 4: cribspace.v1.MessagingService.StartConversation:input_type -> cribspace.v1.StartConversationRequest
+	2,  // 5: cribspace.v1.MessagingService.ListConversations:input_type -> cribspace.v1.ListConversationsRequest
+	4,  // 6: cribspace.v1.MessagingService.GetConversation:input_type -> cribspace.v1.GetConversationRequest
+	6,  // 7: cribspace.v1.MessagingService.ListMessages:input_type -> cribspace.v1.ListMessagesRequest
+	8,  // 8: cribspace.v1.MessagingService.SendMessage:input_type -> cribspace.v1.SendMessageRequest
+	10, // 9: cribspace.v1.MessagingService.MarkRead:input_type -> cribspace.v1.MarkReadRequest
+	12, // 10: cribspace.v1.MessagingService.GetUnreadCount:input_type -> cribspace.v1.GetUnreadCountRequest
+	1,  // 11: cribspace.v1.MessagingService.StartConversation:output_type -> cribspace.v1.StartConversationResponse
+	3,  // 12: cribspace.v1.MessagingService.ListConversations:output_type -> cribspace.v1.ListConversationsResponse
+	5,  // 13: cribspace.v1.MessagingService.GetConversation:output_type -> cribspace.v1.GetConversationResponse
+	7,  // 14: cribspace.v1.MessagingService.ListMessages:output_type -> cribspace.v1.ListMessagesResponse
+	9,  // 15: cribspace.v1.MessagingService.SendMessage:output_type -> cribspace.v1.SendMessageResponse
+	11, // 16: cribspace.v1.MessagingService.MarkRead:output_type -> cribspace.v1.MarkReadResponse
+	13, // 17: cribspace.v1.MessagingService.GetUnreadCount:output_type -> cribspace.v1.GetUnreadCountResponse
+	11, // [11:18] is the sub-list for method output_type
+	4,  // [4:11] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_messaging_service_proto_init() }
@@ -871,7 +781,7 @@ func file_cribspace_v1_messaging_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_messaging_service_proto_rawDesc), len(file_cribspace_v1_messaging_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

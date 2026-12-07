@@ -13,8 +13,6 @@ service MessagingService {
   rpc SendMessage(SendMessageRequest) returns (SendMessageResponse); // also sets conversation.last_message_text/at
   rpc MarkRead(MarkReadRequest) returns (MarkReadResponse); // marks the OTHER side's messages read
   rpc GetUnreadCount(GetUnreadCountRequest) returns (GetUnreadCountResponse);
-  // Replaces Supabase realtime (postgres_changes). Client invalidates queries on each event.
-  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
 }
 
 message StartConversationRequest {
@@ -65,9 +63,4 @@ message MarkReadResponse {}
 message GetUnreadCountRequest {}
 message GetUnreadCountResponse {
   int32 count = 1;
-}
-
-message SubscribeRequest {}
-message SubscribeResponse {
-  Event event = 1;
 }

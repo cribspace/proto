@@ -54,9 +54,6 @@ const (
 	// MessagingServiceGetUnreadCountProcedure is the fully-qualified name of the MessagingService's
 	// GetUnreadCount RPC.
 	MessagingServiceGetUnreadCountProcedure = "/cribspace.v1.MessagingService/GetUnreadCount"
-	// MessagingServiceSubscribeProcedure is the fully-qualified name of the MessagingService's
-	// Subscribe RPC.
-	MessagingServiceSubscribeProcedure = "/cribspace.v1.MessagingService/Subscribe"
 )
 
 // MessagingServiceClient is a client for the cribspace.v1.MessagingService service.
@@ -68,8 +65,6 @@ type MessagingServiceClient interface {
 	SendMessage(context.Context, *connect.Request[v1.SendMessageRequest]) (*connect.Response[v1.SendMessageResponse], error)
 	MarkRead(context.Context, *connect.Request[v1.MarkReadRequest]) (*connect.Response[v1.MarkReadResponse], error)
 	GetUnreadCount(context.Context, *connect.Request[v1.GetUnreadCountRequest]) (*connect.Response[v1.GetUnreadCountResponse], error)
-	// Replaces Supabase realtime (postgres_changes). Client invalidates queries on each event.
-	Subscribe(context.Context, *connect.Request[v1.SubscribeRequest]) (*connect.ServerStreamForClient[v1.SubscribeResponse], error)
 }
 
 // NewMessagingServiceClient constructs a client for the cribspace.v1.MessagingService service. By
@@ -125,12 +120,6 @@ func NewMessagingServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(messagingServiceMethods.ByName("GetUnreadCount")),
 			connect.WithClientOptions(opts...),
 		),
-		subscribe: connect.NewClient[v1.SubscribeRequest, v1.SubscribeResponse](
-			httpClient,
-			baseURL+MessagingServiceSubscribeProcedure,
-			connect.WithSchema(messagingServiceMethods.ByName("Subscribe")),
-			connect.WithClientOptions(opts...),
-		),
 	}
 }
 
@@ -143,7 +132,6 @@ type messagingServiceClient struct {
 	sendMessage       *connect.Client[v1.SendMessageRequest, v1.SendMessageResponse]
 	markRead          *connect.Client[v1.MarkReadRequest, v1.MarkReadResponse]
 	getUnreadCount    *connect.Client[v1.GetUnreadCountRequest, v1.GetUnreadCountResponse]
-	subscribe         *connect.Client[v1.SubscribeRequest, v1.SubscribeResponse]
 }
 
 // StartConversation calls cribspace.v1.MessagingService.StartConversation.
@@ -181,11 +169,6 @@ func (c *messagingServiceClient) GetUnreadCount(ctx context.Context, req *connec
 	return c.getUnreadCount.CallUnary(ctx, req)
 }
 
-// Subscribe calls cribspace.v1.MessagingService.Subscribe.
-func (c *messagingServiceClient) Subscribe(ctx context.Context, req *connect.Request[v1.SubscribeRequest]) (*connect.ServerStreamForClient[v1.SubscribeResponse], error) {
-	return c.subscribe.CallServerStream(ctx, req)
-}
-
 // MessagingServiceHandler is an implementation of the cribspace.v1.MessagingService service.
 type MessagingServiceHandler interface {
 	StartConversation(context.Context, *connect.Request[v1.StartConversationRequest]) (*connect.Response[v1.StartConversationResponse], error)
@@ -195,8 +178,6 @@ type MessagingServiceHandler interface {
 	SendMessage(context.Context, *connect.Request[v1.SendMessageRequest]) (*connect.Response[v1.SendMessageResponse], error)
 	MarkRead(context.Context, *connect.Request[v1.MarkReadRequest]) (*connect.Response[v1.MarkReadResponse], error)
 	GetUnreadCount(context.Context, *connect.Request[v1.GetUnreadCountRequest]) (*connect.Response[v1.GetUnreadCountResponse], error)
-	// Replaces Supabase realtime (postgres_changes). Client invalidates queries on each event.
-	Subscribe(context.Context, *connect.Request[v1.SubscribeRequest], *connect.ServerStream[v1.SubscribeResponse]) error
 }
 
 // NewMessagingServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -248,12 +229,6 @@ func NewMessagingServiceHandler(svc MessagingServiceHandler, opts ...connect.Han
 		connect.WithSchema(messagingServiceMethods.ByName("GetUnreadCount")),
 		connect.WithHandlerOptions(opts...),
 	)
-	messagingServiceSubscribeHandler := connect.NewServerStreamHandler(
-		MessagingServiceSubscribeProcedure,
-		svc.Subscribe,
-		connect.WithSchema(messagingServiceMethods.ByName("Subscribe")),
-		connect.WithHandlerOptions(opts...),
-	)
 	return "/cribspace.v1.MessagingService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case MessagingServiceStartConversationProcedure:
@@ -270,8 +245,6 @@ func NewMessagingServiceHandler(svc MessagingServiceHandler, opts ...connect.Han
 			messagingServiceMarkReadHandler.ServeHTTP(w, r)
 		case MessagingServiceGetUnreadCountProcedure:
 			messagingServiceGetUnreadCountHandler.ServeHTTP(w, r)
-		case MessagingServiceSubscribeProcedure:
-			messagingServiceSubscribeHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -307,8 +280,4 @@ func (UnimplementedMessagingServiceHandler) MarkRead(context.Context, *connect.R
 
 func (UnimplementedMessagingServiceHandler) GetUnreadCount(context.Context, *connect.Request[v1.GetUnreadCountRequest]) (*connect.Response[v1.GetUnreadCountResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cribspace.v1.MessagingService.GetUnreadCount is not implemented"))
-}
-
-func (UnimplementedMessagingServiceHandler) Subscribe(context.Context, *connect.Request[v1.SubscribeRequest], *connect.ServerStream[v1.SubscribeResponse]) error {
-	return connect.NewError(connect.CodeUnimplemented, errors.New("cribspace.v1.MessagingService.Subscribe is not implemented"))
 }
