@@ -52,6 +52,33 @@ enum Partying {
   PARTYING_YES = 3;
 }
 
+enum Gender {
+  GENDER_UNSPECIFIED = 0;
+  GENDER_MALE = 1;
+  GENDER_FEMALE = 2;
+}
+
+enum GenderPreference {
+  GENDER_PREFERENCE_UNSPECIFIED = 0;
+  GENDER_PREFERENCE_MALE = 1;
+  GENDER_PREFERENCE_FEMALE = 2;
+  GENDER_PREFERENCE_ANY = 3;
+}
+
+enum SocialType {
+  SOCIAL_TYPE_UNSPECIFIED = 0;
+  SOCIAL_TYPE_INTROVERT = 1;
+  SOCIAL_TYPE_AMBIVERT = 2;
+  SOCIAL_TYPE_EXTROVERT = 3;
+}
+
+enum VisitorsPolicy {
+  VISITORS_POLICY_UNSPECIFIED = 0;
+  VISITORS_POLICY_RARELY = 1;
+  VISITORS_POLICY_SOMETIMES = 2;
+  VISITORS_POLICY_OFTEN = 3;
+}
+
 // Compatibility scoring stays client-side (computeCompatibility in useRoommates), so it is not modelled here.
 message RoommateInput {
   RoommateGoal goal = 1;
@@ -63,8 +90,8 @@ message RoommateInput {
   optional int64 budget_min = 7;
   optional int64 budget_max = 8;
   google.type.Date move_in_date = 9;
-  optional string gender = 10; // TODO: enum, values not specified
-  optional string gender_preference = 11; // TODO: enum, values not specified
+  optional Gender gender = 10;
+  optional GenderPreference gender_preference = 11;
   string age_range = 12; // TODO: enum or min/max ints, values not specified
   string occupation = 13;
   Smoking smoking = 14;
@@ -72,8 +99,8 @@ message RoommateInput {
   NoiseLevel noise_level = 16;
   SleepSchedule sleep_schedule = 17;
   Cleanliness cleanliness = 18;
-  optional string social_type = 19; // TODO: enum, values not specified
-  optional string visitors_policy = 20; // TODO: enum, values not specified
+  optional SocialType social_type = 19;
+  optional VisitorsPolicy visitors_policy = 20;
   Partying partying = 21;
   string diet = 22; // TODO: enum, values not specified
   string religion = 23;

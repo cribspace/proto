@@ -14,7 +14,7 @@ service RoommateService {
 message ListRoommatesRequest {
   string location = 1; // ilike on location, city or state
   optional int64 budget_max = 2; // matches profiles whose budget_min <= this
-  string gender = 3;
+  Gender gender = 3;
   string occupation = 4;
 }
 message ListRoommatesResponse {

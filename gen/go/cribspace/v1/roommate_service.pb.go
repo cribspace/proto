@@ -25,7 +25,7 @@ type ListRoommatesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Location      string                 `protobuf:"bytes,1,opt,name=location,proto3" json:"location,omitempty"`                           // ilike on location, city or state
 	BudgetMax     *int64                 `protobuf:"varint,2,opt,name=budget_max,json=budgetMax,proto3,oneof" json:"budget_max,omitempty"` // matches profiles whose budget_min <= this
-	Gender        string                 `protobuf:"bytes,3,opt,name=gender,proto3" json:"gender,omitempty"`
+	Gender        Gender                 `protobuf:"varint,3,opt,name=gender,proto3,enum=cribspace.v1.Gender" json:"gender,omitempty"`
 	Occupation    string                 `protobuf:"bytes,4,opt,name=occupation,proto3" json:"occupation,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -75,11 +75,11 @@ func (x *ListRoommatesRequest) GetBudgetMax() int64 {
 	return 0
 }
 
-func (x *ListRoommatesRequest) GetGender() string {
+func (x *ListRoommatesRequest) GetGender() Gender {
 	if x != nil {
 		return x.Gender
 	}
-	return ""
+	return Gender_GENDER_UNSPECIFIED
 }
 
 func (x *ListRoommatesRequest) GetOccupation() string {
@@ -377,12 +377,12 @@ var File_cribspace_v1_roommate_service_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_roommate_service_proto_rawDesc = "" +
 	"\n" +
-	"#cribspace/v1/roommate_service.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/roommate.proto\"\x9d\x01\n" +
+	"#cribspace/v1/roommate_service.proto\x12\fcribspace.v1\x1a\x1bcribspace/v1/roommate.proto\"\xb3\x01\n" +
 	"\x14ListRoommatesRequest\x12\x1a\n" +
 	"\blocation\x18\x01 \x01(\tR\blocation\x12\"\n" +
 	"\n" +
-	"budget_max\x18\x02 \x01(\x03H\x00R\tbudgetMax\x88\x01\x01\x12\x16\n" +
-	"\x06gender\x18\x03 \x01(\tR\x06gender\x12\x1e\n" +
+	"budget_max\x18\x02 \x01(\x03H\x00R\tbudgetMax\x88\x01\x01\x12,\n" +
+	"\x06gender\x18\x03 \x01(\x0e2\x14.cribspace.v1.GenderR\x06gender\x12\x1e\n" +
 	"\n" +
 	"occupation\x18\x04 \x01(\tR\n" +
 	"occupationB\r\n" +
@@ -427,27 +427,29 @@ var file_cribspace_v1_roommate_service_proto_goTypes = []any{
 	(*UpsertMyProfileResponse)(nil), // 5: cribspace.v1.UpsertMyProfileResponse
 	(*DeleteMyProfileRequest)(nil),  // 6: cribspace.v1.DeleteMyProfileRequest
 	(*DeleteMyProfileResponse)(nil), // 7: cribspace.v1.DeleteMyProfileResponse
-	(*RoommateProfile)(nil),         // 8: cribspace.v1.RoommateProfile
-	(*RoommateInput)(nil),           // 9: cribspace.v1.RoommateInput
+	(Gender)(0),                     // 8: cribspace.v1.Gender
+	(*RoommateProfile)(nil),         // 9: cribspace.v1.RoommateProfile
+	(*RoommateInput)(nil),           // 10: cribspace.v1.RoommateInput
 }
 var file_cribspace_v1_roommate_service_proto_depIdxs = []int32{
-	8, // 0: cribspace.v1.ListRoommatesResponse.items:type_name -> cribspace.v1.RoommateProfile
-	8, // 1: cribspace.v1.GetMyProfileResponse.profile:type_name -> cribspace.v1.RoommateProfile
-	9, // 2: cribspace.v1.UpsertMyProfileRequest.input:type_name -> cribspace.v1.RoommateInput
-	8, // 3: cribspace.v1.UpsertMyProfileResponse.profile:type_name -> cribspace.v1.RoommateProfile
-	0, // 4: cribspace.v1.RoommateService.ListRoommates:input_type -> cribspace.v1.ListRoommatesRequest
-	2, // 5: cribspace.v1.RoommateService.GetMyProfile:input_type -> cribspace.v1.GetMyProfileRequest
-	4, // 6: cribspace.v1.RoommateService.UpsertMyProfile:input_type -> cribspace.v1.UpsertMyProfileRequest
-	6, // 7: cribspace.v1.RoommateService.DeleteMyProfile:input_type -> cribspace.v1.DeleteMyProfileRequest
-	1, // 8: cribspace.v1.RoommateService.ListRoommates:output_type -> cribspace.v1.ListRoommatesResponse
-	3, // 9: cribspace.v1.RoommateService.GetMyProfile:output_type -> cribspace.v1.GetMyProfileResponse
-	5, // 10: cribspace.v1.RoommateService.UpsertMyProfile:output_type -> cribspace.v1.UpsertMyProfileResponse
-	7, // 11: cribspace.v1.RoommateService.DeleteMyProfile:output_type -> cribspace.v1.DeleteMyProfileResponse
-	8, // [8:12] is the sub-list for method output_type
-	4, // [4:8] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	8,  // 0: cribspace.v1.ListRoommatesRequest.gender:type_name -> cribspace.v1.Gender
+	9,  // 1: cribspace.v1.ListRoommatesResponse.items:type_name -> cribspace.v1.RoommateProfile
+	9,  // 2: cribspace.v1.GetMyProfileResponse.profile:type_name -> cribspace.v1.RoommateProfile
+	10, // 3: cribspace.v1.UpsertMyProfileRequest.input:type_name -> cribspace.v1.RoommateInput
+	9,  // 4: cribspace.v1.UpsertMyProfileResponse.profile:type_name -> cribspace.v1.RoommateProfile
+	0,  // 5: cribspace.v1.RoommateService.ListRoommates:input_type -> cribspace.v1.ListRoommatesRequest
+	2,  // 6: cribspace.v1.RoommateService.GetMyProfile:input_type -> cribspace.v1.GetMyProfileRequest
+	4,  // 7: cribspace.v1.RoommateService.UpsertMyProfile:input_type -> cribspace.v1.UpsertMyProfileRequest
+	6,  // 8: cribspace.v1.RoommateService.DeleteMyProfile:input_type -> cribspace.v1.DeleteMyProfileRequest
+	1,  // 9: cribspace.v1.RoommateService.ListRoommates:output_type -> cribspace.v1.ListRoommatesResponse
+	3,  // 10: cribspace.v1.RoommateService.GetMyProfile:output_type -> cribspace.v1.GetMyProfileResponse
+	5,  // 11: cribspace.v1.RoommateService.UpsertMyProfile:output_type -> cribspace.v1.UpsertMyProfileResponse
+	7,  // 12: cribspace.v1.RoommateService.DeleteMyProfile:output_type -> cribspace.v1.DeleteMyProfileResponse
+	9,  // [9:13] is the sub-list for method output_type
+	5,  // [5:9] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_roommate_service_proto_init() }

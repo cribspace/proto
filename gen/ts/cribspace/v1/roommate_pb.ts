@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cribspace/v1/roommate.proto.
  */
 export const file_cribspace_v1_roommate: GenFile = /*@__PURE__*/
-  fileDesc("Chtjcmlic3BhY2UvdjEvcm9vbW1hdGUucHJvdG8SDGNyaWJzcGFjZS52MSK3BgoNUm9vbW1hdGVJbnB1dBIoCgRnb2FsGAEgASgOMhouY3JpYnNwYWNlLnYxLlJvb21tYXRlR29hbBINCgV0aXRsZRgCIAEoCRILCgNiaW8YAyABKAkSEAoIbG9jYXRpb24YBCABKAkSDAoEY2l0eRgFIAEoCRINCgVzdGF0ZRgGIAEoCRIXCgpidWRnZXRfbWluGAcgASgDSACIAQESFwoKYnVkZ2V0X21heBgIIAEoA0gBiAEBEicKDG1vdmVfaW5fZGF0ZRgJIAEoCzIRLmdvb2dsZS50eXBlLkRhdGUSEwoGZ2VuZGVyGAogASgJSAKIAQESHgoRZ2VuZGVyX3ByZWZlcmVuY2UYCyABKAlIA4gBARIRCglhZ2VfcmFuZ2UYDCABKAkSEgoKb2NjdXBhdGlvbhgNIAEoCRImCgdzbW9raW5nGA4gASgOMhUuY3JpYnNwYWNlLnYxLlNtb2tpbmcSIAoEcGV0cxgPIAEoDjISLmNyaWJzcGFjZS52MS5QZXRzEi0KC25vaXNlX2xldmVsGBAgASgOMhguY3JpYnNwYWNlLnYxLk5vaXNlTGV2ZWwSMwoOc2xlZXBfc2NoZWR1bGUYESABKA4yGy5jcmlic3BhY2UudjEuU2xlZXBTY2hlZHVsZRIuCgtjbGVhbmxpbmVzcxgSIAEoDjIZLmNyaWJzcGFjZS52MS5DbGVhbmxpbmVzcxIYCgtzb2NpYWxfdHlwZRgTIAEoCUgEiAEBEhwKD3Zpc2l0b3JzX3BvbGljeRgUIAEoCUgFiAEBEigKCHBhcnR5aW5nGBUgASgOMhYuY3JpYnNwYWNlLnYxLlBhcnR5aW5nEgwKBGRpZXQYFiABKAkSEAoIcmVsaWdpb24YFyABKAkSFwoPd2hhdHNhcHBfbnVtYmVyGBggASgJEhMKBmFjdGl2ZRgZIAEoCEgGiAEBQg0KC19idWRnZXRfbWluQg0KC19idWRnZXRfbWF4QgkKB19nZW5kZXJCFAoSX2dlbmRlcl9wcmVmZXJlbmNlQg4KDF9zb2NpYWxfdHlwZUISChBfdmlzaXRvcnNfcG9saWN5QgkKB19hY3RpdmUi7QEKD1Jvb21tYXRlUHJvZmlsZRIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEioKBWlucHV0GAMgASgLMhsuY3JpYnNwYWNlLnYxLlJvb21tYXRlSW5wdXQSNAoHcHJvZmlsZRgEIAEoCzIjLmNyaWJzcGFjZS52MS5Sb29tbWF0ZVByb2ZpbGUuT3duZXIaWwoFT3duZXISGQoMZGlzcGxheV9uYW1lGAEgASgJSACIAQESFwoKYXZhdGFyX3VybBgCIAEoCUgBiAEBQg8KDV9kaXNwbGF5X25hbWVCDQoLX2F2YXRhcl91cmwqZwoMUm9vbW1hdGVHb2FsEh0KGVJPT01NQVRFX0dPQUxfVU5TUEVDSUZJRUQQABIbChdST09NTUFURV9HT0FMX05FRURfUk9PTRABEhsKF1JPT01NQVRFX0dPQUxfSEFWRV9ST09NEAIqWAoHU21va2luZxIXChNTTU9LSU5HX1VOU1BFQ0lGSUVEEAASDgoKU01PS0lOR19OTxABEhMKD1NNT0tJTkdfT1VUU0lERRACEg8KC1NNT0tJTkdfWUVTEAMqRQoEUGV0cxIUChBQRVRTX1VOU1BFQ0lGSUVEEAASCwoHUEVUU19OTxABEg0KCVBFVFNfSEFWRRACEgsKB1BFVFNfT0sQAypwCgpOb2lzZUxldmVsEhsKF05PSVNFX0xFVkVMX1VOU1BFQ0lGSUVEEAASFQoRTk9JU0VfTEVWRUxfUVVJRVQQARIYChROT0lTRV9MRVZFTF9NT0RFUkFURRACEhQKEE5PSVNFX0xFVkVMX0xPVUQQAyp9Cg1TbGVlcFNjaGVkdWxlEh4KGlNMRUVQX1NDSEVEVUxFX1VOU1BFQ0lGSUVEEAASGAoUU0xFRVBfU0NIRURVTEVfRUFSTFkQARIZChVTTEVFUF9TQ0hFRFVMRV9OT1JNQUwQAhIXChNTTEVFUF9TQ0hFRFVMRV9MQVRFEAMqcwoLQ2xlYW5saW5lc3MSGwoXQ0xFQU5MSU5FU1NfVU5TUEVDSUZJRUQQABIUChBDTEVBTkxJTkVTU19WRVJZEAESGAoUQ0xFQU5MSU5FU1NfTU9ERVJBVEUQAhIXChNDTEVBTkxJTkVTU19SRUxBWEVEEAMqXwoIUGFydHlpbmcSGAoUUEFSVFlJTkdfVU5TUEVDSUZJRUQQABIPCgtQQVJUWUlOR19OTxABEhYKElBBUlRZSU5HX1NPTUVUSU1FUxACEhAKDFBBUlRZSU5HX1lFUxADQq4BChBjb20uY3JpYnNwYWNlLnYxQg1Sb29tbWF0ZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_google_type_date]);
+  fileDesc("Chtjcmlic3BhY2UvdjEvcm9vbW1hdGUucHJvdG8SDGNyaWJzcGFjZS52MSKlBwoNUm9vbW1hdGVJbnB1dBIoCgRnb2FsGAEgASgOMhouY3JpYnNwYWNlLnYxLlJvb21tYXRlR29hbBINCgV0aXRsZRgCIAEoCRILCgNiaW8YAyABKAkSEAoIbG9jYXRpb24YBCABKAkSDAoEY2l0eRgFIAEoCRINCgVzdGF0ZRgGIAEoCRIXCgpidWRnZXRfbWluGAcgASgDSACIAQESFwoKYnVkZ2V0X21heBgIIAEoA0gBiAEBEicKDG1vdmVfaW5fZGF0ZRgJIAEoCzIRLmdvb2dsZS50eXBlLkRhdGUSKQoGZ2VuZGVyGAogASgOMhQuY3JpYnNwYWNlLnYxLkdlbmRlckgCiAEBEj4KEWdlbmRlcl9wcmVmZXJlbmNlGAsgASgOMh4uY3JpYnNwYWNlLnYxLkdlbmRlclByZWZlcmVuY2VIA4gBARIRCglhZ2VfcmFuZ2UYDCABKAkSEgoKb2NjdXBhdGlvbhgNIAEoCRImCgdzbW9raW5nGA4gASgOMhUuY3JpYnNwYWNlLnYxLlNtb2tpbmcSIAoEcGV0cxgPIAEoDjISLmNyaWJzcGFjZS52MS5QZXRzEi0KC25vaXNlX2xldmVsGBAgASgOMhguY3JpYnNwYWNlLnYxLk5vaXNlTGV2ZWwSMwoOc2xlZXBfc2NoZWR1bGUYESABKA4yGy5jcmlic3BhY2UudjEuU2xlZXBTY2hlZHVsZRIuCgtjbGVhbmxpbmVzcxgSIAEoDjIZLmNyaWJzcGFjZS52MS5DbGVhbmxpbmVzcxIyCgtzb2NpYWxfdHlwZRgTIAEoDjIYLmNyaWJzcGFjZS52MS5Tb2NpYWxUeXBlSASIAQESOgoPdmlzaXRvcnNfcG9saWN5GBQgASgOMhwuY3JpYnNwYWNlLnYxLlZpc2l0b3JzUG9saWN5SAWIAQESKAoIcGFydHlpbmcYFSABKA4yFi5jcmlic3BhY2UudjEuUGFydHlpbmcSDAoEZGlldBgWIAEoCRIQCghyZWxpZ2lvbhgXIAEoCRIXCg93aGF0c2FwcF9udW1iZXIYGCABKAkSEwoGYWN0aXZlGBkgASgISAaIAQFCDQoLX2J1ZGdldF9taW5CDQoLX2J1ZGdldF9tYXhCCQoHX2dlbmRlckIUChJfZ2VuZGVyX3ByZWZlcmVuY2VCDgoMX3NvY2lhbF90eXBlQhIKEF92aXNpdG9yc19wb2xpY3lCCQoHX2FjdGl2ZSLtAQoPUm9vbW1hdGVQcm9maWxlEgoKAmlkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkSKgoFaW5wdXQYAyABKAsyGy5jcmlic3BhY2UudjEuUm9vbW1hdGVJbnB1dBI0Cgdwcm9maWxlGAQgASgLMiMuY3JpYnNwYWNlLnYxLlJvb21tYXRlUHJvZmlsZS5Pd25lchpbCgVPd25lchIZCgxkaXNwbGF5X25hbWUYASABKAlIAIgBARIXCgphdmF0YXJfdXJsGAIgASgJSAGIAQFCDwoNX2Rpc3BsYXlfbmFtZUINCgtfYXZhdGFyX3VybCpnCgxSb29tbWF0ZUdvYWwSHQoZUk9PTU1BVEVfR09BTF9VTlNQRUNJRklFRBAAEhsKF1JPT01NQVRFX0dPQUxfTkVFRF9ST09NEAESGwoXUk9PTU1BVEVfR09BTF9IQVZFX1JPT00QAipYCgdTbW9raW5nEhcKE1NNT0tJTkdfVU5TUEVDSUZJRUQQABIOCgpTTU9LSU5HX05PEAESEwoPU01PS0lOR19PVVRTSURFEAISDwoLU01PS0lOR19ZRVMQAypFCgRQZXRzEhQKEFBFVFNfVU5TUEVDSUZJRUQQABILCgdQRVRTX05PEAESDQoJUEVUU19IQVZFEAISCwoHUEVUU19PSxADKnAKCk5vaXNlTGV2ZWwSGwoXTk9JU0VfTEVWRUxfVU5TUEVDSUZJRUQQABIVChFOT0lTRV9MRVZFTF9RVUlFVBABEhgKFE5PSVNFX0xFVkVMX01PREVSQVRFEAISFAoQTk9JU0VfTEVWRUxfTE9VRBADKn0KDVNsZWVwU2NoZWR1bGUSHgoaU0xFRVBfU0NIRURVTEVfVU5TUEVDSUZJRUQQABIYChRTTEVFUF9TQ0hFRFVMRV9FQVJMWRABEhkKFVNMRUVQX1NDSEVEVUxFX05PUk1BTBACEhcKE1NMRUVQX1NDSEVEVUxFX0xBVEUQAypzCgtDbGVhbmxpbmVzcxIbChdDTEVBTkxJTkVTU19VTlNQRUNJRklFRBAAEhQKEENMRUFOTElORVNTX1ZFUlkQARIYChRDTEVBTkxJTkVTU19NT0RFUkFURRACEhcKE0NMRUFOTElORVNTX1JFTEFYRUQQAypfCghQYXJ0eWluZxIYChRQQVJUWUlOR19VTlNQRUNJRklFRBAAEg8KC1BBUlRZSU5HX05PEAESFgoSUEFSVFlJTkdfU09NRVRJTUVTEAISEAoMUEFSVFlJTkdfWUVTEAMqRAoGR2VuZGVyEhYKEkdFTkRFUl9VTlNQRUNJRklFRBAAEg8KC0dFTkRFUl9NQUxFEAESEQoNR0VOREVSX0ZFTUFMRRACKooBChBHZW5kZXJQcmVmZXJlbmNlEiEKHUdFTkRFUl9QUkVGRVJFTkNFX1VOU1BFQ0lGSUVEEAASGgoWR0VOREVSX1BSRUZFUkVOQ0VfTUFMRRABEhwKGEdFTkRFUl9QUkVGRVJFTkNFX0ZFTUFMRRACEhkKFUdFTkRFUl9QUkVGRVJFTkNFX0FOWRADKnkKClNvY2lhbFR5cGUSGwoXU09DSUFMX1RZUEVfVU5TUEVDSUZJRUQQABIZChVTT0NJQUxfVFlQRV9JTlRST1ZFUlQQARIYChRTT0NJQUxfVFlQRV9BTUJJVkVSVBACEhkKFVNPQ0lBTF9UWVBFX0VYVFJPVkVSVBADKocBCg5WaXNpdG9yc1BvbGljeRIfChtWSVNJVE9SU19QT0xJQ1lfVU5TUEVDSUZJRUQQABIaChZWSVNJVE9SU19QT0xJQ1lfUkFSRUxZEAESHQoZVklTSVRPUlNfUE9MSUNZX1NPTUVUSU1FUxACEhkKFVZJU0lUT1JTX1BPTElDWV9PRlRFThADQq4BChBjb20uY3JpYnNwYWNlLnYxQg1Sb29tbWF0ZVByb3RvUAFaOmdpdGh1Yi5jb20vY3JpYnNwYWNlL3Byb3RvL2dlbi9nby9jcmlic3BhY2UvdjE7Y3JpYnNwYWNldjGiAgNDWFiqAgxDcmlic3BhY2UuVjHKAgxDcmlic3BhY2VcVjHiAhhDcmlic3BhY2VcVjFcR1BCTWV0YWRhdGHqAg1Dcmlic3BhY2U6OlYxYgZwcm90bzM", [file_google_type_date]);
 
 /**
  * Compatibility scoring stays client-side (computeCompatibility in useRoommates), so it is not modelled here.
@@ -66,18 +66,14 @@ export type RoommateInput = Message<"cribspace.v1.RoommateInput"> & {
   moveInDate?: Date;
 
   /**
-   * TODO: enum, values not specified
-   *
-   * @generated from field: optional string gender = 10;
+   * @generated from field: optional cribspace.v1.Gender gender = 10;
    */
-  gender?: string;
+  gender?: Gender;
 
   /**
-   * TODO: enum, values not specified
-   *
-   * @generated from field: optional string gender_preference = 11;
+   * @generated from field: optional cribspace.v1.GenderPreference gender_preference = 11;
    */
-  genderPreference?: string;
+  genderPreference?: GenderPreference;
 
   /**
    * TODO: enum or min/max ints, values not specified
@@ -117,18 +113,14 @@ export type RoommateInput = Message<"cribspace.v1.RoommateInput"> & {
   cleanliness: Cleanliness;
 
   /**
-   * TODO: enum, values not specified
-   *
-   * @generated from field: optional string social_type = 19;
+   * @generated from field: optional cribspace.v1.SocialType social_type = 19;
    */
-  socialType?: string;
+  socialType?: SocialType;
 
   /**
-   * TODO: enum, values not specified
-   *
-   * @generated from field: optional string visitors_policy = 20;
+   * @generated from field: optional cribspace.v1.VisitorsPolicy visitors_policy = 20;
    */
-  visitorsPolicy?: string;
+  visitorsPolicy?: VisitorsPolicy;
 
   /**
    * @generated from field: cribspace.v1.Partying partying = 21;
@@ -430,4 +422,123 @@ export enum Partying {
  */
 export const PartyingSchema: GenEnum<Partying> = /*@__PURE__*/
   enumDesc(file_cribspace_v1_roommate, 6);
+
+/**
+ * @generated from enum cribspace.v1.Gender
+ */
+export enum Gender {
+  /**
+   * @generated from enum value: GENDER_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: GENDER_MALE = 1;
+   */
+  MALE = 1,
+
+  /**
+   * @generated from enum value: GENDER_FEMALE = 2;
+   */
+  FEMALE = 2,
+}
+
+/**
+ * Describes the enum cribspace.v1.Gender.
+ */
+export const GenderSchema: GenEnum<Gender> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 7);
+
+/**
+ * @generated from enum cribspace.v1.GenderPreference
+ */
+export enum GenderPreference {
+  /**
+   * @generated from enum value: GENDER_PREFERENCE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: GENDER_PREFERENCE_MALE = 1;
+   */
+  MALE = 1,
+
+  /**
+   * @generated from enum value: GENDER_PREFERENCE_FEMALE = 2;
+   */
+  FEMALE = 2,
+
+  /**
+   * @generated from enum value: GENDER_PREFERENCE_ANY = 3;
+   */
+  ANY = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.GenderPreference.
+ */
+export const GenderPreferenceSchema: GenEnum<GenderPreference> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 8);
+
+/**
+ * @generated from enum cribspace.v1.SocialType
+ */
+export enum SocialType {
+  /**
+   * @generated from enum value: SOCIAL_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: SOCIAL_TYPE_INTROVERT = 1;
+   */
+  INTROVERT = 1,
+
+  /**
+   * @generated from enum value: SOCIAL_TYPE_AMBIVERT = 2;
+   */
+  AMBIVERT = 2,
+
+  /**
+   * @generated from enum value: SOCIAL_TYPE_EXTROVERT = 3;
+   */
+  EXTROVERT = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.SocialType.
+ */
+export const SocialTypeSchema: GenEnum<SocialType> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 9);
+
+/**
+ * @generated from enum cribspace.v1.VisitorsPolicy
+ */
+export enum VisitorsPolicy {
+  /**
+   * @generated from enum value: VISITORS_POLICY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: VISITORS_POLICY_RARELY = 1;
+   */
+  RARELY = 1,
+
+  /**
+   * @generated from enum value: VISITORS_POLICY_SOMETIMES = 2;
+   */
+  SOMETIMES = 2,
+
+  /**
+   * @generated from enum value: VISITORS_POLICY_OFTEN = 3;
+   */
+  OFTEN = 3,
+}
+
+/**
+ * Describes the enum cribspace.v1.VisitorsPolicy.
+ */
+export const VisitorsPolicySchema: GenEnum<VisitorsPolicy> = /*@__PURE__*/
+  enumDesc(file_cribspace_v1_roommate, 10);
 

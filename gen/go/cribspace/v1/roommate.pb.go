@@ -383,6 +383,211 @@ func (Partying) EnumDescriptor() ([]byte, []int) {
 	return file_cribspace_v1_roommate_proto_rawDescGZIP(), []int{6}
 }
 
+type Gender int32
+
+const (
+	Gender_GENDER_UNSPECIFIED Gender = 0
+	Gender_GENDER_MALE        Gender = 1
+	Gender_GENDER_FEMALE      Gender = 2
+)
+
+// Enum value maps for Gender.
+var (
+	Gender_name = map[int32]string{
+		0: "GENDER_UNSPECIFIED",
+		1: "GENDER_MALE",
+		2: "GENDER_FEMALE",
+	}
+	Gender_value = map[string]int32{
+		"GENDER_UNSPECIFIED": 0,
+		"GENDER_MALE":        1,
+		"GENDER_FEMALE":      2,
+	}
+)
+
+func (x Gender) Enum() *Gender {
+	p := new(Gender)
+	*p = x
+	return p
+}
+
+func (x Gender) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Gender) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_roommate_proto_enumTypes[7].Descriptor()
+}
+
+func (Gender) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_roommate_proto_enumTypes[7]
+}
+
+func (x Gender) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Gender.Descriptor instead.
+func (Gender) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_roommate_proto_rawDescGZIP(), []int{7}
+}
+
+type GenderPreference int32
+
+const (
+	GenderPreference_GENDER_PREFERENCE_UNSPECIFIED GenderPreference = 0
+	GenderPreference_GENDER_PREFERENCE_MALE        GenderPreference = 1
+	GenderPreference_GENDER_PREFERENCE_FEMALE      GenderPreference = 2
+	GenderPreference_GENDER_PREFERENCE_ANY         GenderPreference = 3
+)
+
+// Enum value maps for GenderPreference.
+var (
+	GenderPreference_name = map[int32]string{
+		0: "GENDER_PREFERENCE_UNSPECIFIED",
+		1: "GENDER_PREFERENCE_MALE",
+		2: "GENDER_PREFERENCE_FEMALE",
+		3: "GENDER_PREFERENCE_ANY",
+	}
+	GenderPreference_value = map[string]int32{
+		"GENDER_PREFERENCE_UNSPECIFIED": 0,
+		"GENDER_PREFERENCE_MALE":        1,
+		"GENDER_PREFERENCE_FEMALE":      2,
+		"GENDER_PREFERENCE_ANY":         3,
+	}
+)
+
+func (x GenderPreference) Enum() *GenderPreference {
+	p := new(GenderPreference)
+	*p = x
+	return p
+}
+
+func (x GenderPreference) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GenderPreference) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_roommate_proto_enumTypes[8].Descriptor()
+}
+
+func (GenderPreference) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_roommate_proto_enumTypes[8]
+}
+
+func (x GenderPreference) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GenderPreference.Descriptor instead.
+func (GenderPreference) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_roommate_proto_rawDescGZIP(), []int{8}
+}
+
+type SocialType int32
+
+const (
+	SocialType_SOCIAL_TYPE_UNSPECIFIED SocialType = 0
+	SocialType_SOCIAL_TYPE_INTROVERT   SocialType = 1
+	SocialType_SOCIAL_TYPE_AMBIVERT    SocialType = 2
+	SocialType_SOCIAL_TYPE_EXTROVERT   SocialType = 3
+)
+
+// Enum value maps for SocialType.
+var (
+	SocialType_name = map[int32]string{
+		0: "SOCIAL_TYPE_UNSPECIFIED",
+		1: "SOCIAL_TYPE_INTROVERT",
+		2: "SOCIAL_TYPE_AMBIVERT",
+		3: "SOCIAL_TYPE_EXTROVERT",
+	}
+	SocialType_value = map[string]int32{
+		"SOCIAL_TYPE_UNSPECIFIED": 0,
+		"SOCIAL_TYPE_INTROVERT":   1,
+		"SOCIAL_TYPE_AMBIVERT":    2,
+		"SOCIAL_TYPE_EXTROVERT":   3,
+	}
+)
+
+func (x SocialType) Enum() *SocialType {
+	p := new(SocialType)
+	*p = x
+	return p
+}
+
+func (x SocialType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SocialType) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_roommate_proto_enumTypes[9].Descriptor()
+}
+
+func (SocialType) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_roommate_proto_enumTypes[9]
+}
+
+func (x SocialType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SocialType.Descriptor instead.
+func (SocialType) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_roommate_proto_rawDescGZIP(), []int{9}
+}
+
+type VisitorsPolicy int32
+
+const (
+	VisitorsPolicy_VISITORS_POLICY_UNSPECIFIED VisitorsPolicy = 0
+	VisitorsPolicy_VISITORS_POLICY_RARELY      VisitorsPolicy = 1
+	VisitorsPolicy_VISITORS_POLICY_SOMETIMES   VisitorsPolicy = 2
+	VisitorsPolicy_VISITORS_POLICY_OFTEN       VisitorsPolicy = 3
+)
+
+// Enum value maps for VisitorsPolicy.
+var (
+	VisitorsPolicy_name = map[int32]string{
+		0: "VISITORS_POLICY_UNSPECIFIED",
+		1: "VISITORS_POLICY_RARELY",
+		2: "VISITORS_POLICY_SOMETIMES",
+		3: "VISITORS_POLICY_OFTEN",
+	}
+	VisitorsPolicy_value = map[string]int32{
+		"VISITORS_POLICY_UNSPECIFIED": 0,
+		"VISITORS_POLICY_RARELY":      1,
+		"VISITORS_POLICY_SOMETIMES":   2,
+		"VISITORS_POLICY_OFTEN":       3,
+	}
+)
+
+func (x VisitorsPolicy) Enum() *VisitorsPolicy {
+	p := new(VisitorsPolicy)
+	*p = x
+	return p
+}
+
+func (x VisitorsPolicy) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (VisitorsPolicy) Descriptor() protoreflect.EnumDescriptor {
+	return file_cribspace_v1_roommate_proto_enumTypes[10].Descriptor()
+}
+
+func (VisitorsPolicy) Type() protoreflect.EnumType {
+	return &file_cribspace_v1_roommate_proto_enumTypes[10]
+}
+
+func (x VisitorsPolicy) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use VisitorsPolicy.Descriptor instead.
+func (VisitorsPolicy) EnumDescriptor() ([]byte, []int) {
+	return file_cribspace_v1_roommate_proto_rawDescGZIP(), []int{10}
+}
+
 // Compatibility scoring stays client-side (computeCompatibility in useRoommates), so it is not modelled here.
 type RoommateInput struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
@@ -395,17 +600,17 @@ type RoommateInput struct {
 	BudgetMin        *int64                 `protobuf:"varint,7,opt,name=budget_min,json=budgetMin,proto3,oneof" json:"budget_min,omitempty"`
 	BudgetMax        *int64                 `protobuf:"varint,8,opt,name=budget_max,json=budgetMax,proto3,oneof" json:"budget_max,omitempty"`
 	MoveInDate       *date.Date             `protobuf:"bytes,9,opt,name=move_in_date,json=moveInDate,proto3" json:"move_in_date,omitempty"`
-	Gender           *string                `protobuf:"bytes,10,opt,name=gender,proto3,oneof" json:"gender,omitempty"`                                             // TODO: enum, values not specified
-	GenderPreference *string                `protobuf:"bytes,11,opt,name=gender_preference,json=genderPreference,proto3,oneof" json:"gender_preference,omitempty"` // TODO: enum, values not specified
-	AgeRange         string                 `protobuf:"bytes,12,opt,name=age_range,json=ageRange,proto3" json:"age_range,omitempty"`                               // TODO: enum or min/max ints, values not specified
+	Gender           *Gender                `protobuf:"varint,10,opt,name=gender,proto3,enum=cribspace.v1.Gender,oneof" json:"gender,omitempty"`
+	GenderPreference *GenderPreference      `protobuf:"varint,11,opt,name=gender_preference,json=genderPreference,proto3,enum=cribspace.v1.GenderPreference,oneof" json:"gender_preference,omitempty"`
+	AgeRange         string                 `protobuf:"bytes,12,opt,name=age_range,json=ageRange,proto3" json:"age_range,omitempty"` // TODO: enum or min/max ints, values not specified
 	Occupation       string                 `protobuf:"bytes,13,opt,name=occupation,proto3" json:"occupation,omitempty"`
 	Smoking          Smoking                `protobuf:"varint,14,opt,name=smoking,proto3,enum=cribspace.v1.Smoking" json:"smoking,omitempty"`
 	Pets             Pets                   `protobuf:"varint,15,opt,name=pets,proto3,enum=cribspace.v1.Pets" json:"pets,omitempty"`
 	NoiseLevel       NoiseLevel             `protobuf:"varint,16,opt,name=noise_level,json=noiseLevel,proto3,enum=cribspace.v1.NoiseLevel" json:"noise_level,omitempty"`
 	SleepSchedule    SleepSchedule          `protobuf:"varint,17,opt,name=sleep_schedule,json=sleepSchedule,proto3,enum=cribspace.v1.SleepSchedule" json:"sleep_schedule,omitempty"`
 	Cleanliness      Cleanliness            `protobuf:"varint,18,opt,name=cleanliness,proto3,enum=cribspace.v1.Cleanliness" json:"cleanliness,omitempty"`
-	SocialType       *string                `protobuf:"bytes,19,opt,name=social_type,json=socialType,proto3,oneof" json:"social_type,omitempty"`             // TODO: enum, values not specified
-	VisitorsPolicy   *string                `protobuf:"bytes,20,opt,name=visitors_policy,json=visitorsPolicy,proto3,oneof" json:"visitors_policy,omitempty"` // TODO: enum, values not specified
+	SocialType       *SocialType            `protobuf:"varint,19,opt,name=social_type,json=socialType,proto3,enum=cribspace.v1.SocialType,oneof" json:"social_type,omitempty"`
+	VisitorsPolicy   *VisitorsPolicy        `protobuf:"varint,20,opt,name=visitors_policy,json=visitorsPolicy,proto3,enum=cribspace.v1.VisitorsPolicy,oneof" json:"visitors_policy,omitempty"`
 	Partying         Partying               `protobuf:"varint,21,opt,name=partying,proto3,enum=cribspace.v1.Partying" json:"partying,omitempty"`
 	Diet             string                 `protobuf:"bytes,22,opt,name=diet,proto3" json:"diet,omitempty"` // TODO: enum, values not specified
 	Religion         string                 `protobuf:"bytes,23,opt,name=religion,proto3" json:"religion,omitempty"`
@@ -508,18 +713,18 @@ func (x *RoommateInput) GetMoveInDate() *date.Date {
 	return nil
 }
 
-func (x *RoommateInput) GetGender() string {
+func (x *RoommateInput) GetGender() Gender {
 	if x != nil && x.Gender != nil {
 		return *x.Gender
 	}
-	return ""
+	return Gender_GENDER_UNSPECIFIED
 }
 
-func (x *RoommateInput) GetGenderPreference() string {
+func (x *RoommateInput) GetGenderPreference() GenderPreference {
 	if x != nil && x.GenderPreference != nil {
 		return *x.GenderPreference
 	}
-	return ""
+	return GenderPreference_GENDER_PREFERENCE_UNSPECIFIED
 }
 
 func (x *RoommateInput) GetAgeRange() string {
@@ -571,18 +776,18 @@ func (x *RoommateInput) GetCleanliness() Cleanliness {
 	return Cleanliness_CLEANLINESS_UNSPECIFIED
 }
 
-func (x *RoommateInput) GetSocialType() string {
+func (x *RoommateInput) GetSocialType() SocialType {
 	if x != nil && x.SocialType != nil {
 		return *x.SocialType
 	}
-	return ""
+	return SocialType_SOCIAL_TYPE_UNSPECIFIED
 }
 
-func (x *RoommateInput) GetVisitorsPolicy() string {
+func (x *RoommateInput) GetVisitorsPolicy() VisitorsPolicy {
 	if x != nil && x.VisitorsPolicy != nil {
 		return *x.VisitorsPolicy
 	}
-	return ""
+	return VisitorsPolicy_VISITORS_POLICY_UNSPECIFIED
 }
 
 func (x *RoommateInput) GetPartying() Partying {
@@ -744,7 +949,7 @@ var File_cribspace_v1_roommate_proto protoreflect.FileDescriptor
 
 const file_cribspace_v1_roommate_proto_rawDesc = "" +
 	"\n" +
-	"\x1bcribspace/v1/roommate.proto\x12\fcribspace.v1\x1a\x16google/type/date.proto\"\xb7\b\n" +
+	"\x1bcribspace/v1/roommate.proto\x12\fcribspace.v1\x1a\x16google/type/date.proto\"\xa5\t\n" +
 	"\rRoommateInput\x12.\n" +
 	"\x04goal\x18\x01 \x01(\x0e2\x1a.cribspace.v1.RoommateGoalR\x04goal\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x10\n" +
@@ -757,10 +962,10 @@ const file_cribspace_v1_roommate_proto_rawDesc = "" +
 	"\n" +
 	"budget_max\x18\b \x01(\x03H\x01R\tbudgetMax\x88\x01\x01\x123\n" +
 	"\fmove_in_date\x18\t \x01(\v2\x11.google.type.DateR\n" +
-	"moveInDate\x12\x1b\n" +
+	"moveInDate\x121\n" +
 	"\x06gender\x18\n" +
-	" \x01(\tH\x02R\x06gender\x88\x01\x01\x120\n" +
-	"\x11gender_preference\x18\v \x01(\tH\x03R\x10genderPreference\x88\x01\x01\x12\x1b\n" +
+	" \x01(\x0e2\x14.cribspace.v1.GenderH\x02R\x06gender\x88\x01\x01\x12P\n" +
+	"\x11gender_preference\x18\v \x01(\x0e2\x1e.cribspace.v1.GenderPreferenceH\x03R\x10genderPreference\x88\x01\x01\x12\x1b\n" +
 	"\tage_range\x18\f \x01(\tR\bageRange\x12\x1e\n" +
 	"\n" +
 	"occupation\x18\r \x01(\tR\n" +
@@ -770,10 +975,10 @@ const file_cribspace_v1_roommate_proto_rawDesc = "" +
 	"\vnoise_level\x18\x10 \x01(\x0e2\x18.cribspace.v1.NoiseLevelR\n" +
 	"noiseLevel\x12B\n" +
 	"\x0esleep_schedule\x18\x11 \x01(\x0e2\x1b.cribspace.v1.SleepScheduleR\rsleepSchedule\x12;\n" +
-	"\vcleanliness\x18\x12 \x01(\x0e2\x19.cribspace.v1.CleanlinessR\vcleanliness\x12$\n" +
-	"\vsocial_type\x18\x13 \x01(\tH\x04R\n" +
-	"socialType\x88\x01\x01\x12,\n" +
-	"\x0fvisitors_policy\x18\x14 \x01(\tH\x05R\x0evisitorsPolicy\x88\x01\x01\x122\n" +
+	"\vcleanliness\x18\x12 \x01(\x0e2\x19.cribspace.v1.CleanlinessR\vcleanliness\x12>\n" +
+	"\vsocial_type\x18\x13 \x01(\x0e2\x18.cribspace.v1.SocialTypeH\x04R\n" +
+	"socialType\x88\x01\x01\x12J\n" +
+	"\x0fvisitors_policy\x18\x14 \x01(\x0e2\x1c.cribspace.v1.VisitorsPolicyH\x05R\x0evisitorsPolicy\x88\x01\x01\x122\n" +
 	"\bpartying\x18\x15 \x01(\x0e2\x16.cribspace.v1.PartyingR\bpartying\x12\x12\n" +
 	"\x04diet\x18\x16 \x01(\tR\x04diet\x12\x1a\n" +
 	"\breligion\x18\x17 \x01(\tR\breligion\x12'\n" +
@@ -832,7 +1037,27 @@ const file_cribspace_v1_roommate_proto_rawDesc = "" +
 	"\x14PARTYING_UNSPECIFIED\x10\x00\x12\x0f\n" +
 	"\vPARTYING_NO\x10\x01\x12\x16\n" +
 	"\x12PARTYING_SOMETIMES\x10\x02\x12\x10\n" +
-	"\fPARTYING_YES\x10\x03B\xae\x01\n" +
+	"\fPARTYING_YES\x10\x03*D\n" +
+	"\x06Gender\x12\x16\n" +
+	"\x12GENDER_UNSPECIFIED\x10\x00\x12\x0f\n" +
+	"\vGENDER_MALE\x10\x01\x12\x11\n" +
+	"\rGENDER_FEMALE\x10\x02*\x8a\x01\n" +
+	"\x10GenderPreference\x12!\n" +
+	"\x1dGENDER_PREFERENCE_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16GENDER_PREFERENCE_MALE\x10\x01\x12\x1c\n" +
+	"\x18GENDER_PREFERENCE_FEMALE\x10\x02\x12\x19\n" +
+	"\x15GENDER_PREFERENCE_ANY\x10\x03*y\n" +
+	"\n" +
+	"SocialType\x12\x1b\n" +
+	"\x17SOCIAL_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15SOCIAL_TYPE_INTROVERT\x10\x01\x12\x18\n" +
+	"\x14SOCIAL_TYPE_AMBIVERT\x10\x02\x12\x19\n" +
+	"\x15SOCIAL_TYPE_EXTROVERT\x10\x03*\x87\x01\n" +
+	"\x0eVisitorsPolicy\x12\x1f\n" +
+	"\x1bVISITORS_POLICY_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16VISITORS_POLICY_RARELY\x10\x01\x12\x1d\n" +
+	"\x19VISITORS_POLICY_SOMETIMES\x10\x02\x12\x19\n" +
+	"\x15VISITORS_POLICY_OFTEN\x10\x03B\xae\x01\n" +
 	"\x10com.cribspace.v1B\rRoommateProtoP\x01Z:github.com/cribspace/proto/gen/go/cribspace/v1;cribspacev1\xa2\x02\x03CXX\xaa\x02\fCribspace.V1\xca\x02\fCribspace\\V1\xe2\x02\x18Cribspace\\V1\\GPBMetadata\xea\x02\rCribspace::V1b\x06proto3"
 
 var (
@@ -847,7 +1072,7 @@ func file_cribspace_v1_roommate_proto_rawDescGZIP() []byte {
 	return file_cribspace_v1_roommate_proto_rawDescData
 }
 
-var file_cribspace_v1_roommate_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_cribspace_v1_roommate_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
 var file_cribspace_v1_roommate_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_cribspace_v1_roommate_proto_goTypes = []any{
 	(RoommateGoal)(0),             // 0: cribspace.v1.RoommateGoal
@@ -857,27 +1082,35 @@ var file_cribspace_v1_roommate_proto_goTypes = []any{
 	(SleepSchedule)(0),            // 4: cribspace.v1.SleepSchedule
 	(Cleanliness)(0),              // 5: cribspace.v1.Cleanliness
 	(Partying)(0),                 // 6: cribspace.v1.Partying
-	(*RoommateInput)(nil),         // 7: cribspace.v1.RoommateInput
-	(*RoommateProfile)(nil),       // 8: cribspace.v1.RoommateProfile
-	(*RoommateProfile_Owner)(nil), // 9: cribspace.v1.RoommateProfile.Owner
-	(*date.Date)(nil),             // 10: google.type.Date
+	(Gender)(0),                   // 7: cribspace.v1.Gender
+	(GenderPreference)(0),         // 8: cribspace.v1.GenderPreference
+	(SocialType)(0),               // 9: cribspace.v1.SocialType
+	(VisitorsPolicy)(0),           // 10: cribspace.v1.VisitorsPolicy
+	(*RoommateInput)(nil),         // 11: cribspace.v1.RoommateInput
+	(*RoommateProfile)(nil),       // 12: cribspace.v1.RoommateProfile
+	(*RoommateProfile_Owner)(nil), // 13: cribspace.v1.RoommateProfile.Owner
+	(*date.Date)(nil),             // 14: google.type.Date
 }
 var file_cribspace_v1_roommate_proto_depIdxs = []int32{
 	0,  // 0: cribspace.v1.RoommateInput.goal:type_name -> cribspace.v1.RoommateGoal
-	10, // 1: cribspace.v1.RoommateInput.move_in_date:type_name -> google.type.Date
-	1,  // 2: cribspace.v1.RoommateInput.smoking:type_name -> cribspace.v1.Smoking
-	2,  // 3: cribspace.v1.RoommateInput.pets:type_name -> cribspace.v1.Pets
-	3,  // 4: cribspace.v1.RoommateInput.noise_level:type_name -> cribspace.v1.NoiseLevel
-	4,  // 5: cribspace.v1.RoommateInput.sleep_schedule:type_name -> cribspace.v1.SleepSchedule
-	5,  // 6: cribspace.v1.RoommateInput.cleanliness:type_name -> cribspace.v1.Cleanliness
-	6,  // 7: cribspace.v1.RoommateInput.partying:type_name -> cribspace.v1.Partying
-	7,  // 8: cribspace.v1.RoommateProfile.input:type_name -> cribspace.v1.RoommateInput
-	9,  // 9: cribspace.v1.RoommateProfile.profile:type_name -> cribspace.v1.RoommateProfile.Owner
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	14, // 1: cribspace.v1.RoommateInput.move_in_date:type_name -> google.type.Date
+	7,  // 2: cribspace.v1.RoommateInput.gender:type_name -> cribspace.v1.Gender
+	8,  // 3: cribspace.v1.RoommateInput.gender_preference:type_name -> cribspace.v1.GenderPreference
+	1,  // 4: cribspace.v1.RoommateInput.smoking:type_name -> cribspace.v1.Smoking
+	2,  // 5: cribspace.v1.RoommateInput.pets:type_name -> cribspace.v1.Pets
+	3,  // 6: cribspace.v1.RoommateInput.noise_level:type_name -> cribspace.v1.NoiseLevel
+	4,  // 7: cribspace.v1.RoommateInput.sleep_schedule:type_name -> cribspace.v1.SleepSchedule
+	5,  // 8: cribspace.v1.RoommateInput.cleanliness:type_name -> cribspace.v1.Cleanliness
+	9,  // 9: cribspace.v1.RoommateInput.social_type:type_name -> cribspace.v1.SocialType
+	10, // 10: cribspace.v1.RoommateInput.visitors_policy:type_name -> cribspace.v1.VisitorsPolicy
+	6,  // 11: cribspace.v1.RoommateInput.partying:type_name -> cribspace.v1.Partying
+	11, // 12: cribspace.v1.RoommateProfile.input:type_name -> cribspace.v1.RoommateInput
+	13, // 13: cribspace.v1.RoommateProfile.profile:type_name -> cribspace.v1.RoommateProfile.Owner
+	14, // [14:14] is the sub-list for method output_type
+	14, // [14:14] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_cribspace_v1_roommate_proto_init() }
@@ -892,7 +1125,7 @@ func file_cribspace_v1_roommate_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cribspace_v1_roommate_proto_rawDesc), len(file_cribspace_v1_roommate_proto_rawDesc)),
-			NumEnums:      7,
+			NumEnums:      11,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
